@@ -1,0 +1,42 @@
+{
+    "courseId": "DSA",
+    "courseName": "Data Structures and Algorithms",
+    "description": "A structured Data Structures and Algorithms course designed for placement preparation and technical interviews.",
+    "category": "Problem Solving",
+    "level": "Placement and Interview",
+    "solutionLanguages": [
+        "Java",
+        "Python",
+        "C"
+    ],
+    "questionTypes": [
+        "Coding",
+        "MCQ",
+        "Theory and Interview",
+        "Output Based"
+    ],
+    "difficultyLevels": [
+        "Easy",
+        "Medium",
+        "Hard"
+    ],
+    "learningApproach": "Fixed topic-wise learning path with increasing difficulty.",
+    "topics": [
+        "arrays",
+        "strings",
+        "searching",
+        "sorting",
+        "linked-lists",
+        "stacks",
+        "queues",
+        "recursion",
+        "hashing",
+        "trees",
+        "bst",
+        "heaps",
+        "graphs",
+        "greedy",
+        "dynamic-programming"
+    ],
+    "isActive": true
+}
