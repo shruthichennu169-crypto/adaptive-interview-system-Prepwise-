@@ -1,8 +1,13 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./features/dashboard/Dashboard";
+
+import SubjectList from "./features/normal-practice/SubjectList";
+import TopicRoadmap from "./features/normal-practice/TopicRoadmap";
+import LearningPage from "./features/normal-practice/LearningPage";
 
 function App() {
   return (
@@ -13,6 +18,14 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/home" element={<Dashboard />} />
+
+          <Route path="/practice" element={<SubjectList />} />
+          <Route path="/practice/:subjectId" element={<TopicRoadmap />} />
+          <Route
+            path="/practice/:subjectId/:topicId"
+            element={<LearningPage />}
+          />
+
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </AuthProvider>
