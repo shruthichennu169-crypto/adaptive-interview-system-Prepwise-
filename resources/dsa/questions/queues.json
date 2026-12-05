@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_QUEUES",
+  "topicSlug": "queues",
+  "topicName": "Queues",
+  "questions": [
+    {
+      "questionId": "QUE_001",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Implement a Queue",
+      "description": "Implement enqueue and dequeue operations using an array.",
+      "inputFormat": "Process queue operations and print dequeued values.",
+      "sampleInput": "ENQUEUE 4 | ENQUEUE 7 | DEQUEUE",
+      "sampleOutput": "4",
+      "explanation": "Maintain front and rear positions.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "ENQUEUE 4 | ENQUEUE 7 | DEQUEUE",
+          "expectedOutput": "4",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "QUE_002",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Reverse a Queue",
+      "description": "Reverse a queue using a stack.",
+      "inputFormat": "Input n and queue elements. Output the reversed queue.",
+      "sampleInput": "4 | 1 2 3 4",
+      "sampleOutput": "4 3 2 1",
+      "explanation": "Move elements to a stack, then back.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 1 2 3 4",
+          "expectedOutput": "4 3 2 1",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "QUE_003",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Circular Queue",
+      "description": "Implement a circular queue with a fixed capacity.",
+      "inputFormat": "Process insert and delete operations.",
+      "sampleInput": "Capacity 3; insert 1, 2; delete; insert 3",
+      "sampleOutput": "Front-to-rear: 2 3",
+      "explanation": "Update indices using modulo capacity.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Capacity 3; insert 1, 2; delete; insert 3",
+          "expectedOutput": "Front-to-rear: 2 3",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "QUE_004",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "First Non-Repeating Character in a Stream",
+      "description": "After each incoming character, report the first non-repeating character or -1.",
+      "inputFormat": "Input a lowercase character stream. Output one answer per character.",
+      "sampleInput": "aabc",
+      "sampleOutput": "a -1 b b",
+      "explanation": "Use a frequency array and a queue of candidate characters.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "aabc",
+          "expectedOutput": "a -1 b b",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "QUE_005",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Queue Principle",
+      "description": "Which principle does a standard queue follow?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) LIFO | B) FIFO | C) Highest priority first | D) Random order",
+      "sampleOutput": "B",
+      "explanation": "The first inserted element is removed first.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "QUE_006",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Circular Queue",
+      "description": "Why is a circular queue useful?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Reuses freed array positions | B) Sorts data | C) Removes the front pointer | D) Allows binary search",
+      "sampleOutput": "A",
+      "explanation": "Modulo indexing allows the rear to wrap around.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "QUE_007",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Queue Applications",
+      "description": "Describe two real-world applications of queues.",
+      "inputFormat": "Give two examples and explain FIFO behavior.",
+      "sampleInput": "Consider a printer queue.",
+      "sampleOutput": "Printer jobs and service lines process requests in arrival order.",
+      "explanation": "Relate the examples to FIFO.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "QUE_008",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Queue vs Deque",
+      "description": "What is the difference between a queue and a deque?",
+      "inputFormat": "Explain the allowed insertion and deletion ends.",
+      "sampleInput": "Compare their operations.",
+      "sampleOutput": "A queue typically inserts at rear and deletes at front; a deque supports both ends.",
+      "explanation": "Mention restricted-input or restricted-output variants.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "QUE_009",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Queue Removal",
+      "description": "What is printed by this Python code?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "from collections import deque; q = deque([2, 4, 6]); print(q.popleft())",
+      "sampleOutput": "2",
+      "explanation": "popleft removes the front element.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "QUE_010",
+      "topicId": "DSA_QUEUES",
+      "topicSlug": "queues",
+      "topicName": "Queues",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Circular Index",
+      "description": "What is (rear + 1) modulo 5 when rear is 4?",
+      "inputFormat": "Output the index.",
+      "sampleInput": "(4 + 1) % 5",
+      "sampleOutput": "0",
+      "explanation": "The index wraps back to the beginning.",
+      "solutionRequired": false
+    }
+  ]
+}

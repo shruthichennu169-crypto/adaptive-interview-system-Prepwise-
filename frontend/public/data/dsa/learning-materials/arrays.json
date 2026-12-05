@@ -1,0 +1,449 @@
+{
+    "materialId": "DSA_ARRAYS_MATERIAL",
+    "courseId": "DSA",
+    "topicId": "DSA_ARRAYS",
+    "topicName": "Arrays",
+    "description": "Learn array fundamentals and important problem-solving techniques for placements and technical interviews.",
+    "defaultLanguage": "Java",
+    "supportedLanguages": ["Java", "Python", "C"],
+    "languageSelection": {
+        "enabled": true,
+        "displayMode": "selected-language-only",
+        "allowSwitching": true
+    },
+    "lessons": [{
+            "lessonId": "ARRAYS_01",
+            "title": "Array Fundamentals",
+            "sequence": 1,
+            "difficulty": "Easy",
+            "explanation": "An array is a data structure that stores multiple elements of the same data type in a sequence. Each element can be accessed using its index. In most programming languages, array indexing starts from zero.",
+            "keyPoints": [
+                "Array indexing starts at 0.",
+                "The last index is length - 1.",
+                "Arrays provide direct access to elements.",
+                "Array traversal means visiting each element.",
+                "In C and Java, traditional arrays have a fixed size.",
+                "Python lists are dynamic and can store elements of different types."
+            ],
+            "pseudocode": [
+                "Create an array with n elements.",
+                "Start from index 0.",
+                "Access each element.",
+                "Move to the next index until n - 1."
+            ],
+            "example": {
+                "problem": "Create an array containing 10, 20, 30 and print all elements.",
+                "input": "10 20 30",
+                "output": "10 20 30"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] arr = {10, 20, 30};\n        for (int i = 0; i < arr.length; i++) {\n            System.out.print(arr[i] + \" \");\n        }\n    }\n}",
+                    "explanation": "An integer array is created and a for loop visits every index."
+                },
+                "Python": {
+                    "code": "arr = [10, 20, 30]\nfor x in arr:\n    print(x, end=' ')",
+                    "explanation": "A Python list stores the elements and a for loop traverses them."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int arr[] = {10, 20, 30};\n    int n = 3;\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    return 0;\n}",
+                    "explanation": "A fixed-size integer array is traversed using a for loop."
+                }
+            },
+            "complexity": {
+                "time": "O(n)",
+                "space": "O(1) auxiliary space"
+            },
+            "commonMistakes": [
+                "Accessing an index outside the array bounds.",
+                "Confusing array length with the last index.",
+                "Using an incorrect loop condition."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_02",
+            "title": "Array Operations",
+            "sequence": 2,
+            "difficulty": "Easy",
+            "explanation": "Array operations include insertion, deletion, updating and searching. Inserting or deleting an element in the middle usually requires shifting other elements.",
+            "keyPoints": [
+                "Access by index takes O(1) time.",
+                "Linear search takes O(n) time.",
+                "Insertion at the beginning requires shifting elements.",
+                "Deletion from the middle requires shifting elements.",
+                "Updating an existing index takes O(1) time."
+            ],
+            "pseudocode": [
+                "To insert: shift elements right and place the new value.",
+                "To delete: shift following elements left.",
+                "To update: replace the value at the given index.",
+                "To search: compare each element with the target."
+            ],
+            "example": {
+                "problem": "Find the position of 30 in the array [10, 20, 30, 40].",
+                "output": "Index: 2"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "int[] arr = {10, 20, 30, 40};\nint target = 30;\nint index = -1;\nfor (int i = 0; i < arr.length; i++) {\n    if (arr[i] == target) {\n        index = i;\n        break;\n    }\n}\nSystem.out.println(index);",
+                    "explanation": "Linear search checks each element until the target is found."
+                },
+                "Python": {
+                    "code": "arr = [10, 20, 30, 40]\ntarget = 30\nindex = -1\nfor i in range(len(arr)):\n    if arr[i] == target:\n        index = i\n        break\nprint(index)",
+                    "explanation": "The loop searches for the target and stores its index."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int arr[] = {10, 20, 30, 40};\n    int target = 30, index = -1;\n    for (int i = 0; i < 4; i++) {\n        if (arr[i] == target) {\n            index = i;\n            break;\n        }\n    }\n    printf(\"%d\", index);\n    return 0;\n}",
+                    "explanation": "The loop checks each array element and prints the matching index."
+                }
+            },
+            "complexity": {
+                "time": "O(n) for linear search and middle insertion/deletion",
+                "space": "O(1) auxiliary space"
+            },
+            "commonMistakes": [
+                "Shifting elements in the wrong direction.",
+                "Forgetting to update the logical array size.",
+                "Not checking whether the insertion index is valid."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_03",
+            "title": "Two Pointer Technique",
+            "sequence": 3,
+            "difficulty": "Medium",
+            "explanation": "The two-pointer technique uses two indexes to solve array problems efficiently. The pointers may move towards each other or in the same direction. It is especially useful for sorted arrays.",
+            "keyPoints": [
+                "Use left and right pointers.",
+                "Pointers can move based on a condition.",
+                "Useful for reversing arrays and finding pairs.",
+                "Sorted arrays are commonly used for pair-sum problems."
+            ],
+            "pseudocode": [
+                "Set left to the first index.",
+                "Set right to the last index.",
+                "Compare the elements at both positions.",
+                "Swap them and move both pointers inward.",
+                "Stop when left is greater than or equal to right."
+            ],
+            "example": {
+                "problem": "Reverse the array [1, 2, 3, 4, 5].",
+                "output": "[5, 4, 3, 2, 1]"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "int[] a = {1, 2, 3, 4, 5};\nint l = 0, r = a.length - 1;\nwhile (l < r) {\n    int t = a[l];\n    a[l] = a[r];\n    a[r] = t;\n    l++;\n    r--;\n}",
+                    "explanation": "The first and last elements are swapped repeatedly."
+                },
+                "Python": {
+                    "code": "a = [1, 2, 3, 4, 5]\nl, r = 0, len(a) - 1\nwhile l < r:\n    a[l], a[r] = a[r], a[l]\n    l += 1\n    r -= 1\nprint(a)",
+                    "explanation": "Python tuple assignment swaps the two pointer positions."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int a[] = {1, 2, 3, 4, 5};\n    int l = 0, r = 4;\n    while (l < r) {\n        int t = a[l];\n        a[l] = a[r];\n        a[r] = t;\n        l++;\n        r--;\n    }\n    for (int i = 0; i < 5; i++) printf(\"%d \", a[i]);\n    return 0;\n}",
+                    "explanation": "Two indexes move towards the middle while swapping elements."
+                }
+            },
+            "complexity": {
+                "time": "O(n)",
+                "space": "O(1) auxiliary space"
+            },
+            "commonMistakes": [
+                "Using the wrong pointer movement condition.",
+                "Forgetting to move both pointers after swapping.",
+                "Applying pair-sum logic without checking sorting assumptions."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_04",
+            "title": "Sliding Window",
+            "sequence": 4,
+            "difficulty": "Medium",
+            "explanation": "Sliding window is a technique used to process a continuous portion of an array. Instead of recalculating values for every window, we update the previous window by adding and removing elements.",
+            "keyPoints": [
+                "A window represents a continuous range.",
+                "Fixed-size windows have a constant length.",
+                "Variable-size windows expand and shrink.",
+                "The technique can reduce repeated calculations."
+            ],
+            "pseudocode": [
+                "Calculate the sum of the first k elements.",
+                "Store the initial sum as the maximum.",
+                "Move the window one position forward.",
+                "Remove the outgoing element and add the incoming element.",
+                "Update the maximum after every movement."
+            ],
+            "example": {
+                "problem": "Find the maximum sum of any subarray of size 3 in [2, 1, 5, 1, 3, 2].",
+                "output": "9"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "int[] a = {2, 1, 5, 1, 3, 2};\nint k = 3, sum = 0;\nfor (int i = 0; i < k; i++) sum += a[i];\nint max = sum;\nfor (int i = k; i < a.length; i++) {\n    sum += a[i] - a[i-k];\n    max = Math.max(max, sum);\n}\nSystem.out.println(max);",
+                    "explanation": "The sum is updated by removing the outgoing element and adding the incoming element."
+                },
+                "Python": {
+                    "code": "a = [2, 1, 5, 1, 3, 2]\nk = 3\ns = sum(a[:k])\nmaximum = s\nfor i in range(k, len(a)):\n    s += a[i] - a[i-k]\n    maximum = max(maximum, s)\nprint(maximum)",
+                    "explanation": "The window sum is updated without recalculating all its elements."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int a[] = {2, 1, 5, 1, 3, 2};\n    int n = 6, k = 3, sum = 0;\n    for (int i = 0; i < k; i++) sum += a[i];\n    int max = sum;\n    for (int i = k; i < n; i++) {\n        sum += a[i] - a[i-k];\n        if (sum > max) max = sum;\n    }\n    printf(\"%d\", max);\n    return 0;\n}",
+                    "explanation": "A fixed-size window moves across the array and tracks its maximum sum."
+                }
+            },
+            "complexity": {
+                "time": "O(n)",
+                "space": "O(1) auxiliary space"
+            },
+            "commonMistakes": [
+                "Using an invalid window size.",
+                "Forgetting to remove the outgoing element.",
+                "Using sliding window when the problem does not have the required continuous-window properties."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_05",
+            "title": "Prefix Sums",
+            "sequence": 5,
+            "difficulty": "Medium",
+            "explanation": "A prefix sum array stores cumulative sums. It allows range sums to be calculated quickly after an initial preprocessing step.",
+            "keyPoints": [
+                "Each prefix value stores the sum up to that position.",
+                "Prefix sums are useful for repeated range-sum queries.",
+                "A range sum from l to r can be calculated using prefix[r] - prefix[l-1].",
+                "Handle the case where l is zero separately."
+            ],
+            "pseudocode": [
+                "Create a prefix sum array.",
+                "Set prefix[0] equal to the first array element.",
+                "For each later position, add the current element to the previous prefix.",
+                "Use prefix differences to calculate range sums."
+            ],
+            "example": {
+                "problem": "Find the sum from index 1 to 3 in [2, 4, 6, 8, 10].",
+                "output": "18"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "int[] a = {2, 4, 6, 8, 10};\nint[] p = new int[a.length];\np[0] = a[0];\nfor (int i = 1; i < a.length; i++) p[i] = p[i-1] + a[i];\nint l = 1, r = 3;\nint ans = p[r] - (l > 0 ? p[l-1] : 0);\nSystem.out.println(ans);",
+                    "explanation": "The prefix array stores cumulative sums and answers the range query using subtraction."
+                },
+                "Python": {
+                    "code": "a = [2, 4, 6, 8, 10]\np = [0] * len(a)\np[0] = a[0]\nfor i in range(1, len(a)):\n    p[i] = p[i-1] + a[i]\nl, r = 1, 3\nprint(p[r] - (p[l-1] if l > 0 else 0))",
+                    "explanation": "The prefix array is built once and used to calculate the required range sum."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int a[] = {2, 4, 6, 8, 10};\n    int p[5], l = 1, r = 3;\n    p[0] = a[0];\n    for (int i = 1; i < 5; i++) p[i] = p[i-1] + a[i];\n    int ans = p[r] - (l > 0 ? p[l-1] : 0);\n    printf(\"%d\", ans);\n    return 0;\n}",
+                    "explanation": "The cumulative sum is calculated first, then the range sum is found."
+                }
+            },
+            "complexity": {
+                "time": "O(n) preprocessing and O(1) per range query",
+                "space": "O(n)"
+            },
+            "commonMistakes": [
+                "Using the wrong prefix index.",
+                "Forgetting the special case when the left index is zero.",
+                "Using an integer type that is too small for large sums."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_06",
+            "title": "Array Rotation",
+            "sequence": 6,
+            "difficulty": "Medium",
+            "explanation": "Array rotation moves elements to the left or right by a specified number of positions. The reversal algorithm can perform rotation in linear time using constant auxiliary space.",
+            "keyPoints": [
+                "Left rotation moves elements towards the beginning.",
+                "Right rotation moves elements towards the end.",
+                "Rotation by k can be reduced using k modulo n.",
+                "The reversal algorithm performs in-place rotation."
+            ],
+            "pseudocode": [
+                "Calculate k modulo the array length.",
+                "Reverse the first k elements.",
+                "Reverse the remaining elements.",
+                "Reverse the entire array."
+            ],
+            "example": {
+                "problem": "Right rotate [1, 2, 3, 4, 5] by 2 positions.",
+                "output": "[4, 5, 1, 2, 3]"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "int[] a = {1, 2, 3, 4, 5};\nint n = a.length, k = 2;\nk %= n;\nreverse(a, 0, n-1);\nreverse(a, 0, k-1);\nreverse(a, k, n-1);\nstatic void reverse(int[] a, int l, int r) {\n    while (l < r) {\n        int t = a[l]; a[l] = a[r]; a[r] = t;\n        l++; r--;\n    }\n}",
+                    "explanation": "Three reversals produce a right rotation. Place the reverse method inside the class, outside main."
+                },
+                "Python": {
+                    "code": "a = [1, 2, 3, 4, 5]\nk = 2\nn = len(a)\nk %= n\na[:] = a[::-1]\na[:k] = a[:k][::-1]\na[k:] = a[k:][::-1]\nprint(a)",
+                    "explanation": "The list is reversed in three parts to perform right rotation."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nvoid reverse(int a[], int l, int r) {\n    while (l < r) {\n        int t = a[l]; a[l] = a[r]; a[r] = t;\n        l++; r--;\n    }\n}\nint main() {\n    int a[] = {1, 2, 3, 4, 5};\n    int n = 5, k = 2;\n    k %= n;\n    reverse(a, 0, n-1);\n    reverse(a, 0, k-1);\n    reverse(a, k, n-1);\n    for (int i = 0; i < n; i++) printf(\"%d \", a[i]);\n    return 0;\n}",
+                    "explanation": "The helper function reverses selected sections of the array."
+                }
+            },
+            "complexity": {
+                "time": "O(n)",
+                "space": "O(1) auxiliary space for the reversal algorithm"
+            },
+            "commonMistakes": [
+                "Not reducing k modulo n.",
+                "Confusing left and right rotation.",
+                "Not handling an empty array before calculating modulo."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_07",
+            "title": "Subarrays and Kadane's Algorithm",
+            "sequence": 7,
+            "difficulty": "Medium",
+            "explanation": "A subarray is a continuous portion of an array. Kadane's algorithm finds the maximum sum of a non-empty contiguous subarray by deciding whether to extend the current subarray or start a new one.",
+            "keyPoints": [
+                "Subarrays contain consecutive elements.",
+                "A subsequence does not need to be continuous.",
+                "Kadane's algorithm solves maximum subarray sum in linear time.",
+                "Initialize the current and maximum sums using the first element to handle all-negative arrays."
+            ],
+            "pseudocode": [
+                "Set current sum and maximum sum to the first element.",
+                "Visit each remaining element.",
+                "Choose between starting a new subarray or extending the current one.",
+                "Update the maximum sum."
+            ],
+            "example": {
+                "problem": "Find the maximum subarray sum in [-2, 1, -3, 4, -1, 2, 1, -5, 4].",
+                "output": "6"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "int[] a = {-2, 1, -3, 4, -1, 2, 1, -5, 4};\nint cur = a[0], max = a[0];\nfor (int i = 1; i < a.length; i++) {\n    cur = Math.max(a[i], cur + a[i]);\n    max = Math.max(max, cur);\n}\nSystem.out.println(max);",
+                    "explanation": "At every position, either start a new subarray or extend the existing one."
+                },
+                "Python": {
+                    "code": "a = [-2, 1, -3, 4, -1, 2, 1, -5, 4]\ncur = maximum = a[0]\nfor x in a[1:]:\n    cur = max(x, cur + x)\n    maximum = max(maximum, cur)\nprint(maximum)",
+                    "explanation": "The current best subarray sum and overall maximum are updated at each element."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int a[] = {-2, 1, -3, 4, -1, 2, 1, -5, 4};\n    int n = 9, cur = a[0], max = a[0];\n    for (int i = 1; i < n; i++) {\n        cur = a[i] > cur + a[i] ? a[i] : cur + a[i];\n        if (cur > max) max = cur;\n    }\n    printf(\"%d\", max);\n    return 0;\n}",
+                    "explanation": "The algorithm maintains the best sum ending at the current index."
+                }
+            },
+            "complexity": {
+                "time": "O(n)",
+                "space": "O(1) auxiliary space"
+            },
+            "commonMistakes": [
+                "Initializing the maximum sum to zero when all values may be negative.",
+                "Confusing a subarray with a subsequence.",
+                "Not considering whether an empty subarray is allowed."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_08",
+            "title": "Multidimensional Arrays and Matrices",
+            "sequence": 8,
+            "difficulty": "Medium",
+            "explanation": "A two-dimensional array stores elements in rows and columns. It is commonly used for matrix problems, grid traversal and tabular data.",
+            "keyPoints": [
+                "A matrix is accessed using row and column indexes.",
+                "Nested loops are commonly used for matrix traversal.",
+                "Transpose changes rows into columns.",
+                "Spiral traversal visits elements in a spiral order."
+            ],
+            "pseudocode": [
+                "Start at the first row.",
+                "Visit every column in that row.",
+                "Move to the next row.",
+                "Repeat until all rows are processed."
+            ],
+            "example": {
+                "problem": "Print all elements of the matrix [[1, 2], [3, 4]] row by row.",
+                "output": "1 2 3 4"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "int[][] a = {{1, 2}, {3, 4}};\nfor (int i = 0; i < a.length; i++) {\n    for (int j = 0; j < a[i].length; j++) {\n        System.out.print(a[i][j] + \" \");\n    }\n}",
+                    "explanation": "Nested loops visit each row and column."
+                },
+                "Python": {
+                    "code": "a = [[1, 2], [3, 4]]\nfor row in a:\n    for x in row:\n        print(x, end=' ')",
+                    "explanation": "The outer loop visits rows and the inner loop visits elements."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int a[2][2] = {{1, 2}, {3, 4}};\n    for (int i = 0; i < 2; i++) {\n        for (int j = 0; j < 2; j++) {\n            printf(\"%d \", a[i][j]);\n        }\n    }\n    return 0;\n}",
+                    "explanation": "Two nested loops traverse the matrix row by row."
+                }
+            },
+            "complexity": {
+                "time": "O(rows × columns)",
+                "space": "O(1) auxiliary space"
+            },
+            "commonMistakes": [
+                "Mixing up row and column indexes.",
+                "Using incorrect loop limits.",
+                "Assuming every matrix is square."
+            ]
+        },
+        {
+            "lessonId": "ARRAYS_09",
+            "title": "Frequency Counting",
+            "sequence": 9,
+            "difficulty": "Easy",
+            "explanation": "Frequency counting determines how many times each element appears. It is useful for finding duplicates, unique elements and the most frequent values.",
+            "keyPoints": [
+                "Frequency means the number of occurrences.",
+                "Hash maps can count values from a wide range.",
+                "Frequency arrays work well when the value range is small and known.",
+                "Hash maps generally provide average O(1) lookup and update."
+            ],
+            "pseudocode": [
+                "Create an empty frequency map.",
+                "Visit every element.",
+                "Increase the count for that element.",
+                "Print or use the resulting frequencies."
+            ],
+            "example": {
+                "problem": "Count the frequency of each element in [1, 2, 2, 3, 1, 2].",
+                "output": "1: 2, 2: 3, 3: 1"
+            },
+            "implementations": {
+                "Java": {
+                    "code": "import java.util.*;\nint[] a = {1, 2, 2, 3, 1, 2};\nMap<Integer, Integer> freq = new HashMap<>();\nfor (int x : a) {\n    freq.put(x, freq.getOrDefault(x, 0) + 1);\n}\nSystem.out.println(freq);",
+                    "explanation": "A HashMap stores each number and its occurrence count. Place the import at the top of the Java file."
+                },
+                "Python": {
+                    "code": "a = [1, 2, 2, 3, 1, 2]\nfreq = {}\nfor x in a:\n    freq[x] = freq.get(x, 0) + 1\nprint(freq)",
+                    "explanation": "A dictionary stores each element as a key and its frequency as the value."
+                },
+                "C": {
+                    "code": "#include <stdio.h>\nint main() {\n    int a[] = {1, 2, 2, 3, 1, 2};\n    int freq[4] = {0};\n    for (int i = 0; i < 6; i++) freq[a[i]]++;\n    for (int i = 1; i <= 3; i++) {\n        printf(\"%d: %d\\n\", i, freq[i]);\n    }\n    return 0;\n}",
+                    "explanation": "A frequency array counts values from the known range 1 to 3. This approach needs adjustment for negative or large values."
+                }
+            },
+            "complexity": {
+                "time": "O(n) average with a hash map",
+                "space": "O(k), where k is the number of distinct elements"
+            },
+            "commonMistakes": [
+                "Assuming values always fall within a small positive range.",
+                "Forgetting to initialize frequency counts.",
+                "Not accounting for negative values when using a frequency array."
+            ]
+        }
+    ],
+    "completionCriteria": [
+        "Understand all nine Arrays lesson groups.",
+        "Complete examples in the selected programming language.",
+        "Understand the pseudocode and complexity of each technique.",
+        "Identify common implementation mistakes.",
+        "Apply the techniques to placement-level problems."
+    ],
+    "metadata": {
+        "createdFor": "PrepWise Normal Practice",
+        "contentLevel": "Placement and Interview",
+        "contentType": "Learning Material",
+        "version": 1,
+        "status": "draft"
+    }
+}

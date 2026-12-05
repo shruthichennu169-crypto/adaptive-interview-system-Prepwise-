@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_DYNAMIC_PROGRAMMING",
+  "topicSlug": "dynamic-programming",
+  "topicName": "Dynamic Programming",
+  "questions": [
+    {
+      "questionId": "DP_001",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Fibonacci Using DP",
+      "description": "Find the nth Fibonacci number using bottom-up dynamic programming.",
+      "inputFormat": "Input n. Output F(n), where F(0)=0 and F(1)=1.",
+      "sampleInput": "6",
+      "sampleOutput": "8",
+      "explanation": "Store or iteratively maintain the previous two values.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "6",
+          "expectedOutput": "8",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "DP_002",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Climbing Stairs",
+      "description": "Count ways to climb n steps when one or two steps can be taken at a time.",
+      "inputFormat": "Input n. Output the number of ways.",
+      "sampleInput": "4",
+      "sampleOutput": "5",
+      "explanation": "Use ways(n) = ways(n-1) + ways(n-2).",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4",
+          "expectedOutput": "5",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "DP_003",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Minimum Cost Climbing Stairs",
+      "description": "Find the minimum cost to reach the top when you may climb one or two steps.",
+      "inputFormat": "Input n and costs. Output the minimum total cost.",
+      "sampleInput": "3 | 10 15 20",
+      "sampleOutput": "15",
+      "explanation": "Use DP states for the minimum cost to reach each step.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "3 | 10 15 20",
+          "expectedOutput": "15",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "DP_004",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "0/1 Knapsack",
+      "description": "Find the maximum value obtainable without exceeding capacity when each item can be used once.",
+      "inputFormat": "Input item count, weights, values, and capacity. Output maximum value.",
+      "sampleInput": "3 | weights 1 3 4 | values 15 20 30 | capacity 4",
+      "sampleOutput": "35",
+      "explanation": "Use one-dimensional DP and update capacity in descending order.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "3 | weights 1 3 4 | values 15 20 30 | capacity 4",
+          "expectedOutput": "35",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "DP_005",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Memoization",
+      "description": "What is memoization in dynamic programming?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Store results of solved subproblems | B) Sort input first | C) Remove base cases | D) Repeat every calculation",
+      "sampleOutput": "A",
+      "explanation": "Memoization caches results to avoid repeated work.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "DP_006",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Overlapping Subproblems",
+      "description": "Which property means the same smaller subproblems are solved repeatedly?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Overlapping subproblems | B) Greedy choice | C) Graph connectivity | D) Stability",
+      "sampleOutput": "A",
+      "explanation": "Dynamic programming reuses solutions to overlapping subproblems.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "DP_007",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Dynamic Programming",
+      "description": "What is dynamic programming and when is it useful?",
+      "inputFormat": "Explain overlapping subproblems and optimal substructure.",
+      "sampleInput": "Use Fibonacci as a simple example.",
+      "sampleOutput": "DP stores reusable subproblem results and is useful when optimal substructure and overlapping subproblems exist.",
+      "explanation": "Distinguish memoization and tabulation.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "DP_008",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "0/1 vs Unbounded Knapsack",
+      "description": "Explain the difference between 0/1 and unbounded knapsack.",
+      "inputFormat": "Discuss whether an item may be reused.",
+      "sampleInput": "Consider capacity-based DP.",
+      "sampleOutput": "0/1 allows each item once; unbounded permits repeated use.",
+      "explanation": "Explain descending versus ascending capacity updates in one-dimensional DP.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "DP_009",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "DP Table Value",
+      "description": "What is printed by this Python code?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "dp = [0, 1, 1, 2, 3]; print(dp[4])",
+      "sampleOutput": "3",
+      "explanation": "The fifth entry is at index four.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "DP_010",
+      "topicId": "DSA_DYNAMIC_PROGRAMMING",
+      "topicSlug": "dynamic-programming",
+      "topicName": "Dynamic Programming",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "LCS Length",
+      "description": "What is the LCS length of ABC and AC?",
+      "inputFormat": "Output the length.",
+      "sampleInput": "First string: ABC; second string: AC",
+      "sampleOutput": "2",
+      "explanation": "The common subsequence is AC.",
+      "solutionRequired": false
+    }
+  ]
+}

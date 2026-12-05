@@ -1,0 +1,112 @@
+{
+  "topicId": "DSA_QUEUES",
+  "courseId": "DSA",
+  "topicName": "Queues",
+  "topicSlug": "queues",
+  "sequence": 7,
+  "description": "First-in-first-out structures, circular queues, deques and priority-based processing.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "QUEUES_01",
+      "title": "Queue Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "FIFO principle",
+        "Front",
+        "Rear",
+        "Enqueue",
+        "Dequeue"
+      ],
+      "learningObjectives": [
+        "Explain queue behavior",
+        "Perform queue operations",
+        "Identify queue applications"
+      ]
+    },
+    {
+      "subtopicId": "QUEUES_02",
+      "title": "Queue Implementations",
+      "sequence": 2,
+      "concepts": [
+        "Array queue",
+        "Linked queue",
+        "Overflow and underflow"
+      ],
+      "learningObjectives": [
+        "Implement queues",
+        "Manage front and rear pointers",
+        "Handle empty and full states"
+      ]
+    },
+    {
+      "subtopicId": "QUEUES_03",
+      "title": "Circular Queue",
+      "sequence": 3,
+      "concepts": [
+        "Modulo indexing",
+        "Wraparound",
+        "Full and empty conditions"
+      ],
+      "learningObjectives": [
+        "Explain circular indexing",
+        "Implement a circular queue",
+        "Distinguish full from empty"
+      ]
+    },
+    {
+      "subtopicId": "QUEUES_04",
+      "title": "Deque",
+      "sequence": 4,
+      "concepts": [
+        "Double-ended insertion",
+        "Double-ended deletion",
+        "Sliding window"
+      ],
+      "learningObjectives": [
+        "Use both ends of a deque",
+        "Implement deque operations",
+        "Apply deques to window problems"
+      ]
+    },
+    {
+      "subtopicId": "QUEUES_05",
+      "title": "Priority Queue",
+      "sequence": 5,
+      "concepts": [
+        "Priority ordering",
+        "Heap-backed queue",
+        "Comparator"
+      ],
+      "learningObjectives": [
+        "Explain priority queues",
+        "Insert and extract by priority",
+        "Choose suitable ordering"
+      ]
+    },
+    {
+      "subtopicId": "QUEUES_06",
+      "title": "Queue Applications",
+      "sequence": 6,
+      "concepts": [
+        "Breadth-first search",
+        "Level-order traversal",
+        "Task scheduling"
+      ],
+      "learningObjectives": [
+        "Use queues in BFS",
+        "Perform level-order traversal",
+        "Model scheduling problems"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "topicId": "hashing",
+  "topicName": "Hashing",
+  "lessons": [
+    {
+      "lessonId": "HASHING_01",
+      "title": "Hashing Fundamentals",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "Hashing is a technique used to store and retrieve data efficiently. A hash function converts a key into an index in a hash table. Hash tables are commonly used for fast searching, insertion, and deletion.",
+      "keyPoints": [
+        "A hash function maps a key to an index.",
+        "A hash table stores key-value pairs.",
+        "Average search, insertion, and deletion can take O(1) time.",
+        "Collisions occur when different keys map to the same index."
+      ],
+      "pseudocode": "CREATE an empty hash map\nINSERT key and value\nCHECK whether a key exists\nRETRIEVE the value using its key",
+      "example": {
+        "input": "Insert (101, Alice), (102, Bob)",
+        "output": "101 -> Alice, 102 -> Bob",
+        "explanation": "Each key is associated with its corresponding value in the hash map."
+      },
+      "implementations": {
+        "Java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<Integer, String> map = new HashMap<>();\n        map.put(101, \"Alice\");\n        map.put(102, \"Bob\");\n\n        System.out.println(map.get(101));\n        System.out.println(map.containsKey(102));\n    }\n}",
+        "Python": "student = {\n    101: \"Alice\",\n    102: \"Bob\"\n}\n\nprint(student[101])\nprint(102 in student)",
+        "C": "#include <stdio.h>\n\nint main(void) {\n    int keys[] = {101, 102};\n    char *values[] = {\"Alice\", \"Bob\"};\n\n    for (int i = 0; i < 2; i++) {\n        printf(\"%d -> %s\\n\", keys[i], values[i]);\n    }\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "Average O(1) for lookup, insertion and deletion",
+        "space": "O(n)"
+      },
+      "commonMistakes": [
+        "Assuming every hash operation always takes O(1).",
+        "Forgetting that collisions are possible.",
+        "Confusing a hash function with the hash table itself."
+      ]
+    },
+    {
+      "lessonId": "HASHING_02",
+      "title": "Hash Functions and Collisions",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "A hash function converts a key into a table index. A collision occurs when two different keys produce the same index. A simple hash function for integer keys is key modulo table size.",
+      "keyPoints": [
+        "A hash function should distribute keys across the table.",
+        "The modulo operation is commonly used for integer keys.",
+        "Different keys can produce the same index.",
+        "A collision resolution technique is needed."
+      ],
+      "pseudocode": "FUNCTION hash(key, tableSize)\n    RETURN key MOD tableSize\n\nindex = hash(key, tableSize)",
+      "example": {
+        "input": "Keys: 12, 22, 32; table size: 10",
+        "output": "All three keys map to index 2",
+        "explanation": "12 % 10, 22 % 10 and 32 % 10 all produce 2, creating collisions."
+      },
+      "implementations": {
+        "Java": "public class Main {\n    static int hash(int key, int size) {\n        return Math.floorMod(key, size);\n    }\n\n    public static void main(String[] args) {\n        int[] keys = {12, 22, 32};\n        for (int key : keys) {\n            System.out.println(hash(key, 10));\n        }\n    }\n}",
+        "Python": "def hash_index(key, size):\n    return key % size\n\nkeys = [12, 22, 32]\n\nfor key in keys:\n    print(hash_index(key, 10))",
+        "C": "#include <stdio.h>\n\nint hashIndex(int key, int size) {\n    return ((key % size) + size) % size;\n}\n\nint main(void) {\n    int keys[] = {12, 22, 32};\n\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", hashIndex(keys[i], 10));\n    }\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(1) per hash calculation",
+        "space": "O(1)"
+      },
+      "commonMistakes": [
+        "Assuming different keys always produce different indexes.",
+        "Using a table size of zero.",
+        "Ignoring negative keys when implementing modulo-based hashing."
+      ]
+    },
+    {
+      "lessonId": "HASHING_03",
+      "title": "Collision Handling Using Chaining",
+      "sequence": 3,
+      "difficulty": "Medium",
+      "explanation": "Separate chaining handles collisions by storing multiple entries at the same table index, commonly using a linked list. When keys produce the same index, they are placed in the same chain.",
+      "keyPoints": [
+        "Each table index stores a collection of entries.",
+        "Colliding keys are stored in the same chain.",
+        "Linked lists are a common implementation.",
+        "Performance depends on the number of collisions."
+      ],
+      "pseudocode": "INSERT(key)\n    index = hash(key)\n    ADD key TO chain[index]\n\nSEARCH(key)\n    index = hash(key)\n    SEARCH chain[index]",
+      "example": {
+        "input": "Insert keys 12, 22, 32 into a table of size 10",
+        "output": "Index 2: 12 -> 22 -> 32",
+        "explanation": "All three keys map to index 2 and are stored in the same chain."
+      },
+      "implementations": {
+        "Java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<Integer, List<Integer>> table = new HashMap<>();\n        int[] keys = {12, 22, 32};\n\n        for (int key : keys) {\n            int index = key % 10;\n            table.computeIfAbsent(index, k -> new ArrayList<>()).add(key);\n        }\n\n        System.out.println(table.get(2));\n    }\n}",
+        "Python": "table = {}\nkeys = [12, 22, 32]\n\nfor key in keys:\n    index = key % 10\n    table.setdefault(index, []).append(key)\n\nprint(table[2])",
+        "C": "#include <stdio.h>\n\n#define SIZE 10\n#define MAX_KEYS 10\n\nint main(void) {\n    int table[SIZE][MAX_KEYS] = {0};\n    int count[SIZE] = {0};\n    int keys[] = {12, 22, 32};\n\n    for (int i = 0; i < 3; i++) {\n        int index = keys[i] % SIZE;\n        table[index][count[index]++] = keys[i];\n    }\n\n    for (int i = 0; i < count[2]; i++) {\n        printf(\"%d \", table[2][i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "Average O(1) insertion and lookup; worst-case O(n)",
+        "space": "O(n + table size)"
+      },
+      "commonMistakes": [
+        "Overwriting an existing entry instead of adding to its chain.",
+        "Searching only the first entry in a chain.",
+        "Ignoring the possibility of long chains."
+      ]
+    },
+    {
+      "lessonId": "HASHING_04",
+      "title": "Open Addressing and Linear Probing",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "Open addressing stores all keys directly inside the hash table. When a collision occurs, linear probing checks the next available positions until an empty slot is found.",
+      "keyPoints": [
+        "All entries are stored inside the table.",
+        "Linear probing checks consecutive positions.",
+        "The next position is calculated using (index + 1) modulo table size.",
+        "A full table must be handled safely.",
+        "Deletion requires special handling in a complete implementation."
+      ],
+      "pseudocode": "FUNCTION insert(key)\n    index = hash(key)\n\n    WHILE table[index] is occupied\n        index = (index + 1) MOD tableSize\n\n    table[index] = key",
+      "example": {
+        "input": "Insert 12, 22, 32 into an empty table of size 10",
+        "output": "Index 2: 12, Index 3: 22, Index 4: 32",
+        "explanation": "All keys initially map to index 2. Linear probing places each new key in the next free position."
+      },
+      "implementations": {
+        "Java": "public class Main {\n    static void insert(int[] table, int key) {\n        int size = table.length;\n        int index = Math.floorMod(key, size);\n        int checked = 0;\n\n        while (checked < size && table[index] != -1) {\n            index = (index + 1) % size;\n            checked++;\n        }\n\n        if (checked == size) {\n            System.out.println(\"Table is full\");\n            return;\n        }\n\n        table[index] = key;\n    }\n\n    public static void main(String[] args) {\n        int[] table = new int[10];\n        java.util.Arrays.fill(table, -1);\n\n        insert(table, 12);\n        insert(table, 22);\n        insert(table, 32);\n\n        for (int i = 0; i < table.length; i++) {\n            if (table[i] != -1)\n                System.out.println(i + \" -> \" + table[i]);\n        }\n    }\n}",
+        "Python": "def insert(table, key):\n    size = len(table)\n    index = key % size\n\n    for _ in range(size):\n        if table[index] is None:\n            table[index] = key\n            return\n        index = (index + 1) % size\n\n    print(\"Table is full\")\n\ntable = [None] * 10\n\nfor key in [12, 22, 32]:\n    insert(table, key)\n\nfor index, value in enumerate(table):\n    if value is not None:\n        print(index, \"->\", value)",
+        "C": "#include <stdio.h>\n\n#define SIZE 10\n\nvoid insert(int table[], int key) {\n    int index = ((key % SIZE) + SIZE) % SIZE;\n\n    for (int i = 0; i < SIZE; i++) {\n        if (table[index] == -1) {\n            table[index] = key;\n            return;\n        }\n        index = (index + 1) % SIZE;\n    }\n\n    printf(\"Table is full\\n\");\n}\n\nint main(void) {\n    int table[SIZE];\n    for (int i = 0; i < SIZE; i++) table[i] = -1;\n\n    insert(table, 12);\n    insert(table, 22);\n    insert(table, 32);\n\n    for (int i = 0; i < SIZE; i++) {\n        if (table[i] != -1)\n            printf(\"%d -> %d\\n\", i, table[i]);\n    }\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "Average O(1), worst-case O(n)",
+        "space": "O(table size)"
+      },
+      "commonMistakes": [
+        "Forgetting to wrap around using modulo.",
+        "Not checking whether the table is full.",
+        "Treating a deleted slot as an ordinary empty slot in a full implementation."
+      ]
+    },
+    {
+      "lessonId": "HASHING_05",
+      "title": "Frequency Counting Using Hash Maps",
+      "sequence": 5,
+      "difficulty": "Easy",
+      "explanation": "A frequency map stores each distinct element and the number of times it appears. It is useful for counting duplicates, finding repeated elements, and solving array and string problems.",
+      "keyPoints": [
+        "Map each element to its frequency.",
+        "Increase the count whenever an element appears again.",
+        "Hash maps provide average O(1) updates.",
+        "Frequency maps are useful in array and string problems."
+      ],
+      "pseudocode": "CREATE empty frequency map\n\nFOR each value in array\n    frequency[value] = frequency[value] + 1\n\nPRINT frequency map",
+      "example": {
+        "input": "Array: [1, 2, 2, 3, 1, 2]",
+        "output": "1: 2, 2: 3, 3: 1",
+        "explanation": "The map stores the number of occurrences of each distinct value."
+      },
+      "implementations": {
+        "Java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2, 2, 3, 1, 2};\n        Map<Integer, Integer> frequency = new HashMap<>();\n\n        for (int value : a) {\n            frequency.put(value, frequency.getOrDefault(value, 0) + 1);\n        }\n\n        System.out.println(frequency);\n    }\n}",
+        "Python": "a = [1, 2, 2, 3, 1, 2]\nfrequency = {}\n\nfor value in a:\n    frequency[value] = frequency.get(value, 0) + 1\n\nprint(frequency)",
+        "C": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {1, 2, 2, 3, 1, 2};\n    int frequency[4] = {0};\n\n    for (int i = 0; i < 6; i++) {\n        if (a[i] >= 1 && a[i] <= 3)\n            frequency[a[i]]++;\n    }\n\n    for (int i = 1; i <= 3; i++) {\n        if (frequency[i] > 0)\n            printf(\"%d: %d\\n\", i, frequency[i]);\n    }\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "Average O(n)",
+        "space": "O(k), where k is the number of distinct values"
+      },
+      "commonMistakes": [
+        "Resetting a frequency instead of incrementing it.",
+        "Assuming values are always within a small fixed range.",
+        "Forgetting to handle negative values when using an array as a frequency table."
+      ]
+    },
+    {
+      "lessonId": "HASHING_06",
+      "title": "Two Sum Using Hashing",
+      "sequence": 6,
+      "difficulty": "Medium",
+      "explanation": "The Two Sum problem asks us to find two different array elements whose sum equals a target. A hash map stores previously seen values and their indexes, allowing us to check for the required complement efficiently.",
+      "keyPoints": [
+        "For each value, calculate target minus value.",
+        "Check whether the complement already exists.",
+        "Store the current value and its index after checking.",
+        "This approach takes average O(n) time.",
+        "Do not use the same array element twice."
+      ],
+      "pseudocode": "CREATE empty map\n\nFOR each index i\n    complement = target - array[i]\n\n    IF complement exists in map\n        RETURN map[complement], i\n\n    map[array[i]] = i",
+      "example": {
+        "input": "Array: [2, 7, 11, 15], Target: 9",
+        "output": "[0, 1]",
+        "explanation": "The elements 2 and 7 add up to 9. Their indexes are 0 and 1."
+      },
+      "implementations": {
+        "Java": "import java.util.*;\n\npublic class Main {\n    static int[] twoSum(int[] a, int target) {\n        Map<Integer, Integer> map = new HashMap<>();\n\n        for (int i = 0; i < a.length; i++) {\n            int complement = target - a[i];\n\n            if (map.containsKey(complement)) {\n                return new int[]{map.get(complement), i};\n            }\n\n            map.put(a[i], i);\n        }\n\n        return new int[]{-1, -1};\n    }\n\n    public static void main(String[] args) {\n        int[] result = twoSum(new int[]{2, 7, 11, 15}, 9);\n        System.out.println(Arrays.toString(result));\n    }\n}",
+        "Python": "def two_sum(a, target):\n    seen = {}\n\n    for i, value in enumerate(a):\n        complement = target - value\n\n        if complement in seen:\n            return [seen[complement], i]\n\n        seen[value] = i\n\n    return [-1, -1]\n\nprint(two_sum([2, 7, 11, 15], 9))",
+        "C": "#include <stdio.h>\n\nvoid twoSum(int a[], int n, int target) {\n    for (int i = 0; i < n; i++) {\n        for (int j = i + 1; j < n; j++) {\n            if (a[i] + a[j] == target) {\n                printf(\"[%d, %d]\\n\", i, j);\n                return;\n            }\n        }\n    }\n\n    printf(\"No pair found\\n\");\n}\n\nint main(void) {\n    int a[] = {2, 7, 11, 15};\n    twoSum(a, 4, 9);\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(n) average using a hash map; O(n^2) in the C demonstration",
+        "space": "O(n) for the hash map; O(1) auxiliary space in the C demonstration"
+      },
+      "commonMistakes": [
+        "Checking the current value before considering previously seen elements.",
+        "Using the same element twice.",
+        "Returning values instead of indexes when indexes are required.",
+        "Assuming the C nested-loop demonstration has the same complexity as the hash-map approach."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "topicId": "DSA_GRAPHS",
+  "courseId": "DSA",
+  "topicName": "Graphs",
+  "topicSlug": "graphs",
+  "sequence": 13,
+  "description": "Graph representations, traversal, connectivity, shortest paths and spanning trees.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "GRAPHS_01",
+      "title": "Graph Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Vertices",
+        "Edges",
+        "Directed graphs",
+        "Undirected graphs",
+        "Weighted graphs"
+      ],
+      "learningObjectives": [
+        "Explain graph terminology",
+        "Classify graph types",
+        "Identify common graph properties"
+      ]
+    },
+    {
+      "subtopicId": "GRAPHS_02",
+      "title": "Graph Representations",
+      "sequence": 2,
+      "concepts": [
+        "Adjacency matrix",
+        "Adjacency list",
+        "Edge list"
+      ],
+      "learningObjectives": [
+        "Represent graphs",
+        "Compare space requirements",
+        "Choose a representation"
+      ]
+    },
+    {
+      "subtopicId": "GRAPHS_03",
+      "title": "Breadth-First Search",
+      "sequence": 3,
+      "concepts": [
+        "Queue",
+        "Visited array",
+        "Levels",
+        "Shortest path in unweighted graphs"
+      ],
+      "learningObjectives": [
+        "Implement BFS",
+        "Track visited vertices",
+        "Find unweighted shortest paths"
+      ]
+    },
+    {
+      "subtopicId": "GRAPHS_04",
+      "title": "Depth-First Search",
+      "sequence": 4,
+      "concepts": [
+        "Recursion",
+        "Explicit stack",
+        "Connected components"
+      ],
+      "learningObjectives": [
+        "Implement DFS",
+        "Explore connected components",
+        "Avoid revisiting vertices"
+      ]
+    },
+    {
+      "subtopicId": "GRAPHS_05",
+      "title": "Cycle Detection and Topological Sort",
+      "sequence": 5,
+      "concepts": [
+        "Directed cycles",
+        "Undirected cycles",
+        "Indegree",
+        "Kahn's algorithm"
+      ],
+      "learningObjectives": [
+        "Detect cycles",
+        "Topologically order a DAG",
+        "Recognize when topological sorting applies"
+      ]
+    },
+    {
+      "subtopicId": "GRAPHS_06",
+      "title": "Shortest Paths and Spanning Trees",
+      "sequence": 6,
+      "concepts": [
+        "Dijkstra",
+        "Bellman-Ford overview",
+        "Kruskal",
+        "Prim"
+      ],
+      "learningObjectives": [
+        "Choose a shortest-path algorithm",
+        "Understand negative-edge limitations",
+        "Explain minimum spanning trees"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_LINKED_LISTS",
+  "topicSlug": "linked-lists",
+  "topicName": "Linked Lists",
+  "questions": [
+    {
+      "questionId": "LL_001",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Create and Display a Linked List",
+      "description": "Create a singly linked list from n values and display it.",
+      "inputFormat": "Input n and n values. Output the list in order.",
+      "sampleInput": "3 | 10 20 30",
+      "sampleOutput": "10 20 30",
+      "explanation": "Create nodes and connect their next pointers.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "3 | 10 20 30",
+          "expectedOutput": "10 20 30",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "LL_002",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Count Nodes",
+      "description": "Count the nodes in a singly linked list.",
+      "inputFormat": "Input n and n values. Output the node count.",
+      "sampleInput": "4 | 2 4 6 8",
+      "sampleOutput": "4",
+      "explanation": "Traverse until the pointer becomes null.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 2 4 6 8",
+          "expectedOutput": "4",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "LL_003",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Reverse a Linked List",
+      "description": "Reverse a singly linked list iteratively.",
+      "inputFormat": "Input n and n values. Output the reversed list.",
+      "sampleInput": "4 | 1 2 3 4",
+      "sampleOutput": "4 3 2 1",
+      "explanation": "Maintain previous, current, and next pointers.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 1 2 3 4",
+          "expectedOutput": "4 3 2 1",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "LL_004",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Detect a Cycle",
+      "description": "Determine whether a singly linked list contains a cycle.",
+      "inputFormat": "For a supplied linked-list structure, output YES or NO.",
+      "sampleInput": "1 -> 2 -> 3 -> 2",
+      "sampleOutput": "YES",
+      "explanation": "Use Floyd's slow and fast pointer algorithm.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "1 -> 2 -> 3 -> 2",
+          "expectedOutput": "YES",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "LL_005",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Linked List Node",
+      "description": "What does a node in a singly linked list usually contain?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Data and next pointer | B) Only an index | C) Only a previous pointer | D) A fixed array",
+      "sampleOutput": "A",
+      "explanation": "A singly linked node stores data and a reference to the next node.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "LL_006",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Middle Node",
+      "description": "Which technique finds the middle node in one traversal?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Two nested loops | B) Slow and fast pointers | C) Sorting | D) Binary search",
+      "sampleOutput": "B",
+      "explanation": "The fast pointer moves twice as quickly as the slow pointer.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "LL_007",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Array vs Linked List",
+      "description": "Compare arrays and linked lists.",
+      "inputFormat": "Mention memory layout and access time.",
+      "sampleInput": "Compare random access.",
+      "sampleOutput": "Arrays provide O(1) indexed access; linked lists require O(n) traversal.",
+      "explanation": "Also mention insertion and memory overhead.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "LL_008",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Floyd Cycle Detection",
+      "description": "Explain why slow and fast pointers detect a cycle.",
+      "inputFormat": "Describe how the two pointers move.",
+      "sampleInput": "Slow moves one step and fast moves two.",
+      "sampleOutput": "Inside a cycle, the faster pointer eventually meets the slower pointer.",
+      "explanation": "Explain the meeting condition and O(1) extra space.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "LL_009",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "List Traversal",
+      "description": "What values are printed by this traversal?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "head = [5, 10, 15]; print(head[1])",
+      "sampleOutput": "10",
+      "explanation": "The second element has index one in this illustrative list.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "LL_010",
+      "topicId": "DSA_LINKED_LISTS",
+      "topicSlug": "linked-lists",
+      "topicName": "Linked Lists",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Pointer Update",
+      "description": "After reversing one link, what does current.next = previous achieve?",
+      "inputFormat": "Give a short answer.",
+      "sampleInput": "previous = NULL; current = firstNode; current.next = previous",
+      "sampleOutput": "The first node now points to NULL.",
+      "explanation": "This is the pointer reversal step.",
+      "solutionRequired": false
+    }
+  ]
+}

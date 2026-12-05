@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_TREES",
+  "topicSlug": "trees",
+  "topicName": "Trees",
+  "questions": [
+    {
+      "questionId": "TRE_001",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Inorder Traversal",
+      "description": "Print the inorder traversal of a binary tree.",
+      "inputFormat": "Input a binary tree in the format specified by your implementation. Output inorder values.",
+      "sampleInput": "Root 2; left 1; right 3",
+      "sampleOutput": "1 2 3",
+      "explanation": "Visit left subtree, node, then right subtree.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Root 2; left 1; right 3",
+          "expectedOutput": "1 2 3",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "TRE_002",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Count Tree Nodes",
+      "description": "Count all nodes in a binary tree.",
+      "inputFormat": "Input a tree. Output its node count.",
+      "sampleInput": "Root 1 with children 2 and 3",
+      "sampleOutput": "3",
+      "explanation": "Count one for the current node plus both subtrees.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Root 1 with children 2 and 3",
+          "expectedOutput": "3",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "TRE_003",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Level Order Traversal",
+      "description": "Print a binary tree level by level.",
+      "inputFormat": "Input a tree. Output nodes in level order.",
+      "sampleInput": "Root 1; children 2 and 3",
+      "sampleOutput": "1 2 3",
+      "explanation": "Use a queue.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Root 1; children 2 and 3",
+          "expectedOutput": "1 2 3",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "TRE_004",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Diameter of Binary Tree",
+      "description": "Find the diameter, measured in number of edges, of a binary tree.",
+      "inputFormat": "Input a tree. Output its diameter.",
+      "sampleInput": "Root 1; children 2 and 3; node 2 has child 4",
+      "sampleOutput": "3",
+      "explanation": "Compute subtree heights and update the best left-height plus right-height.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Root 1; children 2 and 3; node 2 has child 4",
+          "expectedOutput": "3",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "TRE_005",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Leaf Node",
+      "description": "What is a leaf node?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Node with no children | B) Root only | C) Node with two parents | D) Node with one child only",
+      "sampleOutput": "A",
+      "explanation": "A leaf has no children.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "TRE_006",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Tree Traversal",
+      "description": "Which traversal visits the root between the left and right subtrees?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Inorder | B) Preorder | C) Postorder | D) Level order",
+      "sampleOutput": "A",
+      "explanation": "Inorder follows left, root, right.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "TRE_007",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Tree Terminology",
+      "description": "Define root, leaf, parent, child, and height.",
+      "inputFormat": "Give a concise definition of each term.",
+      "sampleInput": "Use a small binary tree.",
+      "sampleOutput": "Root has no parent; leaf has no children; parent-child describes an edge; height is the longest downward path.",
+      "explanation": "State whether height is measured in edges or nodes.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "TRE_008",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "BFS vs DFS",
+      "description": "Compare breadth-first search and depth-first search on trees.",
+      "inputFormat": "Discuss traversal order and typical data structures.",
+      "sampleInput": "Consider a binary tree.",
+      "sampleOutput": "BFS uses a queue and visits levels; DFS explores paths using recursion or a stack.",
+      "explanation": "Give time complexity O(n) for both.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "TRE_009",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Inorder Sequence",
+      "description": "What is the inorder traversal of this tree?",
+      "inputFormat": "Output the sequence.",
+      "sampleInput": "Root 2; left child 1; right child 3",
+      "sampleOutput": "1 2 3",
+      "explanation": "Visit left, root, right.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "TRE_010",
+      "topicId": "DSA_TREES",
+      "topicSlug": "trees",
+      "topicName": "Trees",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Leaf Count",
+      "description": "How many leaves are in a full binary tree with 7 nodes?",
+      "inputFormat": "Output the number of leaves.",
+      "sampleInput": "A perfect binary tree with 7 nodes",
+      "sampleOutput": "4",
+      "explanation": "The bottom level contains four leaves.",
+      "solutionRequired": false
+    }
+  ]
+}

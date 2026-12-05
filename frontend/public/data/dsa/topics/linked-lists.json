@@ -1,0 +1,112 @@
+{
+  "topicId": "DSA_LINKED_LISTS",
+  "courseId": "DSA",
+  "topicName": "Linked Lists",
+  "topicSlug": "linked-lists",
+  "sequence": 5,
+  "description": "Dynamic node-based structures, pointer manipulation and common linked-list algorithms.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "LINKED_LISTS_01",
+      "title": "Linked List Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Nodes",
+        "Head pointer",
+        "Next pointer",
+        "Dynamic allocation"
+      ],
+      "learningObjectives": [
+        "Explain linked-list structure",
+        "Create and traverse nodes",
+        "Compare arrays and linked lists"
+      ]
+    },
+    {
+      "subtopicId": "LINKED_LISTS_02",
+      "title": "Singly Linked List Operations",
+      "sequence": 2,
+      "concepts": [
+        "Insertion",
+        "Deletion",
+        "Searching",
+        "Traversal"
+      ],
+      "learningObjectives": [
+        "Insert at different positions",
+        "Delete nodes safely",
+        "Search and traverse a list"
+      ]
+    },
+    {
+      "subtopicId": "LINKED_LISTS_03",
+      "title": "Doubly and Circular Lists",
+      "sequence": 3,
+      "concepts": [
+        "Previous pointer",
+        "Circular links",
+        "Bidirectional traversal"
+      ],
+      "learningObjectives": [
+        "Explain doubly linked lists",
+        "Implement circular traversal",
+        "Compare list variants"
+      ]
+    },
+    {
+      "subtopicId": "LINKED_LISTS_04",
+      "title": "Reversal and Pointer Techniques",
+      "sequence": 4,
+      "concepts": [
+        "Iterative reversal",
+        "Recursive reversal",
+        "Fast and slow pointers"
+      ],
+      "learningObjectives": [
+        "Reverse a linked list",
+        "Use slow and fast pointers",
+        "Find the middle node"
+      ]
+    },
+    {
+      "subtopicId": "LINKED_LISTS_05",
+      "title": "Cycle and Intersection Problems",
+      "sequence": 5,
+      "concepts": [
+        "Cycle detection",
+        "Cycle entry",
+        "List intersection"
+      ],
+      "learningObjectives": [
+        "Detect cycles with Floyd's algorithm",
+        "Find cycle starting points",
+        "Identify list intersections"
+      ]
+    },
+    {
+      "subtopicId": "LINKED_LISTS_06",
+      "title": "Advanced Linked List Problems",
+      "sequence": 6,
+      "concepts": [
+        "Merge sorted lists",
+        "Remove duplicates",
+        "Kth node from end"
+      ],
+      "learningObjectives": [
+        "Combine sorted lists",
+        "Remove repeated values",
+        "Solve pointer-based interview problems"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

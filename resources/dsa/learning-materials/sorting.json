@@ -1,0 +1,297 @@
+{
+  "topicId": "DSA_SORTING",
+  "topicSlug": "sorting",
+  "topicName": "Sorting",
+  "lessons": [
+    {
+      "lessonId": "SORTING_01",
+      "title": "Bubble Sort",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest unsorted element reaches its correct position at the end.",
+      "keyPoints": [
+        "Compare adjacent elements.",
+        "Swap when the left element is greater.",
+        "Each pass places one maximum element.",
+        "An already sorted check can stop early.",
+        "Useful for learning, not efficient for large inputs."
+      ],
+      "pseudocode": [
+        "Repeat passes through the unsorted part.",
+        "Compare adjacent values.",
+        "Swap out-of-order values.",
+        "Stop early if no swap occurred."
+      ],
+      "example": {
+        "problem": "Sort the array in ascending order.",
+        "input": "[5, 1, 4, 2]",
+        "output": "[1, 2, 4, 5]"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static void sort(int[] a) { for(int i=0;i<a.length-1;i++) { boolean swapped=false; for(int j=0;j<a.length-1-i;j++) if(a[j]>a[j+1]) { int t=a[j];a[j]=a[j+1];a[j+1]=t;swapped=true; } if(!swapped)break; } }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def sort(a):\n    a = a[:]\n    for i in range(len(a)-1):\n        swapped = False\n        for j in range(len(a)-1-i):\n            if a[j] > a[j+1]:\n                a[j], a[j+1] = a[j+1], a[j]\n                swapped = True\n        if not swapped: break\n    return a"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "void sort(int a[],int n) { for(int i=0;i<n-1;i++) { int swapped=0; for(int j=0;j<n-1-i;j++) if(a[j]>a[j+1]) { int t=a[j];a[j]=a[j+1];a[j+1]=t;swapped=1; } if(!swapped)break; } }"
+        }
+      },
+      "complexity": {
+        "time": "O(N^2) worst case; O(N) best case with early exit",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Forgetting to reduce the inner loop range.",
+        "Using >= when stability for equal values matters.",
+        "Not stopping after a swap-free pass."
+      ]
+    },
+    {
+      "lessonId": "SORTING_02",
+      "title": "Selection Sort",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "Selection sort repeatedly selects the smallest element from the unsorted portion and swaps it into the first unsorted position. The sorted portion grows from left to right.",
+      "keyPoints": [
+        "Find the minimum in the unsorted part.",
+        "Swap it with the first unsorted element.",
+        "The sorted portion grows after every pass.",
+        "It performs O(N^2) comparisons.",
+        "It generally performs fewer swaps than bubble sort."
+      ],
+      "pseudocode": [
+        "For each position i, assume it is the minimum.",
+        "Scan the remaining elements.",
+        "Update the minimum index when a smaller value appears.",
+        "Swap the minimum with position i."
+      ],
+      "example": {
+        "problem": "Sort the array in ascending order.",
+        "input": "[64, 25, 12, 22]",
+        "output": "[12, 22, 25, 64]"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static void sort(int[] a) { for(int i=0;i<a.length-1;i++) { int min=i; for(int j=i+1;j<a.length;j++) if(a[j]<a[min])min=j; int t=a[i];a[i]=a[min];a[min]=t; } }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def sort(a):\n    a = a[:]\n    for i in range(len(a)-1):\n        m = i\n        for j in range(i+1, len(a)):\n            if a[j] < a[m]: m = j\n        a[i], a[m] = a[m], a[i]\n    return a"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "void sort(int a[],int n) { for(int i=0;i<n-1;i++) { int min=i; for(int j=i+1;j<n;j++) if(a[j]<a[min])min=j; int t=a[i];a[i]=a[min];a[min]=t; } }"
+        }
+      },
+      "complexity": {
+        "time": "O(N^2)",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Swapping every time a smaller element is found instead of after the scan.",
+        "Starting the inner loop at i instead of i + 1.",
+        "Assuming selection sort is stable."
+      ]
+    },
+    {
+      "lessonId": "SORTING_03",
+      "title": "Insertion Sort",
+      "sequence": 3,
+      "difficulty": "Easy",
+      "explanation": "Insertion sort builds a sorted portion one element at a time. It takes the next element, shifts larger elements to the right, and inserts the element into its correct position.",
+      "keyPoints": [
+        "The first element is treated as sorted.",
+        "Pick the next element as the key.",
+        "Shift larger elements one position right.",
+        "Insert the key into the empty position.",
+        "Efficient for small or nearly sorted arrays."
+      ],
+      "pseudocode": [
+        "Start from index 1.",
+        "Store the current element as key.",
+        "Shift larger previous elements right.",
+        "Place key at the correct position.",
+        "Repeat until the array is sorted."
+      ],
+      "example": {
+        "problem": "Sort the array in ascending order.",
+        "input": "[5, 2, 4, 1]",
+        "output": "[1, 2, 4, 5]"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static void sort(int[] a) { for(int i=1;i<a.length;i++) { int key=a[i],j=i-1; while(j>=0 && a[j]>key) { a[j+1]=a[j];j--; } a[j+1]=key; } }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def sort(a):\n    a = a[:]\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i-1\n        while j >= 0 and a[j] > key:\n            a[j+1] = a[j]\n            j -= 1\n        a[j+1] = key\n    return a"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "void sort(int a[],int n) { for(int i=1;i<n;i++) { int key=a[i],j=i-1; while(j>=0 && a[j]>key) { a[j+1]=a[j];j--; } a[j+1]=key; } }"
+        }
+      },
+      "complexity": {
+        "time": "O(N^2) worst case; O(N) best case",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Forgetting to place the key after shifting.",
+        "Using j > 0 instead of j >= 0.",
+        "Swapping repeatedly instead of shifting."
+      ]
+    },
+    {
+      "lessonId": "SORTING_04",
+      "title": "Merge Sort",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "Merge sort uses divide and conquer. It divides the array into smaller halves, recursively sorts them, and merges the sorted halves into one sorted array.",
+      "keyPoints": [
+        "Divide the array into two halves.",
+        "Recursively sort both halves.",
+        "Merge the sorted halves.",
+        "The algorithm is stable when equal elements are merged carefully.",
+        "It requires extra memory for merging."
+      ],
+      "pseudocode": [
+        "If the range has one element, return.",
+        "Find the middle index.",
+        "Sort the left half.",
+        "Sort the right half.",
+        "Merge both sorted halves."
+      ],
+      "example": {
+        "problem": "Sort the array in ascending order.",
+        "input": "[38, 27, 43, 3]",
+        "output": "[3, 27, 38, 43]"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static void mergeSort(int[] a,int l,int r) { if(l>=r)return; int m=l+(r-l)/2; mergeSort(a,l,m); mergeSort(a,m+1,r); int[] t=new int[r-l+1]; int i=l,j=m+1,k=0; while(i<=m && j<=r)t[k++]=a[i]<=a[j]?a[i++]:a[j++]; while(i<=m)t[k++]=a[i++]; while(j<=r)t[k++]=a[j++]; for(i=0;i<t.length;i++)a[l+i]=t[i]; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def merge_sort(a):\n    if len(a) <= 1: return a\n    m = len(a)//2\n    left, right = merge_sort(a[:m]), merge_sort(a[m:])\n    result = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]: result.append(left[i]); i += 1\n        else: result.append(right[j]); j += 1\n    return result + left[i:] + right[j:]"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "void mergeSort(int a[],int l,int r) { if(l>=r)return; int m=l+(r-l)/2; mergeSort(a,l,m); mergeSort(a,m+1,r); int n=r-l+1,t[n],i=l,j=m+1,k=0; while(i<=m && j<=r)t[k++]=a[i]<=a[j]?a[i++]:a[j++]; while(i<=m)t[k++]=a[i++]; while(j<=r)t[k++]=a[j++]; for(i=0;i<n;i++)a[l+i]=t[i]; }"
+        }
+      },
+      "complexity": {
+        "time": "O(N log N)",
+        "space": "O(N) auxiliary space"
+      },
+      "commonMistakes": [
+        "Incorrectly calculating the middle index.",
+        "Forgetting to copy remaining elements during merge.",
+        "Overlapping the left and right ranges."
+      ]
+    },
+    {
+      "lessonId": "SORTING_05",
+      "title": "Quick Sort",
+      "sequence": 5,
+      "difficulty": "Medium",
+      "explanation": "Quick sort uses divide and conquer by selecting a pivot and partitioning the array so smaller values appear before it and larger values after it. It then recursively sorts the two partitions.",
+      "keyPoints": [
+        "Choose a pivot element.",
+        "Partition elements around the pivot.",
+        "Place the pivot in its final position.",
+        "Recursively sort both sides.",
+        "Worst-case time is O(N^2), but average time is O(N log N)."
+      ],
+      "pseudocode": [
+        "Choose the final element as pivot.",
+        "Move values smaller than or equal to pivot to the left.",
+        "Place pivot after those values.",
+        "Recursively sort the left and right partitions."
+      ],
+      "example": {
+        "problem": "Sort the array in ascending order.",
+        "input": "[10, 7, 8, 9, 1, 5]",
+        "output": "[1, 5, 7, 8, 9, 10]"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int partition(int[] a,int low,int high) { int p=a[high],i=low-1; for(int j=low;j<high;j++) if(a[j]<=p) { i++; int t=a[i];a[i]=a[j];a[j]=t; } int t=a[i+1];a[i+1]=a[high];a[high]=t; return i+1; } static void quickSort(int[] a,int l,int r) { if(l<r) { int p=partition(a,l,r); quickSort(a,l,p-1); quickSort(a,p+1,r); } }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def quick_sort(a):\n    a = a[:]\n    def sort(l, r):\n        if l >= r: return\n        pivot = a[r]\n        i = l-1\n        for j in range(l, r):\n            if a[j] <= pivot:\n                i += 1\n                a[i], a[j] = a[j], a[i]\n        a[i+1], a[r] = a[r], a[i+1]\n        p = i+1\n        sort(l, p-1)\n        sort(p+1, r)\n    sort(0, len(a)-1)\n    return a"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "int partition(int a[],int l,int r) { int p=a[r],i=l-1; for(int j=l;j<r;j++) if(a[j]<=p) { i++; int t=a[i];a[i]=a[j];a[j]=t; } int t=a[i+1];a[i+1]=a[r];a[r]=t; return i+1; } void quickSort(int a[],int l,int r) { if(l<r) { int p=partition(a,l,r); quickSort(a,l,p-1); quickSort(a,p+1,r); } }"
+        }
+      },
+      "complexity": {
+        "time": "O(N log N) average; O(N^2) worst case",
+        "space": "O(log N) average recursion stack; O(N) worst case"
+      },
+      "commonMistakes": [
+        "Forgetting to put the pivot in its final position.",
+        "Recursing on a range that includes the pivot again.",
+        "Assuming quick sort always runs in O(N log N)."
+      ]
+    },
+    {
+      "lessonId": "SORTING_06",
+      "title": "Counting Sort",
+      "sequence": 6,
+      "difficulty": "Medium",
+      "explanation": "Counting sort sorts integers by counting how many times each value occurs. It is efficient when the range of input values is not much larger than the number of elements. This version supports non-negative integers.",
+      "keyPoints": [
+        "Works with integer keys in a known range.",
+        "Count each value's frequency.",
+        "Rebuild the sorted array from the counts.",
+        "Time depends on N and the value range K.",
+        "This simple version does not support negative values."
+      ],
+      "pseudocode": [
+        "Find the maximum value.",
+        "Create a count array from 0 to maximum.",
+        "Count each input value.",
+        "Write each value into the output according to its count."
+      ],
+      "example": {
+        "problem": "Sort the non-negative integers.",
+        "input": "[4, 2, 2, 8, 3, 3, 1]",
+        "output": "[1, 2, 2, 3, 3, 4, 8]"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int[] sort(int[] a) { if(a.length==0)return a; int max=0; for(int x:a) { if(x<0)throw new IllegalArgumentException(); max=Math.max(max,x); } int[] count=new int[max+1],out=new int[a.length]; for(int x:a)count[x]++; int k=0; for(int v=0;v<count.length;v++)while(count[v]-->0)out[k++]=v; return out; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def counting_sort(a):\n    if not a: return []\n    if min(a) < 0: raise ValueError('Only non-negative values supported')\n    count = [0] * (max(a)+1)\n    for x in a: count[x] += 1\n    result = []\n    for value, frequency in enumerate(count):\n        result.extend([value] * frequency)\n    return result"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "void countingSort(int a[],int n) { if(n==0)return; int max=0; for(int i=0;i<n;i++) { if(a[i]<0)return; if(a[i]>max)max=a[i]; } int count[max+1]; for(int i=0;i<=max;i++)count[i]=0; for(int i=0;i<n;i++)count[a[i]]++; int k=0; for(int v=0;v<=max;v++)while(count[v]--)a[k++]=v; }"
+        }
+      },
+      "complexity": {
+        "time": "O(N + K), where K is the maximum value plus one",
+        "space": "O(K) auxiliary space"
+      },
+      "commonMistakes": [
+        "Using counting sort when the value range is extremely large.",
+        "Forgetting that this implementation supports only non-negative integers.",
+        "Allocating a count array without considering memory limits."
+      ]
+    }
+  ]
+}

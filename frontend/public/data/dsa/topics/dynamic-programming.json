@@ -1,0 +1,112 @@
+{
+  "topicId": "DSA_DYNAMIC_PROGRAMMING",
+  "courseId": "DSA",
+  "topicName": "Dynamic Programming",
+  "topicSlug": "dynamic-programming",
+  "sequence": 15,
+  "description": "Overlapping subproblems, state design, transitions, memoization and tabulation.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "DYNAMIC_PROGRAMMING_01",
+      "title": "DP Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Overlapping subproblems",
+        "Optimal substructure",
+        "State",
+        "Transition"
+      ],
+      "learningObjectives": [
+        "Recognize DP patterns",
+        "Define states",
+        "Write recurrence relations"
+      ]
+    },
+    {
+      "subtopicId": "DYNAMIC_PROGRAMMING_02",
+      "title": "Memoization",
+      "sequence": 2,
+      "concepts": [
+        "Top-down approach",
+        "Cache",
+        "Base states"
+      ],
+      "learningObjectives": [
+        "Convert recursion to memoization",
+        "Choose cache dimensions",
+        "Avoid repeated computation"
+      ]
+    },
+    {
+      "subtopicId": "DYNAMIC_PROGRAMMING_03",
+      "title": "Tabulation",
+      "sequence": 3,
+      "concepts": [
+        "Bottom-up approach",
+        "Iteration order",
+        "Space optimization"
+      ],
+      "learningObjectives": [
+        "Build DP tables",
+        "Choose evaluation order",
+        "Optimize memory when possible"
+      ]
+    },
+    {
+      "subtopicId": "DYNAMIC_PROGRAMMING_04",
+      "title": "One-Dimensional DP",
+      "sequence": 4,
+      "concepts": [
+        "Fibonacci",
+        "Climbing stairs",
+        "House robber"
+      ],
+      "learningObjectives": [
+        "Define one-dimensional states",
+        "Derive transitions",
+        "Trace table values"
+      ]
+    },
+    {
+      "subtopicId": "DYNAMIC_PROGRAMMING_05",
+      "title": "Grid and Two-Dimensional DP",
+      "sequence": 5,
+      "concepts": [
+        "Grid paths",
+        "Minimum path sum",
+        "String DP"
+      ],
+      "learningObjectives": [
+        "Define two-dimensional states",
+        "Handle boundaries",
+        "Solve grid and sequence problems"
+      ]
+    },
+    {
+      "subtopicId": "DYNAMIC_PROGRAMMING_06",
+      "title": "Knapsack and Subsequence DP",
+      "sequence": 6,
+      "concepts": [
+        "0/1 knapsack",
+        "Subset sum",
+        "Longest common subsequence",
+        "Longest increasing subsequence"
+      ],
+      "learningObjectives": [
+        "Model capacity-based choices",
+        "Solve subset-sum problems",
+        "Recognize subsequence DP patterns"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

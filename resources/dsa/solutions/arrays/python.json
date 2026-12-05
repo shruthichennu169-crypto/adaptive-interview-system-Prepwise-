@@ -1,0 +1,45 @@
+{
+    "language": "Python",
+    "topic": "Arrays",
+    "solutions": [{
+            "questionId": "ARR_001",
+            "title": "Find the Largest Element",
+            "approach": "Traverse the array and keep track of the maximum element.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(1)",
+            "sourceCode": "n = int(input())\na = list(map(int, input().split()))\nprint(max(a))"
+        },
+        {
+            "questionId": "ARR_002",
+            "title": "Find an Element",
+            "approach": "Use linear search and print the first matching zero-based index.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(1)",
+            "sourceCode": "n = int(input())\na = list(map(int, input().split()))\ntarget = int(input())\nans = -1\nfor i in range(n):\n    if a[i] == target:\n        ans = i\n        break\nprint(ans)"
+        },
+        {
+            "questionId": "ARR_003",
+            "title": "Reverse an Array In Place",
+            "approach": "Use two pointers from opposite ends and swap elements until they meet.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(1)",
+            "sourceCode": "n = int(input())\na = list(map(int, input().split()))\nl, r = 0, n - 1\nwhile l < r:\n    a[l], a[r] = a[r], a[l]\n    l += 1\n    r -= 1\nprint(*a)"
+        },
+        {
+            "questionId": "ARR_004",
+            "title": "Maximum Sum of K Consecutive Elements",
+            "approach": "Calculate the first window sum, then slide the window by adding the new element and removing the previous element.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(1) auxiliary",
+            "sourceCode": "n, k = map(int, input().split())\na = list(map(int, input().split()))\ns = sum(a[:k])\nans = s\nfor i in range(k, n):\n    s += a[i] - a[i-k]\n    ans = max(ans, s)\nprint(ans)"
+        },
+        {
+            "questionId": "ARR_005",
+            "title": "Range Sum Queries",
+            "approach": "Build a prefix sum array and answer each inclusive range query using prefix[R+1] - prefix[L].",
+            "timeComplexity": "O(N + Q)",
+            "spaceComplexity": "O(N)",
+            "sourceCode": "n = int(input())\na = list(map(int, input().split()))\nprefix = [0] * (n + 1)\nfor i in range(n):\n    prefix[i+1] = prefix[i] + a[i]\nq = int(input())\nfor _ in range(q):\n    l, r = map(int, input().split())\n    print(prefix[r+1] - prefix[l])"
+        }
+    ]
+}

@@ -1,0 +1,110 @@
+{
+  "topicId": "DSA_GREEDY",
+  "courseId": "DSA",
+  "topicName": "Greedy Algorithms",
+  "topicSlug": "greedy",
+  "sequence": 14,
+  "description": "Locally optimal choices, correctness reasoning and classic optimization problems.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "GREEDY_01",
+      "title": "Greedy Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Local optimum",
+        "Global optimum",
+        "Greedy choice"
+      ],
+      "learningObjectives": [
+        "Explain greedy decision-making",
+        "Identify candidate choices",
+        "Recognize when greedy may fail"
+      ]
+    },
+    {
+      "subtopicId": "GREEDY_02",
+      "title": "Greedy Correctness",
+      "sequence": 2,
+      "concepts": [
+        "Exchange argument",
+        "Stays-ahead argument",
+        "Optimal substructure"
+      ],
+      "learningObjectives": [
+        "Justify greedy choices",
+        "Compare greedy and dynamic programming",
+        "Construct counterexamples"
+      ]
+    },
+    {
+      "subtopicId": "GREEDY_03",
+      "title": "Interval Problems",
+      "sequence": 3,
+      "concepts": [
+        "Activity selection",
+        "Interval scheduling",
+        "Meeting rooms"
+      ],
+      "learningObjectives": [
+        "Sort intervals strategically",
+        "Select non-overlapping activities",
+        "Reason about interval boundaries"
+      ]
+    },
+    {
+      "subtopicId": "GREEDY_04",
+      "title": "Fractional and Knapsack Patterns",
+      "sequence": 4,
+      "concepts": [
+        "Value-to-weight ratio",
+        "Fractional knapsack",
+        "Limitations for 0/1 knapsack"
+      ],
+      "learningObjectives": [
+        "Apply ratio-based selection",
+        "Solve fractional knapsack",
+        "Explain why 0/1 knapsack needs other methods"
+      ]
+    },
+    {
+      "subtopicId": "GREEDY_05",
+      "title": "Greedy on Graphs",
+      "sequence": 5,
+      "concepts": [
+        "Minimum spanning tree",
+        "Kruskal",
+        "Prim"
+      ],
+      "learningObjectives": [
+        "Apply greedy edge selection",
+        "Use disjoint sets conceptually",
+        "Compare MST algorithms"
+      ]
+    },
+    {
+      "subtopicId": "GREEDY_06",
+      "title": "Greedy Applications",
+      "sequence": 6,
+      "concepts": [
+        "Huffman coding",
+        "Job sequencing",
+        "Minimum platforms"
+      ],
+      "learningObjectives": [
+        "Build greedy schedules",
+        "Understand Huffman merging",
+        "Analyze greedy complexity"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

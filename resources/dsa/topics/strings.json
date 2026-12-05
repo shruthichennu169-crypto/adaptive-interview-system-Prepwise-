@@ -1,0 +1,113 @@
+{
+  "topicId": "DSA_STRINGS",
+  "courseId": "DSA",
+  "topicName": "Strings",
+  "topicSlug": "strings",
+  "sequence": 2,
+  "description": "String representation, traversal, transformation and pattern-based problem solving.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "STRINGS_01",
+      "title": "String Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Characters and strings",
+        "Indexing",
+        "Immutability",
+        "String length"
+      ],
+      "learningObjectives": [
+        "Explain string representation",
+        "Access and traverse characters",
+        "Understand immutable and mutable strings"
+      ]
+    },
+    {
+      "subtopicId": "STRINGS_02",
+      "title": "String Operations",
+      "sequence": 2,
+      "concepts": [
+        "Concatenation",
+        "Comparison",
+        "Substring",
+        "Character conversion"
+      ],
+      "learningObjectives": [
+        "Perform common string operations",
+        "Compare strings correctly",
+        "Extract and transform substrings"
+      ]
+    },
+    {
+      "subtopicId": "STRINGS_03",
+      "title": "Frequency and Hashing",
+      "sequence": 3,
+      "concepts": [
+        "Character frequency",
+        "Frequency arrays",
+        "Hash maps",
+        "Anagrams"
+      ],
+      "learningObjectives": [
+        "Count character occurrences",
+        "Compare character distributions",
+        "Solve anagram problems"
+      ]
+    },
+    {
+      "subtopicId": "STRINGS_04",
+      "title": "Two Pointers on Strings",
+      "sequence": 4,
+      "concepts": [
+        "Left and right pointers",
+        "Palindrome checking",
+        "In-place reversal"
+      ],
+      "learningObjectives": [
+        "Apply two pointers to strings",
+        "Check palindromes",
+        "Reverse character sequences"
+      ]
+    },
+    {
+      "subtopicId": "STRINGS_05",
+      "title": "Pattern Matching",
+      "sequence": 5,
+      "concepts": [
+        "Naive matching",
+        "Prefix function",
+        "KMP overview"
+      ],
+      "learningObjectives": [
+        "Find patterns in text",
+        "Explain prefix matching",
+        "Understand KMP preprocessing"
+      ]
+    },
+    {
+      "subtopicId": "STRINGS_06",
+      "title": "Advanced String Problems",
+      "sequence": 6,
+      "concepts": [
+        "Longest common prefix",
+        "Longest substring without repetition",
+        "String parsing"
+      ],
+      "learningObjectives": [
+        "Combine string techniques",
+        "Solve substring problems",
+        "Analyze time and space complexity"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

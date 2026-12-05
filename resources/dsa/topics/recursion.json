@@ -1,0 +1,110 @@
+{
+  "topicId": "DSA_RECURSION",
+  "courseId": "DSA",
+  "topicName": "Recursion",
+  "topicSlug": "recursion",
+  "sequence": 8,
+  "description": "Recursive problem decomposition, call-stack behavior, backtracking and memoization.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "RECURSION_01",
+      "title": "Recursion Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Base case",
+        "Recursive case",
+        "Call stack"
+      ],
+      "learningObjectives": [
+        "Identify base cases",
+        "Write recursive functions",
+        "Trace recursive calls"
+      ]
+    },
+    {
+      "subtopicId": "RECURSION_02",
+      "title": "Recursion on Numbers",
+      "sequence": 2,
+      "concepts": [
+        "Factorial",
+        "Power",
+        "Digit processing"
+      ],
+      "learningObjectives": [
+        "Solve numeric problems recursively",
+        "Trace return values",
+        "Analyze recursion depth"
+      ]
+    },
+    {
+      "subtopicId": "RECURSION_03",
+      "title": "Recursion on Arrays and Strings",
+      "sequence": 3,
+      "concepts": [
+        "Traversal",
+        "Recursive search",
+        "Subsequence generation"
+      ],
+      "learningObjectives": [
+        "Process sequences recursively",
+        "Build recursive search solutions",
+        "Understand overlapping calls"
+      ]
+    },
+    {
+      "subtopicId": "RECURSION_04",
+      "title": "Divide and Conquer",
+      "sequence": 4,
+      "concepts": [
+        "Problem splitting",
+        "Recursive subproblems",
+        "Combining results"
+      ],
+      "learningObjectives": [
+        "Decompose problems",
+        "Combine recursive results",
+        "Form recurrence relations"
+      ]
+    },
+    {
+      "subtopicId": "RECURSION_05",
+      "title": "Backtracking",
+      "sequence": 5,
+      "concepts": [
+        "Choose",
+        "Explore",
+        "Undo"
+      ],
+      "learningObjectives": [
+        "Build decision trees",
+        "Implement backtracking",
+        "Prune invalid choices"
+      ]
+    },
+    {
+      "subtopicId": "RECURSION_06",
+      "title": "Recursion Optimization",
+      "sequence": 6,
+      "concepts": [
+        "Memoization",
+        "Tail recursion",
+        "Recursion depth"
+      ],
+      "learningObjectives": [
+        "Recognize repeated subproblems",
+        "Add memoization",
+        "Compare recursion and iteration"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

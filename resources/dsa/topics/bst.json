@@ -1,0 +1,112 @@
+{
+  "topicId": "DSA_BST",
+  "courseId": "DSA",
+  "topicName": "Binary Search Trees",
+  "topicSlug": "bst",
+  "sequence": 11,
+  "description": "Ordered binary trees supporting search, insertion, deletion and range queries.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "BST_01",
+      "title": "BST Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Ordering property",
+        "Left subtree",
+        "Right subtree"
+      ],
+      "learningObjectives": [
+        "Explain the BST invariant",
+        "Identify valid BSTs",
+        "Relate inorder traversal to sorted order"
+      ]
+    },
+    {
+      "subtopicId": "BST_02",
+      "title": "BST Searching",
+      "sequence": 2,
+      "concepts": [
+        "Target comparison",
+        "Iterative search",
+        "Recursive search"
+      ],
+      "learningObjectives": [
+        "Search for keys",
+        "Trace search paths",
+        "Analyze tree-height complexity"
+      ]
+    },
+    {
+      "subtopicId": "BST_03",
+      "title": "BST Insertion",
+      "sequence": 3,
+      "concepts": [
+        "Finding insertion position",
+        "Leaf insertion",
+        "Duplicate-key policy"
+      ],
+      "learningObjectives": [
+        "Insert keys correctly",
+        "Preserve the BST property",
+        "Handle duplicate values"
+      ]
+    },
+    {
+      "subtopicId": "BST_04",
+      "title": "BST Deletion",
+      "sequence": 4,
+      "concepts": [
+        "Leaf deletion",
+        "One-child deletion",
+        "Two-child deletion"
+      ],
+      "learningObjectives": [
+        "Delete nodes in all cases",
+        "Use inorder successor or predecessor",
+        "Preserve ordering"
+      ]
+    },
+    {
+      "subtopicId": "BST_05",
+      "title": "BST Queries",
+      "sequence": 5,
+      "concepts": [
+        "Minimum",
+        "Maximum",
+        "Predecessor",
+        "Successor",
+        "Range search"
+      ],
+      "learningObjectives": [
+        "Find minimum and maximum",
+        "Find predecessor and successor",
+        "Perform range queries"
+      ]
+    },
+    {
+      "subtopicId": "BST_06",
+      "title": "Balanced BST Concepts",
+      "sequence": 6,
+      "concepts": [
+        "Skewed trees",
+        "AVL overview",
+        "Red-black tree overview"
+      ],
+      "learningObjectives": [
+        "Explain degeneration",
+        "Understand balancing motivation",
+        "Compare balanced-tree guarantees"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_BST",
+  "topicSlug": "bst",
+  "topicName": "Binary Search Trees",
+  "questions": [
+    {
+      "questionId": "BST_001",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Search in a BST",
+      "description": "Search for a key in a binary search tree.",
+      "inputFormat": "Given a BST and key, output FOUND or NOT FOUND.",
+      "sampleInput": "BST values 8, 3, 10, 1, 6; key 6",
+      "sampleOutput": "FOUND",
+      "explanation": "Compare the key and choose left or right.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "BST values 8, 3, 10, 1, 6; key 6",
+          "expectedOutput": "FOUND",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "BST_002",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Find Minimum in BST",
+      "description": "Find the minimum value in a non-empty BST.",
+      "inputFormat": "Input BST values. Output the minimum.",
+      "sampleInput": "8 3 10 1 6",
+      "sampleOutput": "1",
+      "explanation": "Follow left child pointers.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "8 3 10 1 6",
+          "expectedOutput": "1",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "BST_003",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Insert into BST",
+      "description": "Insert a distinct key into a binary search tree.",
+      "inputFormat": "Input existing values and key. Output inorder traversal.",
+      "sampleInput": "5 | 8 3 10 1 6 | 4",
+      "sampleOutput": "1 3 4 6 8 10",
+      "explanation": "Follow BST ordering to find the insertion position.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "5 | 8 3 10 1 6 | 4",
+          "expectedOutput": "1 3 4 6 8 10",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "BST_004",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Validate BST",
+      "description": "Determine whether a binary tree satisfies strict BST ordering.",
+      "inputFormat": "Input a binary tree. Output YES or NO.",
+      "sampleInput": "Root 5; left 3; right 8; node 3 right child 6",
+      "sampleOutput": "NO",
+      "explanation": "Carry valid lower and upper bounds through recursion.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Root 5; left 3; right 8; node 3 right child 6",
+          "expectedOutput": "NO",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "BST_005",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "BST Property",
+      "description": "Which ordering property defines a strict BST?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Left values smaller and right values larger | B) Every node has two children | C) All values are equal | D) Root is always minimum",
+      "sampleOutput": "A",
+      "explanation": "Every node's entire left subtree is smaller and right subtree larger.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "BST_006",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "BST Inorder",
+      "description": "What does inorder traversal of a BST with distinct keys produce?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Ascending order | B) Descending order always | C) Random order | D) Level order",
+      "sampleOutput": "A",
+      "explanation": "Inorder traversal visits left, root, right.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "BST_007",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "BST vs Binary Tree",
+      "description": "Differentiate a binary tree from a binary search tree.",
+      "inputFormat": "Explain the ordering constraint.",
+      "sampleInput": "Consider a node with left and right children.",
+      "sampleOutput": "A binary tree has at most two children per node; a BST also maintains key ordering.",
+      "explanation": "Not every binary tree is a BST.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "BST_008",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "BST Complexity",
+      "description": "Explain why BST operations can be O(log n) or O(n).",
+      "inputFormat": "Discuss balanced and skewed trees.",
+      "sampleInput": "Compare a balanced tree with a chain-shaped tree.",
+      "sampleOutput": "Balanced height gives O(log n); a skewed tree can have height O(n).",
+      "explanation": "Mention self-balancing BSTs.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "BST_009",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "BST Inorder",
+      "description": "What is printed by inorder traversal?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "Root 4; left 2; right 6",
+      "sampleOutput": "2 4 6",
+      "explanation": "Inorder returns sorted keys for a BST.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "BST_010",
+      "topicId": "DSA_BST",
+      "topicSlug": "bst",
+      "topicName": "Binary Search Trees",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "BST Search Direction",
+      "description": "At a BST node with value 10, where should key 7 be searched?",
+      "inputFormat": "Choose left or right.",
+      "sampleInput": "Current node = 10; key = 7",
+      "sampleOutput": "LEFT",
+      "explanation": "A smaller key is searched in the left subtree.",
+      "solutionRequired": false
+    }
+  ]
+}

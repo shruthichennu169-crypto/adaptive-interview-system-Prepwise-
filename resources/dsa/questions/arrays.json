@@ -1,0 +1,210 @@
+{
+    "questionBankId": "DSA_ARRAYS_QB",
+    "courseId": "DSA",
+    "topicId": "DSA_ARRAYS",
+    "topicName": "Arrays",
+    "version": 1,
+    "totalQuestions": 10,
+    "supportedLanguages": ["Java", "Python", "C"],
+    "difficultyLevels": ["Easy", "Medium", "Hard"],
+    "questions": [{
+            "questionId": "ARR_001",
+            "subtopicId": "ARRAYS_01",
+            "title": "Find the Largest Element",
+            "questionType": "Coding",
+            "difficulty": "Easy",
+            "description": "Given an array of N integers, find and print the largest element.",
+            "inputFormat": "The first line contains N. The second line contains N space-separated integers.",
+            "outputFormat": "Print the largest element.",
+            "constraints": ["1 <= N <= 100000", "-1000000000 <= array[i] <= 1000000000"],
+            "sampleTestCases": [
+                { "input": "5\n10 25 7 40 15", "output": "40" },
+                { "input": "4\n-5 -2 -10 -1", "output": "-1" }
+            ],
+            "hiddenTestCases": [
+                { "input": "1\n100", "output": "100" },
+                { "input": "4\n0 0 0 0", "output": "0" }
+            ],
+            "supportedLanguages": ["Java", "Python", "C"],
+            "tags": ["array", "traversal", "maximum"]
+        },
+        {
+            "questionId": "ARR_002",
+            "subtopicId": "ARRAYS_02",
+            "title": "Find an Element",
+            "questionType": "Coding",
+            "difficulty": "Easy",
+            "description": "Given an array and a target value, find the first occurrence of the target. Print its zero-based index. If it is not present, print -1.",
+            "inputFormat": "The first line contains N. The second line contains N integers. The third line contains the target.",
+            "outputFormat": "Print the first index of the target or -1.",
+            "constraints": ["1 <= N <= 100000"],
+            "sampleTestCases": [
+                { "input": "5\n10 20 30 40 50\n30", "output": "2" },
+                { "input": "4\n1 2 3 4\n8", "output": "-1" }
+            ],
+            "hiddenTestCases": [
+                { "input": "5\n2 4 2 6 2\n2", "output": "0" },
+                { "input": "1\n9\n9", "output": "0" }
+            ],
+            "supportedLanguages": ["Java", "Python", "C"],
+            "tags": ["array", "linear-search", "index"]
+        },
+        {
+            "questionId": "ARR_003",
+            "subtopicId": "ARRAYS_03",
+            "title": "Reverse an Array In Place",
+            "questionType": "Coding",
+            "difficulty": "Easy",
+            "description": "Reverse the given array using the two-pointer technique without creating another array.",
+            "inputFormat": "The first line contains N. The second line contains N integers.",
+            "outputFormat": "Print the reversed array.",
+            "constraints": ["1 <= N <= 100000"],
+            "sampleTestCases": [
+                { "input": "5\n1 2 3 4 5", "output": "5 4 3 2 1" },
+                { "input": "4\n10 20 30 40", "output": "40 30 20 10" }
+            ],
+            "hiddenTestCases": [
+                { "input": "1\n7", "output": "7" },
+                { "input": "3\n-1 0 5", "output": "5 0 -1" }
+            ],
+            "supportedLanguages": ["Java", "Python", "C"],
+            "tags": ["array", "two-pointers", "reversal"]
+        },
+        {
+            "questionId": "ARR_004",
+            "subtopicId": "ARRAYS_04",
+            "title": "Maximum Sum of K Consecutive Elements",
+            "questionType": "Coding",
+            "difficulty": "Medium",
+            "description": "Given an array and an integer K, find the maximum sum of any K consecutive elements using the sliding window technique.",
+            "inputFormat": "The first line contains N and K. The second line contains N integers.",
+            "outputFormat": "Print the maximum window sum.",
+            "constraints": ["1 <= K <= N <= 100000", "-1000000000 <= array[i] <= 1000000000"],
+            "sampleTestCases": [
+                { "input": "6 3\n2 1 5 1 3 2", "output": "9" },
+                { "input": "4 2\n-5 -2 -3 -4", "output": "-5" }
+            ],
+            "hiddenTestCases": [
+                { "input": "3 3\n1 2 3", "output": "6" },
+                { "input": "4 1\n-8 -2 -5 -1", "output": "-1" }
+            ],
+            "supportedLanguages": ["Java", "Python", "C"],
+            "tags": ["array", "sliding-window", "subarray"]
+        },
+        {
+            "questionId": "ARR_005",
+            "subtopicId": "ARRAYS_05",
+            "title": "Range Sum Queries",
+            "questionType": "Coding",
+            "difficulty": "Medium",
+            "description": "Build a prefix sum array and answer Q range-sum queries. Each query contains L and R, and the range is inclusive and zero-indexed.",
+            "inputFormat": "The first line contains N. The second line contains N integers. The third line contains Q. The next Q lines contain L and R.",
+            "outputFormat": "Print the sum for each query on a separate line.",
+            "constraints": ["1 <= N, Q <= 100000", "0 <= L <= R < N"],
+            "sampleTestCases": [
+                { "input": "5\n2 4 6 8 10\n3\n0 2\n1 3\n2 2", "output": "12\n18\n6" }
+            ],
+            "hiddenTestCases": [
+                { "input": "4\n-2 5 -1 3\n2\n0 3\n1 2", "output": "5\n4" }
+            ],
+            "supportedLanguages": ["Java", "Python", "C"],
+            "tags": ["array", "prefix-sum", "range-query"]
+        },
+        {
+            "questionId": "ARR_006",
+            "subtopicId": "ARRAYS_01",
+            "title": "Array Indexing",
+            "questionType": "MCQ",
+            "difficulty": "Easy",
+            "description": "An array contains 8 elements and uses zero-based indexing. What is the index of its last element?",
+            "options": [
+                { "optionId": "A", "text": "8" },
+                { "optionId": "B", "text": "7" },
+                { "optionId": "C", "text": "6" },
+                { "optionId": "D", "text": "9" }
+            ],
+            "correctAnswer": "B",
+            "explanation": "In zero-based indexing, the first element is at index 0. Therefore, the last index of an array of size 8 is 8 - 1 = 7.",
+            "tags": ["array", "indexing", "basics"]
+        },
+        {
+            "questionId": "ARR_007",
+            "subtopicId": "ARRAYS_02",
+            "title": "Time Complexity of Linear Search",
+            "questionType": "MCQ",
+            "difficulty": "Easy",
+            "description": "What is the worst-case time complexity of linear search in an array of N elements?",
+            "options": [
+                { "optionId": "A", "text": "O(1)" },
+                { "optionId": "B", "text": "O(log N)" },
+                { "optionId": "C", "text": "O(N)" },
+                { "optionId": "D", "text": "O(N squared)" }
+            ],
+            "correctAnswer": "C",
+            "explanation": "In the worst case, linear search checks every element before finding the target or determining that it is absent.",
+            "tags": ["array", "linear-search", "complexity"]
+        },
+        {
+            "questionId": "ARR_008",
+            "subtopicId": "ARRAYS_03",
+            "title": "Explain the Two-Pointer Technique",
+            "questionType": "Theory",
+            "difficulty": "Easy",
+            "description": "What is the two-pointer technique? Explain how it works when reversing an array. Mention one advantage and one use case.",
+            "expectedAnswerPoints": [
+                "Uses two indices or pointers to process an array.",
+                "One pointer starts at the beginning and the other at the end.",
+                "Swap the elements and move both pointers towards the center.",
+                "Can reverse an array in O(N) time and O(1) auxiliary space.",
+                "Useful for reversing arrays and solving pair-related problems."
+            ],
+            "tags": ["array", "two-pointers", "interview"]
+        },
+        {
+            "questionId": "ARR_009",
+            "subtopicId": "ARRAYS_04",
+            "title": "Explain the Sliding Window Technique",
+            "questionType": "Theory",
+            "difficulty": "Medium",
+            "description": "Explain the sliding window technique. Differentiate between fixed-size and variable-size windows and give one use case for each.",
+            "expectedAnswerPoints": [
+                "Maintains a window over a continuous portion of an array.",
+                "Fixed-size windows always contain a fixed number of elements.",
+                "Variable-size windows expand or shrink based on a condition.",
+                "Can avoid repeatedly calculating results for overlapping subarrays.",
+                "Examples include maximum sum of K consecutive elements and longest subarray satisfying a condition."
+            ],
+            "tags": ["array", "sliding-window", "interview"]
+        },
+        {
+            "questionId": "ARR_010",
+            "subtopicId": "ARRAYS_01",
+            "title": "Predict the Array Output",
+            "questionType": "Output Based",
+            "difficulty": "Easy",
+            "description": "Predict the output of the following code.",
+            "code": "int a[] = {2, 4, 6, 8};\nint sum = 0;\nfor (int i = 0; i < 4; i++) {\n    sum += a[i];\n}\nprintf(\"%d\", sum);",
+            "language": "C",
+            "options": [
+                { "optionId": "A", "text": "10" },
+                { "optionId": "B", "text": "16" },
+                { "optionId": "C", "text": "20" },
+                { "optionId": "D", "text": "24" }
+            ],
+            "correctAnswer": "C",
+            "explanation": "The loop adds all array elements: 2 + 4 + 6 + 8 = 20.",
+            "tags": ["array", "traversal", "output-prediction"]
+        }
+    ],
+    "metadata": {
+        "contentLevel": "Placement and Interview",
+        "status": "draft",
+        "createdFor": "PrepWise Normal Practice",
+        "questionDistribution": {
+            "Coding": 5,
+            "MCQ": 2,
+            "Theory": 2,
+            "Output Based": 1
+        }
+    }
+}

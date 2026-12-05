@@ -1,0 +1,242 @@
+{
+  "topicId": "DSA_HEAPS",
+  "topicSlug": "heaps",
+  "topicName": "Heaps",
+  "lessons": [
+    {
+      "lessonId": "HEAPS_001",
+      "title": "Heap Fundamentals and Properties",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "A heap is a complete binary tree that follows a specific ordering rule. In a max heap, every parent is greater than or equal to its children. In a min heap, every parent is smaller than or equal to its children. Heaps are commonly stored in arrays.",
+      "keyPoints": [
+        "A heap is a complete binary tree.",
+        "Max heap: parent is greater than or equal to its children.",
+        "Min heap: parent is smaller than or equal to its children.",
+        "For a zero-based array, parent of i is (i - 1) // 2.",
+        "Left child is 2 * i + 1 and right child is 2 * i + 2."
+      ],
+      "pseudocode": "For a node at index i:\nParent = (i - 1) / 2\nLeft child = 2 * i + 1\nRight child = 2 * i + 2",
+      "example": "For array [50, 30, 40, 10, 20], the node at index 1 is 30. Its parent is at index 0 and its children are at indices 3 and 4.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "public class Main {\n    public static void main(String[] args) {\n        int i = 1;\n        System.out.println(\"Parent: \" + ((i - 1) / 2));\n        System.out.println(\"Left child: \" + (2 * i + 1));\n        System.out.println(\"Right child: \" + (2 * i + 2));\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "i = 1\nprint(\"Parent:\", (i - 1) // 2)\nprint(\"Left child:\", 2 * i + 1)\nprint(\"Right child:\", 2 * i + 2)"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nint main(void) {\n    int i = 1;\n    printf(\"Parent: %d\\n\", (i - 1) / 2);\n    printf(\"Left child: %d\\n\", 2 * i + 1);\n    printf(\"Right child: %d\\n\", 2 * i + 2);\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(1) for calculating parent and child indices.",
+        "space": "O(1) auxiliary space."
+      },
+      "commonMistakes": [
+        "Using one-based indexing formulas with a zero-based array.",
+        "Assuming a heap is always a fully filled binary tree.",
+        "Confusing heap ordering with a fully sorted array."
+      ]
+    },
+    {
+      "lessonId": "HEAPS_002",
+      "title": "Min Heap and Max Heap",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "A min heap keeps the smallest value at the root. A max heap keeps the largest value at the root. Both maintain the complete binary tree structure and their ordering property.",
+      "keyPoints": [
+        "The root of a min heap is the minimum element.",
+        "The root of a max heap is the maximum element.",
+        "Siblings do not need to be sorted.",
+        "A heap is not the same as a sorted array."
+      ],
+      "pseudocode": "To check a max heap:\nFor every parent, compare it with its existing children.\nIf a parent is smaller than a child, the max heap property is violated.",
+      "example": "Array [50, 30, 40, 10, 20] is a max heap because each parent is greater than its children.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "public class Main {\n    static boolean isMaxHeap(int[] a) {\n        for (int i = 0; i < a.length / 2; i++) {\n            int left = 2 * i + 1;\n            int right = 2 * i + 2;\n\n            if (left < a.length && a[i] < a[left])\n                return false;\n\n            if (right < a.length && a[i] < a[right])\n                return false;\n        }\n        return true;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {50, 30, 40, 10, 20};\n        System.out.println(isMaxHeap(a));\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def is_max_heap(a):\n    for i in range(len(a) // 2):\n        left = 2 * i + 1\n        right = 2 * i + 2\n\n        if left < len(a) and a[i] < a[left]:\n            return False\n        if right < len(a) and a[i] < a[right]:\n            return False\n\n    return True\n\n\na = [50, 30, 40, 10, 20]\nprint(is_max_heap(a))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <stdbool.h>\n\nbool isMaxHeap(int a[], int n) {\n    for (int i = 0; i < n / 2; i++) {\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n\n        if (left < n && a[i] < a[left])\n            return false;\n\n        if (right < n && a[i] < a[right])\n            return false;\n    }\n    return true;\n}\n\nint main(void) {\n    int a[] = {50, 30, 40, 10, 20};\n    int n = sizeof(a) / sizeof(a[0]);\n\n    printf(\"%s\\n\", isMaxHeap(a, n) ? \"Max Heap\" : \"Not a Max Heap\");\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n) to check all parent-child relationships.",
+        "space": "O(1) auxiliary space."
+      },
+      "commonMistakes": [
+        "Checking only the root instead of every parent.",
+        "Assuming the left child must be greater than the right child.",
+        "Thinking every level must be sorted."
+      ]
+    },
+    {
+      "lessonId": "HEAPS_003",
+      "title": "Heapify and Building a Heap",
+      "sequence": 3,
+      "difficulty": "Medium",
+      "explanation": "Heapify is the process of restoring the heap property at a node. For a max heap, the parent is compared with its children and swapped with the largest child when necessary. Building a heap applies heapify from the last non-leaf node up to the root.",
+      "keyPoints": [
+        "Leaf nodes already satisfy the heap property.",
+        "The last non-leaf node is at index n / 2 - 1.",
+        "Heapify moves an element down the tree.",
+        "Building a heap takes O(n) time."
+      ],
+      "pseudocode": "Start at the last non-leaf node.\nCompare the node with its children.\nSwap with the largest child if needed.\nContinue heapifying the affected subtree.\nMove towards the root.",
+      "example": "For [10, 30, 20, 5, 15], heapifying from the bottom can produce a valid max heap [30, 15, 20, 5, 10].",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "public class Main {\n    static void heapify(int[] a, int n, int i) {\n        int largest = i;\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n\n        if (left < n && a[left] > a[largest])\n            largest = left;\n\n        if (right < n && a[right] > a[largest])\n            largest = right;\n\n        if (largest != i) {\n            int temp = a[i];\n            a[i] = a[largest];\n            a[largest] = temp;\n            heapify(a, n, largest);\n        }\n    }\n\n    static void buildHeap(int[] a) {\n        for (int i = a.length / 2 - 1; i >= 0; i--)\n            heapify(a, a.length, i);\n    }\n\n    public static void main(String[] args) {\n        int[] a = {10, 30, 20, 5, 15};\n        buildHeap(a);\n        for (int x : a) System.out.print(x + \" \");\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def heapify(a, n, i):\n    largest = i\n    left = 2 * i + 1\n    right = 2 * i + 2\n\n    if left < n and a[left] > a[largest]:\n        largest = left\n    if right < n and a[right] > a[largest]:\n        largest = right\n\n    if largest != i:\n        a[i], a[largest] = a[largest], a[i]\n        heapify(a, n, largest)\n\n\ndef build_heap(a):\n    for i in range(len(a) // 2 - 1, -1, -1):\n        heapify(a, len(a), i)\n\n\na = [10, 30, 20, 5, 15]\nbuild_heap(a)\nprint(a)"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nvoid heapify(int a[], int n, int i) {\n    int largest = i;\n    int left = 2 * i + 1;\n    int right = 2 * i + 2;\n\n    if (left < n && a[left] > a[largest])\n        largest = left;\n    if (right < n && a[right] > a[largest])\n        largest = right;\n\n    if (largest != i) {\n        int temp = a[i];\n        a[i] = a[largest];\n        a[largest] = temp;\n        heapify(a, n, largest);\n    }\n}\n\nvoid buildHeap(int a[], int n) {\n    for (int i = n / 2 - 1; i >= 0; i--)\n        heapify(a, n, i);\n}\n\nint main(void) {\n    int a[] = {10, 30, 20, 5, 15};\n    int n = sizeof(a) / sizeof(a[0]);\n\n    buildHeap(a, n);\n\n    for (int i = 0; i < n; i++)\n        printf(\"%d \", a[i]);\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n) to build a heap; O(log n) for one heapify operation.",
+        "space": "O(log n) recursion stack for heapify."
+      },
+      "commonMistakes": [
+        "Starting heap construction from the root.",
+        "Forgetting to continue heapifying after a swap.",
+        "Claiming building a heap takes O(n log n) in the bottom-up method."
+      ]
+    },
+    {
+      "lessonId": "HEAPS_004",
+      "title": "Insertion into a Binary Heap",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "To insert into a max heap, place the new value at the end of the array and move it upwards while it is greater than its parent. This process is called sift-up or bubble-up.",
+      "keyPoints": [
+        "Insert the value at the next available position.",
+        "Compare it with its parent.",
+        "Swap while the heap property is violated.",
+        "Insertion takes O(log n) time."
+      ],
+      "pseudocode": "Add the new value at the end.\nWhile it is not the root and it is greater than its parent:\nSwap it with its parent.\nStop when the max heap property is restored.",
+      "example": "Insert 45 into max heap [50, 30, 40, 10, 20]. The value is added at the end and remains there because its parent is 40, which is smaller? It swaps with 40, then stops below 50. Result: [50, 30, 45, 10, 20, 40].",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.ArrayList;\n\npublic class Main {\n    static void insert(ArrayList<Integer> heap, int value) {\n        heap.add(value);\n        int i = heap.size() - 1;\n\n        while (i > 0) {\n            int parent = (i - 1) / 2;\n            if (heap.get(parent) >= heap.get(i))\n                break;\n\n            int temp = heap.get(parent);\n            heap.set(parent, heap.get(i));\n            heap.set(i, temp);\n            i = parent;\n        }\n    }\n\n    public static void main(String[] args) {\n        ArrayList<Integer> heap =\n            new ArrayList<>(java.util.Arrays.asList(50, 30, 40, 10, 20));\n\n        insert(heap, 45);\n        System.out.println(heap);\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def insert(heap, value):\n    heap.append(value)\n    i = len(heap) - 1\n\n    while i > 0:\n        parent = (i - 1) // 2\n        if heap[parent] >= heap[i]:\n            break\n\n        heap[parent], heap[i] = heap[i], heap[parent]\n        i = parent\n\n\nheap = [50, 30, 40, 10, 20]\ninsert(heap, 45)\nprint(heap)"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nvoid insert(int heap[], int *n, int value) {\n    int i = (*n)++;\n    heap[i] = value;\n\n    while (i > 0) {\n        int parent = (i - 1) / 2;\n\n        if (heap[parent] >= heap[i])\n            break;\n\n        int temp = heap[parent];\n        heap[parent] = heap[i];\n        heap[i] = temp;\n\n        i = parent;\n    }\n}\n\nint main(void) {\n    int heap[100] = {50, 30, 40, 10, 20};\n    int n = 5;\n\n    insert(heap, &n, 45);\n\n    for (int i = 0; i < n; i++)\n        printf(\"%d \", heap[i]);\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(log n) per insertion.",
+        "space": "O(1) auxiliary space for iterative insertion."
+      },
+      "commonMistakes": [
+        "Inserting at the root instead of at the end.",
+        "Comparing with a child instead of the parent.",
+        "Forgetting to update the current index after swapping.",
+        "Exceeding the fixed C array capacity."
+      ]
+    },
+    {
+      "lessonId": "HEAPS_005",
+      "title": "Deletion and Extract Root",
+      "sequence": 5,
+      "difficulty": "Medium",
+      "explanation": "In a max heap, extracting the root removes the maximum value. Replace the root with the last element, reduce the heap size, and heapify down from the root to restore the max heap property.",
+      "keyPoints": [
+        "The root contains the maximum value in a max heap.",
+        "Move the last element to the root.",
+        "Reduce the heap size.",
+        "Heapify down using the larger child.",
+        "Extraction takes O(log n) time."
+      ],
+      "pseudocode": "Save the root value.\nMove the last element to the root.\nDecrease the heap size.\nHeapify down from index 0.\nReturn the saved root.",
+      "example": "For max heap [50, 30, 40, 10, 20], extracting the root removes 50. The last value moves to the root and heapify restores the heap: [40, 30, 20, 10].",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "public class Main {\n    static void heapify(int[] a, int n, int i) {\n        int largest = i;\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n\n        if (left < n && a[left] > a[largest])\n            largest = left;\n        if (right < n && a[right] > a[largest])\n            largest = right;\n\n        if (largest != i) {\n            int temp = a[i];\n            a[i] = a[largest];\n            a[largest] = temp;\n            heapify(a, n, largest);\n        }\n    }\n\n    static int extractMax(int[] a, int n) {\n        if (n <= 0) throw new IllegalStateException(\"Heap is empty\");\n\n        int result = a[0];\n        a[0] = a[n - 1];\n        heapify(a, n - 1, 0);\n        return result;\n    }\n\n    public static void main(String[] args) {\n        int[] heap = {50, 30, 40, 10, 20};\n        System.out.println(extractMax(heap, heap.length));\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def heapify(a, n, i):\n    largest = i\n    left = 2 * i + 1\n    right = 2 * i + 2\n\n    if left < n and a[left] > a[largest]:\n        largest = left\n    if right < n and a[right] > a[largest]:\n        largest = right\n\n    if largest != i:\n        a[i], a[largest] = a[largest], a[i]\n        heapify(a, n, largest)\n\n\ndef extract_max(heap):\n    if not heap:\n        raise IndexError(\"Heap is empty\")\n\n    result = heap[0]\n    last = heap.pop()\n\n    if heap:\n        heap[0] = last\n        heapify(heap, len(heap), 0)\n\n    return result\n\n\nheap = [50, 30, 40, 10, 20]\nprint(extract_max(heap))\nprint(heap)"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <stdbool.h>\n\nvoid heapify(int a[], int n, int i) {\n    int largest = i;\n    int left = 2 * i + 1;\n    int right = 2 * i + 2;\n\n    if (left < n && a[left] > a[largest])\n        largest = left;\n    if (right < n && a[right] > a[largest])\n        largest = right;\n\n    if (largest != i) {\n        int temp = a[i];\n        a[i] = a[largest];\n        a[largest] = temp;\n        heapify(a, n, largest);\n    }\n}\n\nint extractMax(int a[], int *n) {\n    if (*n <= 0) return -1;\n\n    int result = a[0];\n    a[0] = a[*n - 1];\n    (*n)--;\n\n    if (*n > 0)\n        heapify(a, *n, 0);\n\n    return result;\n}\n\nint main(void) {\n    int heap[] = {50, 30, 40, 10, 20};\n    int n = 5;\n\n    printf(\"Extracted: %d\\n\", extractMax(heap, &n));\n\n    for (int i = 0; i < n; i++)\n        printf(\"%d \", heap[i]);\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(log n) per extraction.",
+        "space": "O(log n) recursion stack for heapify."
+      },
+      "commonMistakes": [
+        "Removing the root without moving the last element.",
+        "Heapifying before reducing the heap size.",
+        "Using the smaller child when restoring a max heap.",
+        "Extracting from an empty heap without checking."
+      ]
+    },
+    {
+      "lessonId": "HEAPS_006",
+      "title": "Heap Sort",
+      "sequence": 6,
+      "difficulty": "Medium",
+      "explanation": "Heap sort uses a max heap to sort an array in ascending order. First build a max heap. Then repeatedly swap the root with the last element in the active heap, reduce the heap size, and heapify the root.",
+      "keyPoints": [
+        "Build a max heap from the input array.",
+        "The largest value is at the root.",
+        "Swap the root with the last active element.",
+        "Reduce the active heap size and heapify.",
+        "Heap sort takes O(n log n) time.",
+        "Heap sort sorts in place and is not stable."
+      ],
+      "pseudocode": "Build a max heap.\nFor end from n - 1 down to 1:\nSwap the root with the element at end.\nHeapify the reduced heap.\nThe array becomes sorted in ascending order.",
+      "example": "Input [4, 10, 3, 5, 1] becomes [1, 3, 4, 5, 10] after heap sort.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "public class Main {\n    static void heapify(int[] a, int n, int i) {\n        int largest = i;\n        int left = 2 * i + 1;\n        int right = 2 * i + 2;\n\n        if (left < n && a[left] > a[largest])\n            largest = left;\n        if (right < n && a[right] > a[largest])\n            largest = right;\n\n        if (largest != i) {\n            int temp = a[i];\n            a[i] = a[largest];\n            a[largest] = temp;\n            heapify(a, n, largest);\n        }\n    }\n\n    static void heapSort(int[] a) {\n        int n = a.length;\n\n        for (int i = n / 2 - 1; i >= 0; i--)\n            heapify(a, n, i);\n\n        for (int end = n - 1; end > 0; end--) {\n            int temp = a[0];\n            a[0] = a[end];\n            a[end] = temp;\n            heapify(a, end, 0);\n        }\n    }\n\n    public static void main(String[] args) {\n        int[] a = {4, 10, 3, 5, 1};\n        heapSort(a);\n        for (int x : a) System.out.print(x + \" \");\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def heapify(a, n, i):\n    largest = i\n    left = 2 * i + 1\n    right = 2 * i + 2\n\n    if left < n and a[left] > a[largest]:\n        largest = left\n    if right < n and a[right] > a[largest]:\n        largest = right\n\n    if largest != i:\n        a[i], a[largest] = a[largest], a[i]\n        heapify(a, n, largest)\n\n\ndef heap_sort(a):\n    n = len(a)\n\n    for i in range(n // 2 - 1, -1, -1):\n        heapify(a, n, i)\n\n    for end in range(n - 1, 0, -1):\n        a[0], a[end] = a[end], a[0]\n        heapify(a, end, 0)\n\n\na = [4, 10, 3, 5, 1]\nheap_sort(a)\nprint(a)"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nvoid heapify(int a[], int n, int i) {\n    int largest = i;\n    int left = 2 * i + 1;\n    int right = 2 * i + 2;\n\n    if (left < n && a[left] > a[largest])\n        largest = left;\n    if (right < n && a[right] > a[largest])\n        largest = right;\n\n    if (largest != i) {\n        int temp = a[i];\n        a[i] = a[largest];\n        a[largest] = temp;\n        heapify(a, n, largest);\n    }\n}\n\nvoid heapSort(int a[], int n) {\n    for (int i = n / 2 - 1; i >= 0; i--)\n        heapify(a, n, i);\n\n    for (int end = n - 1; end > 0; end--) {\n        int temp = a[0];\n        a[0] = a[end];\n        a[end] = temp;\n        heapify(a, end, 0);\n    }\n}\n\nint main(void) {\n    int a[] = {4, 10, 3, 5, 1};\n    int n = sizeof(a) / sizeof(a[0]);\n\n    heapSort(a, n);\n\n    for (int i = 0; i < n; i++)\n        printf(\"%d \", a[i]);\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n log n) in best, average, and worst cases.",
+        "space": "O(log n) recursion stack for heapify; sorting is in place."
+      },
+      "commonMistakes": [
+        "Forgetting to reduce the active heap size after each swap.",
+        "Using the wrong child when heapifying.",
+        "Confusing ascending and descending heap sort.",
+        "Assuming heap sort is stable."
+      ]
+    }
+  ]
+}

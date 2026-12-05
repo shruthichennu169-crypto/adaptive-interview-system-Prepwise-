@@ -1,0 +1,112 @@
+{
+  "topicId": "DSA_HEAPS",
+  "courseId": "DSA",
+  "topicName": "Heaps",
+  "topicSlug": "heaps",
+  "sequence": 12,
+  "description": "Complete binary trees with heap ordering, priority queues and top-k algorithms.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "HEAPS_01",
+      "title": "Heap Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Complete binary tree",
+        "Min heap",
+        "Max heap",
+        "Heap property"
+      ],
+      "learningObjectives": [
+        "Explain heap structure",
+        "Distinguish min and max heaps",
+        "Map nodes to array indices"
+      ]
+    },
+    {
+      "subtopicId": "HEAPS_02",
+      "title": "Heap Operations",
+      "sequence": 2,
+      "concepts": [
+        "Insert",
+        "Extract root",
+        "Sift up",
+        "Sift down"
+      ],
+      "learningObjectives": [
+        "Insert values",
+        "Remove the root",
+        "Restore heap order"
+      ]
+    },
+    {
+      "subtopicId": "HEAPS_03",
+      "title": "Heap Construction",
+      "sequence": 3,
+      "concepts": [
+        "Heapify",
+        "Bottom-up build",
+        "Build complexity"
+      ],
+      "learningObjectives": [
+        "Build a heap from an array",
+        "Trace heapify",
+        "Explain O(N) construction"
+      ]
+    },
+    {
+      "subtopicId": "HEAPS_04",
+      "title": "Heap Sort",
+      "sequence": 4,
+      "concepts": [
+        "Repeated extraction",
+        "In-place sorting",
+        "Heap order"
+      ],
+      "learningObjectives": [
+        "Perform heap sort",
+        "Trace extraction steps",
+        "Analyze complexity"
+      ]
+    },
+    {
+      "subtopicId": "HEAPS_05",
+      "title": "Priority Queue Applications",
+      "sequence": 5,
+      "concepts": [
+        "Task priorities",
+        "K largest elements",
+        "K smallest elements"
+      ],
+      "learningObjectives": [
+        "Use priority queues",
+        "Solve top-k problems",
+        "Select min or max heap appropriately"
+      ]
+    },
+    {
+      "subtopicId": "HEAPS_06",
+      "title": "Advanced Heap Problems",
+      "sequence": 6,
+      "concepts": [
+        "Merge sorted sequences",
+        "Running median",
+        "Two heaps"
+      ],
+      "learningObjectives": [
+        "Merge sorted data",
+        "Maintain a running median",
+        "Combine heaps for efficient queries"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

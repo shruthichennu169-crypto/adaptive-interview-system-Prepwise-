@@ -1,0 +1,45 @@
+{
+    "language": "C",
+    "topic": "Arrays",
+    "solutions": [{
+            "questionId": "ARR_001",
+            "title": "Find the Largest Element",
+            "approach": "Traverse the array and keep track of the maximum element.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(1)",
+            "sourceCode": "#include <stdio.h>\n#include <limits.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    long long x, max = LLONG_MIN;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%lld\", &x);\n        if (x > max) max = x;\n    }\n    printf(\"%lld\\n\", max);\n    return 0;\n}"
+        },
+        {
+            "questionId": "ARR_002",
+            "title": "Find an Element",
+            "approach": "Use linear search and print the first matching zero-based index.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(N)",
+            "sourceCode": "#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int n, target, ans = -1;\n    scanf(\"%d\", &n);\n    int *a = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    scanf(\"%d\", &target);\n    for (int i = 0; i < n; i++) {\n        if (a[i] == target) { ans = i; break; }\n    }\n    printf(\"%d\\n\", ans);\n    free(a);\n    return 0;\n}"
+        },
+        {
+            "questionId": "ARR_003",
+            "title": "Reverse an Array In Place",
+            "approach": "Use two pointers from opposite ends and swap elements until they meet.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(N) for the input array; O(1) auxiliary",
+            "sourceCode": "#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int *a = malloc(n * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    int l = 0, r = n - 1;\n    while (l < r) {\n        int t = a[l];\n        a[l] = a[r];\n        a[r] = t;\n        l++; r--;\n    }\n    for (int i = 0; i < n; i++) printf(\"%d%c\", a[i], i == n - 1 ? '\\n' : ' ');\n    free(a);\n    return 0;\n}"
+        },
+        {
+            "questionId": "ARR_004",
+            "title": "Maximum Sum of K Consecutive Elements",
+            "approach": "Calculate the first window sum, then slide the window by adding the new element and removing the previous element.",
+            "timeComplexity": "O(N)",
+            "spaceComplexity": "O(N) for the input array; O(1) auxiliary",
+            "sourceCode": "#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int n, k;\n    scanf(\"%d %d\", &n, &k);\n    long long *a = malloc(n * sizeof(long long));\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long sum = 0;\n    for (int i = 0; i < k; i++) sum += a[i];\n    long long ans = sum;\n    for (int i = k; i < n; i++) {\n        sum += a[i] - a[i-k];\n        if (sum > ans) ans = sum;\n    }\n    printf(\"%lld\\n\", ans);\n    free(a);\n    return 0;\n}"
+        },
+        {
+            "questionId": "ARR_005",
+            "title": "Range Sum Queries",
+            "approach": "Build a prefix sum array and answer each inclusive range query using prefix[R+1] - prefix[L].",
+            "timeComplexity": "O(N + Q)",
+            "spaceComplexity": "O(N)",
+            "sourceCode": "#include <stdio.h>\n#include <stdlib.h>\nint main() {\n    int n, q;\n    scanf(\"%d\", &n);\n    long long *p = calloc(n + 1, sizeof(long long));\n    for (int i = 1; i <= n; i++) {\n        long long x;\n        scanf(\"%lld\", &x);\n        p[i] = p[i-1] + x;\n    }\n    scanf(\"%d\", &q);\n    while (q--) {\n        int l, r;\n        scanf(\"%d %d\", &l, &r);\n        printf(\"%lld\\n\", p[r+1] - p[l]);\n    }\n    free(p);\n    return 0;\n}"
+        }
+    ]
+}

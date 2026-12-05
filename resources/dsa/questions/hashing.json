@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_HASHING",
+  "topicSlug": "hashing",
+  "topicName": "Hashing",
+  "questions": [
+    {
+      "questionId": "HAS_001",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Frequency of Elements",
+      "description": "Count the frequency of each integer in an array.",
+      "inputFormat": "Input n and values. Output each distinct value and its count.",
+      "sampleInput": "5 | 1 2 1 3 2",
+      "sampleOutput": "1:2 2:2 3:1",
+      "explanation": "Use a hash map or frequency array.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "5 | 1 2 1 3 2",
+          "expectedOutput": "1:2 2:2 3:1",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HAS_002",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Find Duplicate",
+      "description": "Determine whether an array contains any duplicate value.",
+      "inputFormat": "Input n and values. Output YES or NO.",
+      "sampleInput": "4 | 1 2 3 2",
+      "sampleOutput": "YES",
+      "explanation": "Track values already seen in a set.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 1 2 3 2",
+          "expectedOutput": "YES",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HAS_003",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Two Sum",
+      "description": "Find two distinct indices whose values sum to a target.",
+      "inputFormat": "Input n, values, and target. Output a valid pair of indices or -1.",
+      "sampleInput": "4 | 2 7 11 15 | 9",
+      "sampleOutput": "0 1",
+      "explanation": "Store previously seen values and their indices.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 2 7 11 15 | 9",
+          "expectedOutput": "0 1",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HAS_004",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Longest Consecutive Sequence",
+      "description": "Find the length of the longest consecutive integer sequence in an unsorted array.",
+      "inputFormat": "Input n and values. Output the maximum length.",
+      "sampleInput": "6 | 100 4 200 1 3 2",
+      "sampleOutput": "4",
+      "explanation": "Use a set and begin counting only at sequence starts.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "6 | 100 4 200 1 3 2",
+          "expectedOutput": "4",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HAS_005",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Hash Table",
+      "description": "What is the average-case lookup time of a well-designed hash table?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) O(1) | B) O(n) | C) O(n log n) | D) O(n^2)",
+      "sampleOutput": "A",
+      "explanation": "Average-case lookup is constant time under suitable assumptions.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HAS_006",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Collision",
+      "description": "What is a hash collision?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Two keys map to the same slot | B) A table becomes sorted | C) A key is deleted | D) A loop ends",
+      "sampleOutput": "A",
+      "explanation": "Different keys can produce the same hash index.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HAS_007",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Hashing",
+      "description": "What is hashing and why is it useful?",
+      "inputFormat": "Explain hash functions and hash tables.",
+      "sampleInput": "Consider checking whether an item was seen before.",
+      "sampleOutput": "Hashing maps keys to table positions and supports efficient lookup.",
+      "explanation": "Mention average-case performance.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HAS_008",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Collision Resolution",
+      "description": "Compare chaining and open addressing.",
+      "inputFormat": "Explain how each handles collisions.",
+      "sampleInput": "Use a hash table with two colliding keys.",
+      "sampleOutput": "Chaining stores multiple entries per bucket; open addressing probes other slots.",
+      "explanation": "Mention load factor and clustering.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HAS_009",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Set Size",
+      "description": "What is printed by this Python code?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "s = {1, 2, 2, 3}; print(len(s))",
+      "sampleOutput": "3",
+      "explanation": "A set stores unique values.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HAS_010",
+      "topicId": "DSA_HASHING",
+      "topicSlug": "hashing",
+      "topicName": "Hashing",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Dictionary Update",
+      "description": "What is printed after this dictionary update?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "d = {'a': 2}; d['a'] += 3; print(d['a'])",
+      "sampleOutput": "5",
+      "explanation": "The existing value is incremented.",
+      "solutionRequired": false
+    }
+  ]
+}

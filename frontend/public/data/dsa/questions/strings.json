@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_STRINGS",
+  "topicSlug": "strings",
+  "topicName": "Strings",
+  "questions": [
+    {
+      "questionId": "STR_001",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Reverse a String",
+      "description": "Given a string, print it in reverse order.",
+      "inputFormat": "Input a string. Output the reversed string.",
+      "sampleInput": "hello",
+      "sampleOutput": "olleh",
+      "explanation": "Use two pointers or reverse traversal.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "hello",
+          "expectedOutput": "olleh",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STR_002",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Check Palindrome",
+      "description": "Check whether a string reads the same forward and backward.",
+      "inputFormat": "Input a string. Output YES or NO.",
+      "sampleInput": "madam",
+      "sampleOutput": "YES",
+      "explanation": "Compare characters from both ends.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "madam",
+          "expectedOutput": "YES",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STR_003",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "First Non-Repeating Character",
+      "description": "Find the first character that appears exactly once.",
+      "inputFormat": "Input a string. Output the first non-repeating character, or -1.",
+      "sampleInput": "swiss",
+      "sampleOutput": "w",
+      "explanation": "Count frequencies, then scan the string.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "swiss",
+          "expectedOutput": "w",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STR_004",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Longest Substring Without Repeating Characters",
+      "description": "Find the length of the longest substring containing no repeated characters.",
+      "inputFormat": "Input a string. Output the maximum length.",
+      "sampleInput": "abcabcbb",
+      "sampleOutput": "3",
+      "explanation": "Use a sliding window and last-seen positions.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "abcabcbb",
+          "expectedOutput": "3",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STR_005",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "String Immutability",
+      "description": "Which statement about Java String objects is correct?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Strings are mutable | B) Strings are immutable | C) Strings are always numeric | D) Strings cannot be compared",
+      "sampleOutput": "B",
+      "explanation": "Java String objects are immutable.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STR_006",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "StringBuilder",
+      "description": "Which Java class is suitable for repeatedly modifying a string?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) String | B) StringBuilder | C) Integer | D) Character",
+      "sampleOutput": "B",
+      "explanation": "StringBuilder supports mutable character sequences.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STR_007",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Substring vs Subsequence",
+      "description": "Explain the difference between a substring and a subsequence.",
+      "inputFormat": "Write a short explanation with one example.",
+      "sampleInput": "For ABCD, give one substring and one subsequence.",
+      "sampleOutput": "Substring: BC; subsequence: BD",
+      "explanation": "A substring is contiguous; a subsequence preserves order but may skip characters.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STR_008",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Anagram Detection",
+      "description": "Explain how you would determine whether two strings are anagrams.",
+      "inputFormat": "Describe an efficient approach.",
+      "sampleInput": "listen and silent",
+      "sampleOutput": "Both contain the same character frequencies.",
+      "explanation": "Use frequency counting or sorting.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STR_009",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Character Access",
+      "description": "What is printed by the following Python expression?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "s = 'PYTHON'; print(s[2])",
+      "sampleOutput": "T",
+      "explanation": "String indexing starts at zero.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STR_010",
+      "topicId": "DSA_STRINGS",
+      "topicSlug": "strings",
+      "topicName": "Strings",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "String Slicing",
+      "description": "What is printed by this Python code?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "s = 'PROGRAM'; print(s[1:4])",
+      "sampleOutput": "ROG",
+      "explanation": "The starting index is included and the ending index is excluded.",
+      "solutionRequired": false
+    }
+  ]
+}

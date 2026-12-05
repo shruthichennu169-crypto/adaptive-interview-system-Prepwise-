@@ -1,0 +1,189 @@
+{
+  "topicId": "DSA_STACKS",
+  "topicSlug": "stacks",
+  "topicName": "Stacks",
+  "lessons": [
+    {
+      "lessonId": "STACK_01",
+      "title": "Stack Fundamentals",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "A stack is a linear data structure that follows LIFO (Last In, First Out). The element inserted last is removed first. Insertion is called push and deletion is called pop.",
+      "keyPoints": [
+        "Stack follows LIFO order.",
+        "Push inserts an element at the top.",
+        "Pop removes the top element.",
+        "Peek or top returns the top element without removing it.",
+        "Underflow occurs when removing from an empty stack."
+      ],
+      "pseudocode": "Create an empty stack.\nFor push, insert an element at the top.\nFor pop, remove the top element if the stack is not empty.\nFor peek, return the top element without removing it.",
+      "example": "Push 10, 20, 30.\nStack top: 30\nPop removes 30.\nNew top: 20",
+      "implementations": {
+        "Java": "import java.util.Stack;\n\nclass StackDemo {\n    public static void main(String[] args) {\n        Stack<Integer> stack = new Stack<>();\n\n        stack.push(10);\n        stack.push(20);\n        stack.push(30);\n\n        System.out.println(stack.peek());\n        System.out.println(stack.pop());\n        System.out.println(stack.peek());\n    }\n}",
+        "Python": "stack = []\n\nstack.append(10)\nstack.append(20)\nstack.append(30)\n\nprint(stack[-1])\nprint(stack.pop())\nprint(stack[-1])",
+        "C": "#include <stdio.h>\n\n#define MAX 100\n\nint stack[MAX];\nint top = -1;\n\nvoid push(int value) {\n    if (top == MAX - 1) {\n        printf(\"Stack Overflow\\n\");\n        return;\n    }\n    stack[++top] = value;\n}\n\nint pop(void) {\n    if (top == -1) {\n        printf(\"Stack Underflow\\n\");\n        return -1;\n    }\n    return stack[top--];\n}\n\nint peek(void) {\n    if (top == -1) return -1;\n    return stack[top];\n}"
+      },
+      "complexity": {
+        "time": "Push, pop and peek: O(1)",
+        "space": "O(n) for storing n elements"
+      },
+      "commonMistakes": [
+        "Confusing LIFO with FIFO.",
+        "Popping from an empty stack.",
+        "Accessing the top element without checking whether the stack is empty."
+      ]
+    },
+    {
+      "lessonId": "STACK_02",
+      "title": "Stack Implementation Using Arrays",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "An array can implement a stack by maintaining an integer top that stores the index of the last inserted element. The stack is empty when top is -1.",
+      "keyPoints": [
+        "Initialize top to -1.",
+        "Push increments top before storing.",
+        "Pop returns the element and decrements top.",
+        "Check top against MAX - 1 before pushing.",
+        "Check top against -1 before popping."
+      ],
+      "pseudocode": "Initialize top = -1.\nPush: if top == capacity - 1, report overflow; otherwise increment top and store the value.\nPop: if top == -1, report underflow; otherwise return stack[top] and decrement top.",
+      "example": "Capacity = 5\nPush 10, 20, 30.\nArray: [10, 20, 30]\nTop index: 2\nPop returns 30.",
+      "implementations": {
+        "Java": "class ArrayStack {\n    private int[] stack;\n    private int top;\n\n    ArrayStack(int capacity) {\n        stack = new int[capacity];\n        top = -1;\n    }\n\n    void push(int value) {\n        if (top == stack.length - 1) {\n            System.out.println(\"Overflow\");\n            return;\n        }\n        stack[++top] = value;\n    }\n\n    int pop() {\n        if (top == -1) {\n            throw new IllegalStateException(\"Underflow\");\n        }\n        return stack[top--];\n    }\n\n    int peek() {\n        if (top == -1) {\n            throw new IllegalStateException(\"Empty stack\");\n        }\n        return stack[top];\n    }\n}",
+        "Python": "class ArrayStack:\n    def __init__(self, capacity):\n        self.stack = [0] * capacity\n        self.top = -1\n\n    def push(self, value):\n        if self.top == len(self.stack) - 1:\n            raise OverflowError(\"Stack full\")\n        self.top += 1\n        self.stack[self.top] = value\n\n    def pop(self):\n        if self.top == -1:\n            raise IndexError(\"Stack empty\")\n        value = self.stack[self.top]\n        self.top -= 1\n        return value\n\n    def peek(self):\n        if self.top == -1:\n            raise IndexError(\"Stack empty\")\n        return self.stack[self.top]",
+        "C": "#include <stdio.h>\n\n#define MAX 100\n\ntypedef struct {\n    int items[MAX];\n    int top;\n} Stack;\n\nvoid initialize(Stack* s) {\n    s->top = -1;\n}\n\nint push(Stack* s, int value) {\n    if (s->top == MAX - 1) return 0;\n    s->items[++s->top] = value;\n    return 1;\n}\n\nint pop(Stack* s, int* result) {\n    if (s->top == -1) return 0;\n    *result = s->items[s->top--];\n    return 1;\n}\n\nint peek(Stack* s, int* result) {\n    if (s->top == -1) return 0;\n    *result = s->items[s->top];\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "Push, pop and peek: O(1)",
+        "space": "O(n) for an array of capacity n"
+      },
+      "commonMistakes": [
+        "Starting top at 0 instead of -1.",
+        "Checking overflow after writing to the array.",
+        "Decrementing top before retrieving the popped value."
+      ]
+    },
+    {
+      "lessonId": "STACK_03",
+      "title": "Stack Implementation Using Linked Lists",
+      "sequence": 3,
+      "difficulty": "Medium",
+      "explanation": "A linked-list stack stores elements in nodes. The head node represents the top of the stack. Push and pop operate at the head, so both operations take constant time.",
+      "keyPoints": [
+        "The head pointer represents the stack top.",
+        "Push inserts a new node at the head.",
+        "Pop removes the head node.",
+        "An empty stack has head equal to NULL or None.",
+        "A linked-list stack grows dynamically until memory is exhausted."
+      ],
+      "pseudocode": "Push: create a node, set its next to top, then update top.\nPop: if top is null, report underflow; otherwise save top.data, move top to top.next and return the saved value.",
+      "example": "Push 10, 20, 30.\nTop -> 30 -> 20 -> 10 -> NULL\nPop returns 30.",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedStack {\n    Node top;\n\n    void push(int value) {\n        Node node = new Node(value);\n        node.next = top;\n        top = node;\n    }\n\n    int pop() {\n        if (top == null) {\n            throw new IllegalStateException(\"Stack empty\");\n        }\n\n        int value = top.data;\n        top = top.next;\n        return value;\n    }\n\n    int peek() {\n        if (top == null) {\n            throw new IllegalStateException(\"Stack empty\");\n        }\n        return top.data;\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedStack:\n    def __init__(self):\n        self.top = None\n\n    def push(self, value):\n        node = Node(value)\n        node.next = self.top\n        self.top = node\n\n    def pop(self):\n        if self.top is None:\n            raise IndexError(\"Stack empty\")\n\n        value = self.top.data\n        self.top = self.top.next\n        return value\n\n    def peek(self):\n        if self.top is None:\n            raise IndexError(\"Stack empty\")\n        return self.top.data",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\ntypedef struct {\n    struct Node* top;\n} Stack;\n\nvoid initialize(Stack* s) {\n    s->top = NULL;\n}\n\nint push(Stack* s, int value) {\n    struct Node* node = malloc(sizeof(struct Node));\n    if (node == NULL) return 0;\n\n    node->data = value;\n    node->next = s->top;\n    s->top = node;\n    return 1;\n}\n\nint pop(Stack* s, int* result) {\n    if (s->top == NULL) return 0;\n\n    struct Node* temp = s->top;\n    *result = temp->data;\n    s->top = temp->next;\n    free(temp);\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "Push and pop: O(1)",
+        "space": "O(n) for n stored nodes"
+      },
+      "commonMistakes": [
+        "Inserting at the tail instead of the head.",
+        "Losing the remaining list while updating the top pointer.",
+        "Forgetting to free removed nodes in C."
+      ]
+    },
+    {
+      "lessonId": "STACK_04",
+      "title": "Balanced Parentheses",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "A stack can check whether brackets are balanced. Every opening bracket must have a matching closing bracket in the correct order.",
+      "keyPoints": [
+        "Push opening brackets onto the stack.",
+        "For a closing bracket, the stack must not be empty.",
+        "The top opening bracket must match the closing bracket.",
+        "The stack must be empty after processing the entire expression.",
+        "The algorithm supports (), {} and []."
+      ],
+      "pseudocode": "Create an empty stack.\nFor every character:\n    If it is an opening bracket, push it.\n    If it is a closing bracket, check the stack top.\n    If no matching opening bracket exists, return false.\nReturn true only if the stack is empty.",
+      "example": "Expression: {[()]}\nEvery closing bracket matches the latest unmatched opening bracket.\nResult: Balanced",
+      "implementations": {
+        "Java": "import java.util.Stack;\n\nclass BalancedBrackets {\n    static boolean isBalanced(String s) {\n        Stack<Character> stack = new Stack<>();\n\n        for (char ch : s.toCharArray()) {\n            if (ch == '(' || ch == '{' || ch == '[') {\n                stack.push(ch);\n            } else if (ch == ')' || ch == '}' || ch == ']') {\n                if (stack.isEmpty()) return false;\n\n                char open = stack.pop();\n\n                if ((ch == ')' && open != '(') ||\n                    (ch == '}' && open != '{') ||\n                    (ch == ']' && open != '[')) {\n                    return false;\n                }\n            }\n        }\n\n        return stack.isEmpty();\n    }\n}",
+        "Python": "def is_balanced(s):\n    stack = []\n    matching = {')': '(', '}': '{', ']': '['}\n\n    for ch in s:\n        if ch in \"({[\":\n            stack.append(ch)\n        elif ch in \")}]\":\n            if not stack or stack.pop() != matching[ch]:\n                return False\n\n    return len(stack) == 0",
+        "C": "#include <stdio.h>\n#include <string.h>\n\n#define MAX 1000\n\nint isBalanced(const char* s) {\n    char stack[MAX];\n    int top = -1;\n\n    for (int i = 0; s[i] != '\\0'; i++) {\n        char ch = s[i];\n\n        if (ch == '(' || ch == '{' || ch == '[') {\n            if (top == MAX - 1) return 0;\n            stack[++top] = ch;\n        } else if (ch == ')' || ch == '}' || ch == ']') {\n            if (top == -1) return 0;\n\n            char open = stack[top--];\n\n            if ((ch == ')' && open != '(') ||\n                (ch == '}' && open != '{') ||\n                (ch == ']' && open != '[')) {\n                return 0;\n            }\n        }\n    }\n\n    return top == -1;\n}"
+      },
+      "complexity": {
+        "time": "O(n) for n characters",
+        "space": "O(n) in the worst case for the stack"
+      },
+      "commonMistakes": [
+        "Popping without checking whether the stack is empty.",
+        "Checking only the number of brackets and not their order.",
+        "Forgetting to check whether unmatched opening brackets remain."
+      ]
+    },
+    {
+      "lessonId": "STACK_05",
+      "title": "Infix, Prefix and Postfix Expressions",
+      "sequence": 5,
+      "difficulty": "Medium",
+      "explanation": "Expressions can be written in infix, prefix or postfix notation. Infix places operators between operands, prefix places operators before operands, and postfix places operators after operands. Postfix expressions can be evaluated using a stack.",
+      "keyPoints": [
+        "Infix: A + B.",
+        "Prefix: + A B.",
+        "Postfix: A B +.",
+        "Postfix evaluation processes operands before applying an operator.",
+        "For subtraction and division, operand order matters."
+      ],
+      "pseudocode": "Create an empty stack.\nScan the postfix expression from left to right.\nIf the token is an operand, push its value.\nIf it is an operator, pop right operand, then left operand.\nApply the operator and push the result.\nThe final stack value is the answer.",
+      "example": "Postfix: 2 3 4 * +\nPush 2, push 3, push 4.\nApply 3 * 4 = 12.\nApply 2 + 12 = 14.\nResult: 14",
+      "implementations": {
+        "Java": "import java.util.Stack;\n\nclass PostfixEvaluation {\n    static int evaluate(String[] tokens) {\n        Stack<Integer> stack = new Stack<>();\n\n        for (String token : tokens) {\n            if (token.matches(\"-?\\\\d+\")) {\n                stack.push(Integer.parseInt(token));\n            } else {\n                if (stack.size() < 2) {\n                    throw new IllegalArgumentException(\"Invalid expression\");\n                }\n\n                int right = stack.pop();\n                int left = stack.pop();\n\n                switch (token) {\n                    case \"+\" -> stack.push(left + right);\n                    case \"-\" -> stack.push(left - right);\n                    case \"*\" -> stack.push(left * right);\n                    case \"/\" -> stack.push(left / right);\n                    default -> throw new IllegalArgumentException(\"Invalid operator\");\n                }\n            }\n        }\n\n        if (stack.size() != 1) {\n            throw new IllegalArgumentException(\"Invalid expression\");\n        }\n\n        return stack.pop();\n    }\n}",
+        "Python": "def evaluate_postfix(tokens):\n    stack = []\n\n    for token in tokens:\n        if token.lstrip(\"-\").isdigit():\n            stack.append(int(token))\n        else:\n            if len(stack) < 2:\n                raise ValueError(\"Invalid expression\")\n\n            right = stack.pop()\n            left = stack.pop()\n\n            if token == \"+\":\n                stack.append(left + right)\n            elif token == \"-\":\n                stack.append(left - right)\n            elif token == \"*\":\n                stack.append(left * right)\n            elif token == \"/\":\n                stack.append(int(left / right))\n            else:\n                raise ValueError(\"Invalid operator\")\n\n    if len(stack) != 1:\n        raise ValueError(\"Invalid expression\")\n\n    return stack.pop()",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n#define MAX 100\n\nint evaluatePostfix(const char* expression, int* result) {\n    int stack[MAX];\n    int top = -1;\n\n    char copy[1000];\n    if (strlen(expression) >= sizeof(copy)) return 0;\n    strcpy(copy, expression);\n\n    char* token = strtok(copy, \" \");\n\n    while (token != NULL) {\n        char* end;\n        long value = strtol(token, &end, 10);\n\n        if (*end == '\\0') {\n            if (top == MAX - 1) return 0;\n            stack[++top] = (int)value;\n        } else {\n            if (top < 1) return 0;\n\n            int right = stack[top--];\n            int left = stack[top--];\n            int answer;\n\n            if (strcmp(token, \"+\") == 0) answer = left + right;\n            else if (strcmp(token, \"-\") == 0) answer = left - right;\n            else if (strcmp(token, \"*\") == 0) answer = left * right;\n            else if (strcmp(token, \"/\") == 0) {\n                if (right == 0) return 0;\n                answer = left / right;\n            } else return 0;\n\n            stack[++top] = answer;\n        }\n\n        token = strtok(NULL, \" \");\n    }\n\n    if (top != 0) return 0;\n\n    *result = stack[top];\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "O(n) for n tokens",
+        "space": "O(n) in the worst case for the stack"
+      },
+      "commonMistakes": [
+        "Popping operands in the wrong order.",
+        "Not checking that two operands are available.",
+        "Ignoring division by zero.",
+        "Assuming every expression contains only single-digit operands."
+      ]
+    },
+    {
+      "lessonId": "STACK_06",
+      "title": "Next Greater Element",
+      "sequence": 6,
+      "difficulty": "Medium",
+      "explanation": "The Next Greater Element problem finds the first element to the right of each array element that is greater than it. A monotonic decreasing stack helps solve it in linear time.",
+      "keyPoints": [
+        "Process array elements from right to left.",
+        "Remove stack elements that are less than or equal to the current value.",
+        "The remaining top is the next greater element.",
+        "If the stack is empty, the answer is -1.",
+        "Push the current value after finding its answer."
+      ],
+      "pseudocode": "Create an empty stack.\nTraverse the array from right to left.\nWhile stack is not empty and top <= current element, pop.\nIf stack is empty, answer is -1.\nOtherwise answer is stack top.\nPush current element.",
+      "example": "Array: [4, 5, 2, 25]\nNext greater: [5, 25, 25, -1]",
+      "implementations": {
+        "Java": "import java.util.Stack;\nimport java.util.Arrays;\n\nclass NextGreaterElement {\n    static int[] nextGreater(int[] arr) {\n        int n = arr.length;\n        int[] answer = new int[n];\n        Stack<Integer> stack = new Stack<>();\n\n        for (int i = n - 1; i >= 0; i--) {\n            while (!stack.isEmpty() &&\n                   stack.peek() <= arr[i]) {\n                stack.pop();\n            }\n\n            answer[i] = stack.isEmpty() ? -1 : stack.peek();\n            stack.push(arr[i]);\n        }\n\n        return answer;\n    }\n}",
+        "Python": "def next_greater(arr):\n    n = len(arr)\n    answer = [-1] * n\n    stack = []\n\n    for i in range(n - 1, -1, -1):\n        while stack and stack[-1] <= arr[i]:\n            stack.pop()\n\n        if stack:\n            answer[i] = stack[-1]\n\n        stack.append(arr[i])\n\n    return answer",
+        "C": "#include <stdio.h>\n\nvoid nextGreater(int arr[], int n, int answer[]) {\n    int stack[n];\n    int top = -1;\n\n    for (int i = n - 1; i >= 0; i--) {\n        while (top >= 0 && stack[top] <= arr[i]) {\n            top--;\n        }\n\n        answer[i] = (top == -1) ? -1 : stack[top];\n        stack[++top] = arr[i];\n    }\n}"
+      },
+      "complexity": {
+        "time": "O(n) because each element is pushed and popped at most once",
+        "space": "O(n) for the answer array and stack"
+      },
+      "commonMistakes": [
+        "Traversing from left to right without changing the approach.",
+        "Keeping smaller or equal elements in the stack.",
+        "Returning the nearest smaller element instead of the greater element.",
+        "Forgetting to use -1 when no greater element exists."
+      ]
+    }
+  ]
+}
