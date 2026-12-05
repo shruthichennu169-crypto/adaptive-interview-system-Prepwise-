@@ -1,0 +1,300 @@
+{
+  "topicId": "DSA_SEARCHING",
+  "topicSlug": "searching",
+  "topicName": "Searching",
+  "lessons": [
+    {
+      "lessonId": "SEARCHING_01",
+      "title": "Linear Search",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "Linear search checks each element one by one until the target is found or the array ends. It works on both sorted and unsorted arrays.",
+      "keyPoints": [
+        "Start from index 0.",
+        "Compare each element with the target.",
+        "Return the index when found.",
+        "Return -1 when the target is absent.",
+        "No sorting is required."
+      ],
+      "pseudocode": [
+        "Read the array and target.",
+        "Visit each element from left to right.",
+        "If an element equals the target, return its index.",
+        "If the loop ends, return -1."
+      ],
+      "example": {
+        "problem": "Find the index of target 7.",
+        "input": "[4, 7, 2, 9], target = 7",
+        "output": "1"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int search(int[] a, int target) { for (int i=0;i<a.length;i++) if (a[i]==target) return i; return -1; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def search(a, target):\n    for i, value in enumerate(a):\n        if value == target:\n            return i\n    return -1"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "int search(int a[], int n, int target) { for (int i=0;i<n;i++) if (a[i]==target) return i; return -1; }"
+        }
+      },
+      "complexity": {
+        "time": "O(N)",
+        "space": "O(1)"
+      },
+      "commonMistakes": [
+        "Returning the element instead of its index.",
+        "Forgetting to return -1 when the target is absent."
+      ]
+    },
+    {
+      "lessonId": "SEARCHING_02",
+      "title": "Binary Search",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "Binary search repeatedly divides a sorted search range into two halves. It compares the middle element with the target and discards the half that cannot contain the target.",
+      "keyPoints": [
+        "The array must be sorted.",
+        "Calculate the middle index.",
+        "Discard one half after each comparison.",
+        "Continue until found or the range becomes empty.",
+        "Runs in logarithmic time."
+      ],
+      "pseudocode": [
+        "Set low = 0 and high = n - 1.",
+        "While low <= high, calculate mid.",
+        "If a[mid] equals target, return mid.",
+        "If a[mid] is smaller, move low to mid + 1.",
+        "Otherwise move high to mid - 1."
+      ],
+      "example": {
+        "problem": "Find 7 in a sorted array.",
+        "input": "[1, 3, 5, 7, 9], target = 7",
+        "output": "3"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int search(int[] a, int target) { int l=0,r=a.length-1; while(l<=r) { int m=l+(r-l)/2; if(a[m]==target)return m; if(a[m]<target)l=m+1; else r=m-1; } return -1; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def search(a, target):\n    low, high = 0, len(a)-1\n    while low <= high:\n        mid = low + (high-low)//2\n        if a[mid] == target: return mid\n        if a[mid] < target: low = mid+1\n        else: high = mid-1\n    return -1"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "int search(int a[], int n, int target) { int l=0,r=n-1; while(l<=r) { int m=l+(r-l)/2; if(a[m]==target)return m; if(a[m]<target)l=m+1; else r=m-1; } return -1; }"
+        }
+      },
+      "complexity": {
+        "time": "O(log N)",
+        "space": "O(1)"
+      },
+      "commonMistakes": [
+        "Applying binary search to an unsorted array.",
+        "Using low < high instead of low <= high.",
+        "Updating high or low incorrectly."
+      ]
+    },
+    {
+      "lessonId": "SEARCHING_03",
+      "title": "First and Last Occurrence",
+      "sequence": 3,
+      "difficulty": "Medium",
+      "explanation": "In a sorted array with duplicates, modified binary search can find the first and last positions of a target. When a match is found, continue searching towards the required boundary.",
+      "keyPoints": [
+        "Requires a sorted array.",
+        "First occurrence searches the left side after a match.",
+        "Last occurrence searches the right side after a match.",
+        "Duplicates may appear at several positions.",
+        "Each search takes O(log N)."
+      ],
+      "pseudocode": [
+        "Run binary search.",
+        "When target is found, save its index.",
+        "For first occurrence, continue in the left half.",
+        "For last occurrence, continue in the right half.",
+        "Return -1 if no match exists."
+      ],
+      "example": {
+        "problem": "Find the first and last positions of 2.",
+        "input": "[1, 2, 2, 2, 4], target = 2",
+        "output": "First = 1, Last = 3"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int bound(int[] a,int x,boolean first) { int l=0,r=a.length-1,ans=-1; while(l<=r) { int m=l+(r-l)/2; if(a[m]==x) { ans=m; if(first)r=m-1; else l=m+1; } else if(a[m]<x)l=m+1; else r=m-1; } return ans; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def bound(a, x, first):\n    low, high, ans = 0, len(a)-1, -1\n    while low <= high:\n        mid = (low+high)//2\n        if a[mid] == x:\n            ans = mid\n            if first: high = mid-1\n            else: low = mid+1\n        elif a[mid] < x: low = mid+1\n        else: high = mid-1\n    return ans"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "int bound(int a[],int n,int x,int first) { int l=0,r=n-1,ans=-1; while(l<=r) { int m=l+(r-l)/2; if(a[m]==x) { ans=m; if(first)r=m-1; else l=m+1; } else if(a[m]<x)l=m+1; else r=m-1; } return ans; }"
+        }
+      },
+      "complexity": {
+        "time": "O(log N) per occurrence search",
+        "space": "O(1)"
+      },
+      "commonMistakes": [
+        "Stopping at the first match.",
+        "Forgetting to save the current matching index.",
+        "Using the wrong half after a match."
+      ]
+    },
+    {
+      "lessonId": "SEARCHING_04",
+      "title": "Search in a Rotated Sorted Array",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "A sorted array may be rotated around a pivot. At least one half of the current binary-search range remains sorted. Identify that half and check whether the target lies inside it.",
+      "keyPoints": [
+        "The array is originally sorted and rotated.",
+        "At least one half is sorted.",
+        "Identify the sorted half using its boundary values.",
+        "Keep the half that can contain the target.",
+        "This version assumes distinct values."
+      ],
+      "pseudocode": [
+        "Set low and high.",
+        "Calculate mid.",
+        "If mid contains target, return mid.",
+        "Check whether the left half is sorted.",
+        "Keep the half containing target and discard the other.",
+        "Return -1 if absent."
+      ],
+      "example": {
+        "problem": "Search for 0 in a rotated array.",
+        "input": "[4, 5, 6, 7, 0, 1, 2], target = 0",
+        "output": "4"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int search(int[] a,int x) { int l=0,r=a.length-1; while(l<=r) { int m=l+(r-l)/2; if(a[m]==x)return m; if(a[l]<=a[m]) { if(a[l]<=x && x<a[m])r=m-1; else l=m+1; } else { if(a[m]<x && x<=a[r])l=m+1; else r=m-1; } } return -1; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def search(a, x):\n    l, r = 0, len(a)-1\n    while l <= r:\n        m = (l+r)//2\n        if a[m] == x: return m\n        if a[l] <= a[m]:\n            if a[l] <= x < a[m]: r = m-1\n            else: l = m+1\n        else:\n            if a[m] < x <= a[r]: l = m+1\n            else: r = m-1\n    return -1"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "int search(int a[],int n,int x) { int l=0,r=n-1; while(l<=r) { int m=l+(r-l)/2; if(a[m]==x)return m; if(a[l]<=a[m]) { if(a[l]<=x && x<a[m])r=m-1; else l=m+1; } else { if(a[m]<x && x<=a[r])l=m+1; else r=m-1; } } return -1; }"
+        }
+      },
+      "complexity": {
+        "time": "O(log N)",
+        "space": "O(1)"
+      },
+      "commonMistakes": [
+        "Assuming both halves are always sorted.",
+        "Keeping the wrong half.",
+        "Ignoring that this implementation assumes distinct values."
+      ]
+    },
+    {
+      "lessonId": "SEARCHING_05",
+      "title": "Search Insert Position",
+      "sequence": 5,
+      "difficulty": "Easy",
+      "explanation": "Search insert position finds the index where a target exists or should be inserted to keep a sorted array in ascending order. Binary search can find this position without physically inserting the value.",
+      "keyPoints": [
+        "Input array must be sorted.",
+        "Return the existing index if found.",
+        "Otherwise return the insertion index.",
+        "The insertion index is the lower-bound position.",
+        "No array modification is required."
+      ],
+      "pseudocode": [
+        "Set low = 0 and high = n.",
+        "While low < high, calculate mid.",
+        "If a[mid] is smaller than target, move low right.",
+        "Otherwise move high to mid.",
+        "Return low."
+      ],
+      "example": {
+        "problem": "Find the insertion position of 5.",
+        "input": "[1, 3, 6, 8], target = 5",
+        "output": "2"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int insertPosition(int[] a,int x) { int l=0,r=a.length; while(l<r) { int m=l+(r-l)/2; if(a[m]<x)l=m+1; else r=m; } return l; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def insert_position(a, x):\n    l, r = 0, len(a)\n    while l < r:\n        m = (l+r)//2\n        if a[m] < x: l = m+1\n        else: r = m\n    return l"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "int insertPosition(int a[],int n,int x) { int l=0,r=n; while(l<r) { int m=l+(r-l)/2; if(a[m]<x)l=m+1; else r=m; } return l; }"
+        }
+      },
+      "complexity": {
+        "time": "O(log N)",
+        "space": "O(1)"
+      },
+      "commonMistakes": [
+        "Using high = n - 1 instead of n for this lower-bound version.",
+        "Returning -1 when the target is absent.",
+        "Forgetting that insertion can be at index n."
+      ]
+    },
+    {
+      "lessonId": "SEARCHING_06",
+      "title": "Peak Element",
+      "sequence": 6,
+      "difficulty": "Medium",
+      "explanation": "A peak element is greater than its neighbouring elements. Binary search can find a peak by comparing the middle element with the element to its right. If the right neighbour is greater, a peak exists to the right; otherwise one exists at or to the left.",
+      "keyPoints": [
+        "A peak is greater than its neighbours.",
+        "An endpoint has only one neighbour.",
+        "Compare the middle element with its right neighbour.",
+        "Move towards the side that rises.",
+        "This approach finds a peak in logarithmic time."
+      ],
+      "pseudocode": [
+        "Set low = 0 and high = n - 1.",
+        "While low < high, calculate mid.",
+        "If a[mid] < a[mid + 1], move low to mid + 1.",
+        "Otherwise move high to mid.",
+        "Return low."
+      ],
+      "example": {
+        "problem": "Find any peak index.",
+        "input": "[1, 2, 3, 1]",
+        "output": "2"
+      },
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation of the algorithm.",
+          "code": "static int peak(int[] a) { int l=0,r=a.length-1; while(l<r) { int m=l+(r-l)/2; if(a[m]<a[m+1])l=m+1; else r=m; } return l; }"
+        },
+        "Python": {
+          "explanation": "Python implementation of the algorithm.",
+          "code": "def peak(a):\n    l, r = 0, len(a)-1\n    while l < r:\n        m = (l+r)//2\n        if a[m] < a[m+1]: l = m+1\n        else: r = m\n    return l"
+        },
+        "C": {
+          "explanation": "C implementation of the algorithm.",
+          "code": "int peak(int a[],int n) { int l=0,r=n-1; while(l<r) { int m=l+(r-l)/2; if(a[m]<a[m+1])l=m+1; else r=m; } return l; }"
+        }
+      },
+      "complexity": {
+        "time": "O(log N)",
+        "space": "O(1)"
+      },
+      "commonMistakes": [
+        "Accessing a[mid + 1] when mid is already the last index.",
+        "Assuming the peak must be the global maximum.",
+        "Using an incorrect loop condition."
+      ]
+    }
+  ]
+}

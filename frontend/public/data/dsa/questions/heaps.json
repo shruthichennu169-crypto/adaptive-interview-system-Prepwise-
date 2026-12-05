@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_HEAPS",
+  "topicSlug": "heaps",
+  "topicName": "Heaps",
+  "questions": [
+    {
+      "questionId": "HEA_001",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Find Maximum Using Max Heap",
+      "description": "Build a max heap and output its maximum element.",
+      "inputFormat": "Input n and values. Output the maximum.",
+      "sampleInput": "5 | 3 9 2 7 4",
+      "sampleOutput": "9",
+      "explanation": "The maximum is stored at the root.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "5 | 3 9 2 7 4",
+          "expectedOutput": "9",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HEA_002",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Heap Insertion",
+      "description": "Insert a value into a max heap while maintaining heap order.",
+      "inputFormat": "Input a heap and value. Output the resulting heap.",
+      "sampleInput": "Heap: 50 30 40 10 20; insert 45",
+      "sampleOutput": "50 30 45 10 20 40",
+      "explanation": "Append and sift up.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Heap: 50 30 40 10 20; insert 45",
+          "expectedOutput": "50 30 45 10 20 40",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HEA_003",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Kth Largest Element",
+      "description": "Find the kth largest element in an array.",
+      "inputFormat": "Input n, values, and k. Output the kth largest value.",
+      "sampleInput": "5 | 3 2 1 5 4 | 2",
+      "sampleOutput": "4",
+      "explanation": "Use a min heap of size k or a max heap.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "5 | 3 2 1 5 4 | 2",
+          "expectedOutput": "4",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HEA_004",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Merge K Sorted Arrays",
+      "description": "Merge k sorted arrays into one sorted array.",
+      "inputFormat": "Input k sorted arrays. Output the merged sequence.",
+      "sampleInput": "[1,4], [1,3], [2,6]",
+      "sampleOutput": "1 1 2 3 4 6",
+      "explanation": "Use a min heap containing the current smallest candidate from each array.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "[1,4], [1,3], [2,6]",
+          "expectedOutput": "1 1 2 3 4 6",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "HEA_005",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Max Heap",
+      "description": "What is the defining property of a max heap?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Parent is at least as large as its children | B) Parent is always smallest | C) All elements are sorted | D) Every node has two children",
+      "sampleOutput": "A",
+      "explanation": "The maximum element is at the root.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HEA_006",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Heap Construction",
+      "description": "What is the time complexity of building a binary heap using bottom-up heapify?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) O(n) | B) O(log n) | C) O(n log n) | D) O(n^2)",
+      "sampleOutput": "A",
+      "explanation": "The aggregate work of bottom-up heap construction is linear.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HEA_007",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Heap Structure",
+      "description": "Explain the complete binary tree property of a binary heap.",
+      "inputFormat": "Describe how levels are filled.",
+      "sampleInput": "Consider a heap stored in an array.",
+      "sampleOutput": "All levels except possibly the last are full; the last is filled from left to right.",
+      "explanation": "Connect this property to array representation.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HEA_008",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Heap vs BST",
+      "description": "Compare a binary heap and a binary search tree.",
+      "inputFormat": "Discuss ordering and search operations.",
+      "sampleInput": "Compare finding the maximum.",
+      "sampleOutput": "A max heap exposes its maximum at the root; a BST maintains subtree ordering and supports ordered search.",
+      "explanation": "Mention that heap search for an arbitrary key is O(n).",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HEA_009",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Heap Root",
+      "description": "What is the root of this max heap?",
+      "inputFormat": "Output the root value.",
+      "sampleInput": "[90, 70, 80, 20, 50]",
+      "sampleOutput": "90",
+      "explanation": "The root contains the maximum.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "HEA_010",
+      "topicId": "DSA_HEAPS",
+      "topicSlug": "heaps",
+      "topicName": "Heaps",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Heap Child Index",
+      "description": "For a zero-based array heap, what is the left child index of node index 3?",
+      "inputFormat": "Output the index.",
+      "sampleInput": "left = 2 * i + 1; i = 3",
+      "sampleOutput": "7",
+      "explanation": "The left child formula is 2i + 1.",
+      "solutionRequired": false
+    }
+  ]
+}

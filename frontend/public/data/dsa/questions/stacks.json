@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_STACKS",
+  "topicSlug": "stacks",
+  "topicName": "Stacks",
+  "questions": [
+    {
+      "questionId": "STK_001",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Implement Stack",
+      "description": "Implement push and pop operations using an array.",
+      "inputFormat": "Process a sequence of stack operations and print popped values.",
+      "sampleInput": "PUSH 5 | PUSH 8 | POP",
+      "sampleOutput": "8",
+      "explanation": "Use a top index.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "PUSH 5 | PUSH 8 | POP",
+          "expectedOutput": "8",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STK_002",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Reverse a String Using Stack",
+      "description": "Reverse a string using a stack.",
+      "inputFormat": "Input a string. Output its reverse.",
+      "sampleInput": "hello",
+      "sampleOutput": "olleh",
+      "explanation": "Push characters and pop them.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "hello",
+          "expectedOutput": "olleh",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STK_003",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Balanced Parentheses",
+      "description": "Check whether brackets are balanced and correctly nested.",
+      "inputFormat": "Input an expression. Output YES or NO.",
+      "sampleInput": "{[()]}",
+      "sampleOutput": "YES",
+      "explanation": "Push opening brackets and match closing brackets.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "{[()]}",
+          "expectedOutput": "YES",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STK_004",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Next Greater Element",
+      "description": "For every array element, find the first greater element to its right, or -1.",
+      "inputFormat": "Input n and array. Output answers.",
+      "sampleInput": "4 | 4 5 2 10",
+      "sampleOutput": "5 10 10 -1",
+      "explanation": "Use a monotonic decreasing stack.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 4 5 2 10",
+          "expectedOutput": "5 10 10 -1",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "STK_005",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Stack Principle",
+      "description": "Which principle does a stack follow?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) FIFO | B) LIFO | C) Random order | D) Sorted order",
+      "sampleOutput": "B",
+      "explanation": "The last inserted element is removed first.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STK_006",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Stack Applications",
+      "description": "Which is a common application of a stack?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Function call management | B) Direct random access | C) Sorting every array automatically | D) Database indexing only",
+      "sampleOutput": "A",
+      "explanation": "Function calls use a call stack.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STK_007",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Stack Operations",
+      "description": "Explain push, pop, and peek.",
+      "inputFormat": "Describe what each operation does.",
+      "sampleInput": "Consider a stack of integers.",
+      "sampleOutput": "Push inserts, pop removes the top, and peek reads the top without removing it.",
+      "explanation": "Mention underflow and overflow.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STK_008",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Infix and Postfix",
+      "description": "Explain the difference between infix and postfix expressions.",
+      "inputFormat": "Give one equivalent example.",
+      "sampleInput": "A + B",
+      "sampleOutput": "Infix: A + B; postfix: AB+",
+      "explanation": "Postfix places operators after operands.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STK_009",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Stack Push and Pop",
+      "description": "What is printed by this Python code?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "s = []; s.append(3); s.append(7); print(s.pop())",
+      "sampleOutput": "7",
+      "explanation": "Pop removes the most recently pushed element.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "STK_010",
+      "topicId": "DSA_STACKS",
+      "topicSlug": "stacks",
+      "topicName": "Stacks",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Stack Top",
+      "description": "What is the top element after these operations?",
+      "inputFormat": "Output the top value.",
+      "sampleInput": "Push 2, push 4, pop, push 6",
+      "sampleOutput": "6",
+      "explanation": "Track the last inserted element after each operation.",
+      "solutionRequired": false
+    }
+  ]
+}

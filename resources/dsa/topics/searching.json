@@ -1,0 +1,112 @@
+{
+  "topicId": "DSA_SEARCHING",
+  "courseId": "DSA",
+  "topicName": "Searching",
+  "topicSlug": "searching",
+  "sequence": 3,
+  "description": "Linear, binary and specialized search techniques for arrays and ordered data.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "SEARCHING_01",
+      "title": "Linear Search",
+      "sequence": 1,
+      "concepts": [
+        "Sequential traversal",
+        "Target comparison",
+        "Early termination"
+      ],
+      "learningObjectives": [
+        "Implement linear search",
+        "Handle missing targets",
+        "Analyze O(N) complexity"
+      ]
+    },
+    {
+      "subtopicId": "SEARCHING_02",
+      "title": "Binary Search Fundamentals",
+      "sequence": 2,
+      "concepts": [
+        "Sorted input",
+        "Search interval",
+        "Middle index",
+        "Interval updates"
+      ],
+      "learningObjectives": [
+        "Explain binary search requirements",
+        "Implement iterative binary search",
+        "Avoid off-by-one errors"
+      ]
+    },
+    {
+      "subtopicId": "SEARCHING_03",
+      "title": "Binary Search Variants",
+      "sequence": 3,
+      "concepts": [
+        "First occurrence",
+        "Last occurrence",
+        "Lower bound",
+        "Upper bound"
+      ],
+      "learningObjectives": [
+        "Find boundary positions",
+        "Handle duplicate values",
+        "Use half-open and closed intervals"
+      ]
+    },
+    {
+      "subtopicId": "SEARCHING_04",
+      "title": "Binary Search on Answers",
+      "sequence": 4,
+      "concepts": [
+        "Monotonic predicates",
+        "Feasibility checks",
+        "Minimum valid answer"
+      ],
+      "learningObjectives": [
+        "Identify monotonic answer spaces",
+        "Build feasibility functions",
+        "Search for optimal boundaries"
+      ]
+    },
+    {
+      "subtopicId": "SEARCHING_05",
+      "title": "Search in Special Arrays",
+      "sequence": 5,
+      "concepts": [
+        "Rotated sorted arrays",
+        "Nearly sorted arrays",
+        "Peak elements"
+      ],
+      "learningObjectives": [
+        "Search rotated arrays",
+        "Recognize sorted portions",
+        "Find peak positions"
+      ]
+    },
+    {
+      "subtopicId": "SEARCHING_06",
+      "title": "Search Complexity and Applications",
+      "sequence": 6,
+      "concepts": [
+        "Comparison count",
+        "Overflow-safe midpoint",
+        "Search in answer spaces"
+      ],
+      "learningObjectives": [
+        "Compare search approaches",
+        "Prevent midpoint overflow",
+        "Choose an appropriate search strategy"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

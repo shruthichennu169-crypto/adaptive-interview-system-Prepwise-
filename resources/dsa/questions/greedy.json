@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_GREEDY",
+  "topicSlug": "greedy",
+  "topicName": "Greedy Algorithms",
+  "questions": [
+    {
+      "questionId": "GRE_001",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Activity Selection",
+      "description": "Select the maximum number of mutually compatible activities.",
+      "inputFormat": "Input activity start and finish times. Output the selected count.",
+      "sampleInput": "Activities: (1,2), (3,4), (0,6), (5,7)",
+      "sampleOutput": "3",
+      "explanation": "Sort by finishing time and select compatible activities.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Activities: (1,2), (3,4), (0,6), (5,7)",
+          "expectedOutput": "3",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "GRE_002",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Minimum Coins for Canonical Denominations",
+      "description": "Find the minimum number of coins for a target using denominations 1, 5, and 10.",
+      "inputFormat": "Input target. Output the number of coins.",
+      "sampleInput": "28",
+      "sampleOutput": "6",
+      "explanation": "Repeatedly take the largest denomination not exceeding the remaining amount.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "28",
+          "expectedOutput": "6",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "GRE_003",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Fractional Knapsack",
+      "description": "Maximize value in a knapsack when fractions of items are allowed.",
+      "inputFormat": "Input items with weights and values and capacity. Output maximum value.",
+      "sampleInput": "Items (weight,value): (10,60), (20,100), (30,120); capacity 50",
+      "sampleOutput": "240",
+      "explanation": "Sort by value-to-weight ratio and take fractions if needed.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "Items (weight,value): (10,60), (20,100), (30,120); capacity 50",
+          "expectedOutput": "240",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "GRE_004",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Kruskal Minimum Spanning Tree",
+      "description": "Find the minimum spanning tree weight of a connected weighted undirected graph.",
+      "inputFormat": "Input vertices and weighted edges. Output MST total weight.",
+      "sampleInput": "4 5 | 0 1 10 | 0 2 6 | 0 3 5 | 1 3 15 | 2 3 4",
+      "sampleOutput": "19",
+      "explanation": "Sort edges and use disjoint set union.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 5 | 0 1 10 | 0 2 6 | 0 3 5 | 1 3 15 | 2 3 4",
+          "expectedOutput": "19",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "GRE_005",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Greedy Choice",
+      "description": "What is the basic idea of a greedy algorithm?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Make a locally optimal choice | B) Try every possible answer | C) Always use recursion | D) Sort in descending order only",
+      "sampleOutput": "A",
+      "explanation": "A greedy algorithm commits to a locally best choice.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "GRE_006",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Greedy Correctness",
+      "description": "What must be established to prove a greedy algorithm is optimal?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) Greedy-choice property and optimal substructure | B) Only that it compiles | C) That input is always sorted | D) That it uses a heap",
+      "sampleOutput": "A",
+      "explanation": "The proof must show local choices can lead to a global optimum.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "GRE_007",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Greedy vs Dynamic Programming",
+      "description": "Compare greedy algorithms and dynamic programming.",
+      "inputFormat": "Explain how each makes decisions.",
+      "sampleInput": "Use a coin-change problem as an example.",
+      "sampleOutput": "Greedy makes immediate choices; DP compares stored subproblem results.",
+      "explanation": "Mention that greedy is not optimal for every problem.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "GRE_008",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Activity Selection Proof",
+      "description": "Why does selecting the compatible activity with earliest finish time work?",
+      "inputFormat": "Give an exchange-argument outline.",
+      "sampleInput": "Compare any optimal first activity with the earliest-finishing activity.",
+      "sampleOutput": "Replacing the first activity with the earliest-finishing one leaves at least as much time for remaining activities.",
+      "explanation": "Explain why this does not reduce the number of activities.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "GRE_009",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Greedy Coin Selection",
+      "description": "How many coins are selected for amount 18 using denominations 10, 5, and 1?",
+      "inputFormat": "Output the number of coins.",
+      "sampleInput": "18",
+      "sampleOutput": "5",
+      "explanation": "The selection is 10 + 5 + 1 + 1 + 1.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "GRE_010",
+      "topicId": "DSA_GREEDY",
+      "topicSlug": "greedy",
+      "topicName": "Greedy Algorithms",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Activity Compatibility",
+      "description": "Can an activity starting at time 5 be selected after one finishing at time 5, if touching endpoints are allowed?",
+      "inputFormat": "Output YES or NO.",
+      "sampleInput": "Previous finish = 5; next start = 5",
+      "sampleOutput": "YES",
+      "explanation": "The compatibility condition is start greater than or equal to previous finish.",
+      "solutionRequired": false
+    }
+  ]
+}

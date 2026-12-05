@@ -1,33 +1,28 @@
 
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, BookOpen, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronRight } from "lucide-react";
 
 const topics = [
-  "Arrays",
-  "Strings",
-  "Searching",
-  "Sorting",
-  "Linked Lists",
-  "Stack",
-  "Queue",
-  "Recursion",
-  "Hashing",
-  "Trees",
-  "Binary Search Trees",
-  "Heaps",
-  "Graphs",
-  "Greedy Algorithms",
-  "Dynamic Programming"
+  { name: "Arrays", id: "arrays" },
+  { name: "Strings", id: "strings" },
+  { name: "Searching", id: "searching" },
+  { name: "Sorting", id: "sorting" },
+  { name: "Linked Lists", id: "linked-lists" },
+  { name: "Stack", id: "stacks" },
+  { name: "Queue", id: "queues" },
+  { name: "Recursion", id: "recursion" },
+  { name: "Hashing", id: "hashing" },
+  { name: "Trees", id: "trees" },
+  { name: "Binary Search Trees", id: "bst" },
+  { name: "Heaps", id: "heaps" },
+  { name: "Graphs", id: "graphs" },
+  { name: "Greedy Algorithms", id: "greedy" },
+  { name: "Dynamic Programming", id: "dynamic-programming" }
 ];
 
 export default function TopicRoadmap() {
   const navigate = useNavigate();
   const { subjectId } = useParams();
-
-  const openTopic = (topic) => {
-    const topicId = topic.toLowerCase().replaceAll(" ", "-");
-    navigate(`/practice/${subjectId}/${topicId}`);
-  };
 
   return (
     <div style={{
@@ -37,30 +32,46 @@ export default function TopicRoadmap() {
       fontFamily: "Arial, sans-serif",
       color: "#1e1b4b"
     }}>
-      <button onClick={() => navigate("/practice")} style={{
-        border: "none",
-        background: "transparent",
-        color: "#6d28d9",
-        cursor: "pointer"
-      }}>
-        <ArrowLeft size={16} /> Back to Subjects
+      <button
+        onClick={() => navigate("/practice")}
+        style={{
+          border: "none",
+          background: "transparent",
+          color: "#6d28d9",
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: "6px"
+        }}
+      >
+        <ArrowLeft size={16} />
+        Back to Subjects
       </button>
 
-      <h1>{subjectId} – Learning Roadmap</h1>
+      <h1>{subjectId.toUpperCase()} – Learning Roadmap</h1>
 
       <p style={{ color: "#64748b" }}>
         Follow the topics from fundamentals to advanced concepts.
       </p>
 
-      <div style={{ display: "grid", gap: "14px", maxWidth: "750px" }}>
+      <div style={{
+        display: "grid",
+        gap: "14px",
+        maxWidth: "750px"
+      }}>
         {topics.map((topic, index) => (
           <div
-            key={topic}
-            onClick={() => openTopic(topic)}
+            key={topic.id}
+            onClick={() =>
+              navigate(`/practice/${subjectId}/${topic.id}`)
+            }
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") openTopic(topic);
+            onKeyDown={e => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigate(`/practice/${subjectId}/${topic.id}`);
+              }
             }}
             style={{
               background: "#ffffff",
@@ -83,13 +94,16 @@ export default function TopicRoadmap() {
             </strong>
 
             <div>
-              <h3 style={{ margin: 0 }}>{topic}</h3>
+              <h3 style={{ margin: 0 }}>{topic.name}</h3>
               <p style={{ color: "#64748b", marginBottom: 0 }}>
                 Easy · Medium · Hard
               </p>
             </div>
 
-            <ChevronRight color="#7c3aed" style={{ marginLeft: "auto" }} />
+            <ChevronRight
+              color="#7c3aed"
+              style={{ marginLeft: "auto" }}
+            />
           </div>
         ))}
       </div>

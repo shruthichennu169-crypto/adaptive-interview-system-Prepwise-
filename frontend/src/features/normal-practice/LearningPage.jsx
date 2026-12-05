@@ -28,44 +28,142 @@ export default function LearningPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (topicId !== "arrays" || subjectId.toUpperCase() !== "DSA") {
-      setError("Learning material for this topic is not available yet.");
-      setLoading(false);
-      return;
-    }
+    let active = true;
 
-    Promise.all([
-      fetch("/data/dsa/learning-materials/arrays.json").then(r => {
-        if (!r.ok) throw new Error("Could not load lessons.");
-        return r.json();
-      }),
-      fetch("/data/dsa/questions/arrays.json").then(r => {
-        if (!r.ok) throw new Error("Could not load questions.");
-        return r.json();
-      }),
-      ...languages.map(lang =>
-        fetch(`/data/dsa/solutions/arrays/${lang.toLowerCase()}.json`)
-          .then(r => {
-            if (!r.ok) throw new Error(`Could not load ${lang} solutions.`);
-            return r.json();
+    async function loadData() {
+      setLoading(true);
+      setError("");
+      setLessons([]);
+      setQuestions([]);
+      setSolutions({ Java: [], Python: [], C: [] });
+      setAnswers({});
+      setRevealed({});
+
+      try {
+        if (!topicId || subjectId?.toUpperCase() !== "DSA") {
+          throw new Error("Invalid subject or topic.");
+        }
+
+        const [lessonResponse, questionResponse] = await Promise.all([
+          fetch(`/data/dsa/learning-materials/${topicId}.json`),
+          fetch(`/data/dsa/questions/${topicId}.json`)
+        ]);
+
+        if (!lessonResponse.ok) {
+          throw new Error(`Learning file not found: ${topicId}.json`);
+        }
+
+        if (!questionResponse.ok) {
+          throw new Error(`Question file not found: ${topicId}.json`);
+        }
+
+        const [lessonData, questionData] = await Promise.all([
+          lessonResponse.json(),
+          questionResponse.json()
+        ]);
+
+        const solutionData = await Promise.all(
+          languages.map(async lang => {
+            try {
+              const response = await fetch(
+                `/data/dsa/solutions/${topicId}/${lang.toLowerCase()}.json`
+              );
+
+              const contentType =
+                response.headers.get("content-type") || "";
+
+              if (
+                !response.ok ||
+                !contentType.includes("application/json")
+              ) {
+                return { solutions: [] };
+              }
+
+              return await response.json();
+            } catch {
+              return { solutions: [] };
+            }
           })
-      )
-    ])
-      .then(([lessonData, questionData, ...solutionData]) => {
+        );
+
+        if (!active) return;
+
         setLessons(lessonData.lessons || []);
-        setQuestions(questionData.questions || []);
+
+        // Normalize question data for all question types.
+        const normalizedQuestions = (questionData.questions || []).map(q => {
+          const questionType =
+            q.questionType ||
+            (q.type === "Theory and Interview" ? "Theory" : q.type);
+
+          let options = q.options || [];
+
+          // Convert A), B), C), D) text into MCQ options.
+          if (questionType === "MCQ" && options.length === 0) {
+            options = String(q.sampleInput || "")
+              .split("|")
+              .map(item => item.trim())
+              .filter(Boolean)
+              .map(item => {
+                const match = item.match(/^([A-D])\)\s*(.*)$/);
+
+                return match
+                  ? { optionId: match[1], text: match[2] }
+                  : null;
+              })
+              .filter(Boolean);
+          }
+
+          // Convert theory answers into expected answer points.
+          let expectedAnswerPoints = q.expectedAnswerPoints || [];
+
+          if (
+            questionType === "Theory" &&
+            expectedAnswerPoints.length === 0
+          ) {
+            expectedAnswerPoints = [
+              q.sampleOutput || q.explanation
+            ].filter(Boolean);
+          }
+
+          // Generated MCQ and Output Based answers use sampleOutput.
+          const correctAnswer =
+            q.correctAnswer ||
+            (["MCQ", "Output Based"].includes(questionType)
+              ? q.sampleOutput
+              : undefined);
+
+          return {
+            ...q,
+            questionType,
+            options,
+            correctAnswer,
+            expectedAnswerPoints
+          };
+        });
+
+        setQuestions(normalizedQuestions);
 
         setSolutions({
           Java: solutionData[0].solutions || [],
           Python: solutionData[1].solutions || [],
           C: solutionData[2].solutions || []
         });
-      })
-      .catch(err => setError(err.message))
-      .finally(() => setLoading(false));
+      } catch (err) {
+        if (active) setError(err.message);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadData();
+
+    return () => {
+      active = false;
+    };
   }, [subjectId, topicId]);
 
-  const topicName = topicId
+  const topicName = (topicId || "")
     .split("-")
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
@@ -75,19 +173,21 @@ export default function LearningPage() {
     (difficulty === "All" || q.difficulty === difficulty)
   );
 
-  const getSolution = questionId => {
-    return solutions[language]?.find(
-      solution => solution.questionId === questionId
-    );
-  };
+  const getSolution = questionId =>
+    solutions[language]?.find(s => s.questionId === questionId);
 
   const checkAnswer = question => {
-    const correct = String(answers[question.questionId] || "")
-      .trim().toUpperCase();
-    const expected = String(question.correctAnswer || "")
-      .trim().toUpperCase();
+    const submitted = String(answers[question.questionId] || "")
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, " ");
 
-    return correct === expected;
+    const expected = String(question.correctAnswer || "")
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, " ");
+
+    return submitted !== "" && submitted === expected;
   };
 
   const cardStyle = {
@@ -134,8 +234,13 @@ export default function LearningPage() {
         Learn concepts and practise placement-level questions.
       </p>
 
-      {loading && <p>Loading Arrays content...</p>}
-      {error && <p style={{ color: "#dc2626" }}>{error}</p>}
+      {loading && <p>Loading {topicName} content...</p>}
+
+      {error && (
+        <p style={{ color: "#dc2626" }}>
+          Unable to load content: {error}
+        </p>
+      )}
 
       {!loading && !error && (
         <>
@@ -151,8 +256,10 @@ export default function LearningPage() {
                 onClick={() => setTab(item)}
                 style={buttonStyle(tab === item)}
               >
-                {item === "Learn" ? <BookOpen size={16} /> :
-                  <Code2 size={16} />} {item}
+                {item === "Learn"
+                  ? <BookOpen size={16} />
+                  : <Code2 size={16} />}
+                {" "}{item}
               </button>
             ))}
           </div>
@@ -161,7 +268,12 @@ export default function LearningPage() {
             <>
               <div style={cardStyle}>
                 <h3>Choose Programming Language</h3>
-                <div style={{ display: "flex", gap: "12px" }}>
+
+                <div style={{
+                  display: "flex",
+                  gap: "12px",
+                  flexWrap: "wrap"
+                }}>
                   {languages.map(lang => (
                     <button
                       key={lang}
@@ -180,8 +292,14 @@ export default function LearningPage() {
                 const implementation = lesson.implementations?.[language];
 
                 return (
-                  <div key={lesson.lessonId} style={cardStyle}>
-                    <p style={{ color: "#7c3aed", fontWeight: "bold" }}>
+                  <div
+                    key={lesson.lessonId || index}
+                    style={cardStyle}
+                  >
+                    <p style={{
+                      color: "#7c3aed",
+                      fontWeight: "bold"
+                    }}>
                       LESSON {index + 1} · {lesson.difficulty}
                     </p>
 
@@ -221,6 +339,7 @@ export default function LearningPage() {
                         }}>
                           <code>{implementation.code}</code>
                         </pre>
+
                         <p>{implementation.explanation}</p>
                       </>
                     ) : (
@@ -245,7 +364,7 @@ export default function LearningPage() {
 
           {tab === "Practice" && (
             <>
-              <h2>Arrays Practice</h2>
+              <h2>{topicName} Practice</h2>
               <p>{filteredQuestions.length} questions available</p>
 
               <div style={{
@@ -259,7 +378,10 @@ export default function LearningPage() {
                   <select
                     value={type}
                     onChange={e => setType(e.target.value)}
-                    style={{ padding: "10px", borderRadius: "8px" }}
+                    style={{
+                      padding: "10px",
+                      borderRadius: "8px"
+                    }}
                   >
                     {types.map(t => (
                       <option key={t}>{t}</option>
@@ -272,7 +394,10 @@ export default function LearningPage() {
                   <select
                     value={difficulty}
                     onChange={e => setDifficulty(e.target.value)}
-                    style={{ padding: "10px", borderRadius: "8px" }}
+                    style={{
+                      padding: "10px",
+                      borderRadius: "8px"
+                    }}
                   >
                     {difficulties.map(d => (
                       <option key={d}>{d}</option>
@@ -283,13 +408,17 @@ export default function LearningPage() {
 
               {filteredQuestions.map((q, index) => {
                 const solution = getSolution(q.questionId);
-                const isChoice =
-                  q.questionType === "MCQ" ||
-                  q.questionType === "Output Based";
+                const isChoice = q.questionType === "MCQ";
 
                 return (
-                  <div key={q.questionId} style={cardStyle}>
-                    <p style={{ color: "#7c3aed", fontWeight: "bold" }}>
+                  <div
+                    key={q.questionId || index}
+                    style={cardStyle}
+                  >
+                    <p style={{
+                      color: "#7c3aed",
+                      fontWeight: "bold"
+                    }}>
                       QUESTION {index + 1} · {q.questionType} · {q.difficulty}
                     </p>
 
@@ -306,7 +435,7 @@ export default function LearningPage() {
                       }}>
                         {typeof q.code === "string"
                           ? q.code
-                          : q.code.C || q.code[language]}
+                          : q.code[language] || q.code.C || ""}
                       </pre>
                     )}
 
@@ -318,7 +447,14 @@ export default function LearningPage() {
 
                         <h4>Sample Test Cases</h4>
 
-                        {q.sampleTestCases?.map((test, i) => (
+                        {(q.sampleTestCases || (
+                          q.sampleInput !== undefined
+                            ? [{
+                                input: q.sampleInput,
+                                output: q.sampleOutput
+                              }]
+                            : []
+                        )).map((test, i) => (
                           <div key={i}>
                             <p><b>Input:</b></p>
                             <pre>{test.input}</pre>
@@ -346,7 +482,8 @@ export default function LearningPage() {
                             <div style={{
                               display: "flex",
                               gap: "10px",
-                              marginBottom: "15px"
+                              marginBottom: "15px",
+                              flexWrap: "wrap"
                             }}>
                               {languages.map(lang => (
                                 <button
@@ -361,9 +498,15 @@ export default function LearningPage() {
 
                             {solution ? (
                               <>
-                                <p><b>Approach:</b> {solution.approach}</p>
-                                <p><b>Time:</b> {solution.timeComplexity}</p>
-                                <p><b>Space:</b> {solution.spaceComplexity}</p>
+                                <p>
+                                  <b>Approach:</b> {solution.approach}
+                                </p>
+                                <p>
+                                  <b>Time:</b> {solution.timeComplexity}
+                                </p>
+                                <p>
+                                  <b>Space:</b> {solution.spaceComplexity}
+                                </p>
 
                                 <pre style={{
                                   background: "#1e1b4b",
@@ -372,12 +515,14 @@ export default function LearningPage() {
                                   borderRadius: "8px",
                                   overflowX: "auto"
                                 }}>
-                                  <code>{solution.sourceCode || solution.code}</code>
+                                  <code>
+                                    {solution.sourceCode || solution.code}
+                                  </code>
                                 </pre>
                               </>
                             ) : (
                               <p>
-                                Solution not available for {language}.
+                                Solution not available for {language} yet.
                               </p>
                             )}
                           </div>
@@ -427,11 +572,72 @@ export default function LearningPage() {
 
                         {revealed[q.questionId] && (
                           <p style={{
-                            color: checkAnswer(q) ? "#15803d" : "#dc2626"
+                            color: checkAnswer(q)
+                              ? "#15803d"
+                              : "#dc2626"
                           }}>
                             {checkAnswer(q)
                               ? "Correct!"
                               : `Incorrect. Correct answer: ${q.correctAnswer}`}
+                            <br />
+                            {q.explanation}
+                          </p>
+                        )}
+                      </>
+                    )}
+
+                    {q.questionType === "Output Based" && (
+                      <>
+                        <p><b>Predict the output:</b></p>
+
+                        <pre style={{
+                          background: "#1e1b4b",
+                          color: "white",
+                          padding: "15px",
+                          borderRadius: "8px",
+                          whiteSpace: "pre-wrap",
+                          overflowX: "auto"
+                        }}>
+                          {q.sampleInput || q.code || ""}
+                        </pre>
+
+                        <input
+                          type="text"
+                          placeholder="Enter your predicted output"
+                          value={answers[q.questionId] || ""}
+                          onChange={e => setAnswers(prev => ({
+                            ...prev,
+                            [q.questionId]: e.target.value
+                          }))}
+                          style={{
+                            width: "100%",
+                            boxSizing: "border-box",
+                            padding: "10px",
+                            margin: "10px 0",
+                            border: "1px solid #c4b5fd",
+                            borderRadius: "7px"
+                          }}
+                        />
+
+                        <button
+                          style={buttonStyle(false)}
+                          onClick={() => setRevealed(prev => ({
+                            ...prev,
+                            [q.questionId]: true
+                          }))}
+                        >
+                          Check Output
+                        </button>
+
+                        {revealed[q.questionId] && (
+                          <p style={{
+                            color: checkAnswer(q)
+                              ? "#15803d"
+                              : "#dc2626"
+                          }}>
+                            {checkAnswer(q)
+                              ? "Correct!"
+                              : `Incorrect. Expected output: ${q.correctAnswer}`}
                             <br />
                             {q.explanation}
                           </p>
@@ -455,7 +661,7 @@ export default function LearningPage() {
 
                         {revealed[q.questionId] && (
                           <ul>
-                            {q.expectedAnswerPoints?.map((point, i) => (
+                            {(q.expectedAnswerPoints || []).map((point, i) => (
                               <li key={i}>{point}</li>
                             ))}
                           </ul>

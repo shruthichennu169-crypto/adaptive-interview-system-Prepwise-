@@ -1,0 +1,111 @@
+{
+  "topicId": "DSA_HASHING",
+  "courseId": "DSA",
+  "topicName": "Hashing",
+  "topicSlug": "hashing",
+  "sequence": 9,
+  "description": "Hash functions, hash tables and efficient lookup using sets and maps.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "HASHING_01",
+      "title": "Hashing Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Hash functions",
+        "Hash values",
+        "Buckets",
+        "Load factor"
+      ],
+      "learningObjectives": [
+        "Explain hashing",
+        "Understand bucket mapping",
+        "Describe expected lookup complexity"
+      ]
+    },
+    {
+      "subtopicId": "HASHING_02",
+      "title": "Collision Handling",
+      "sequence": 2,
+      "concepts": [
+        "Separate chaining",
+        "Open addressing",
+        "Linear probing"
+      ],
+      "learningObjectives": [
+        "Explain collisions",
+        "Compare collision strategies",
+        "Trace insertion and lookup"
+      ]
+    },
+    {
+      "subtopicId": "HASHING_03",
+      "title": "Hash Maps and Sets",
+      "sequence": 3,
+      "concepts": [
+        "Key-value pairs",
+        "Unique elements",
+        "Membership testing"
+      ],
+      "learningObjectives": [
+        "Use maps for frequency counting",
+        "Use sets for uniqueness",
+        "Choose keys appropriately"
+      ]
+    },
+    {
+      "subtopicId": "HASHING_04",
+      "title": "Frequency and Counting Problems",
+      "sequence": 4,
+      "concepts": [
+        "Frequency maps",
+        "Duplicate detection",
+        "Anagram grouping"
+      ],
+      "learningObjectives": [
+        "Count occurrences",
+        "Detect duplicates",
+        "Group values by signatures"
+      ]
+    },
+    {
+      "subtopicId": "HASHING_05",
+      "title": "Prefix Hashing Patterns",
+      "sequence": 5,
+      "concepts": [
+        "Prefix sums with maps",
+        "Subarray sum",
+        "Pair sum"
+      ],
+      "learningObjectives": [
+        "Combine prefix sums and hashing",
+        "Count target-sum subarrays",
+        "Solve pair-sum problems"
+      ]
+    },
+    {
+      "subtopicId": "HASHING_06",
+      "title": "Hashing Applications",
+      "sequence": 6,
+      "concepts": [
+        "Caching",
+        "Deduplication",
+        "Complexity and limitations"
+      ],
+      "learningObjectives": [
+        "Identify hashing use cases",
+        "Discuss collision effects",
+        "Evaluate average and worst cases"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

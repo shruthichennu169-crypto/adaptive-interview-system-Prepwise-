@@ -1,0 +1,201 @@
+{
+  "topicId": "DSA_SORTING",
+  "topicSlug": "sorting",
+  "topicName": "Sorting",
+  "questions": [
+    {
+      "questionId": "SOR_001",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Sort an Array",
+      "description": "Sort an array in ascending order.",
+      "inputFormat": "Input n and n integers. Output the sorted array.",
+      "sampleInput": "5 | 4 1 3 2 5",
+      "sampleOutput": "1 2 3 4 5",
+      "explanation": "Use a standard sorting algorithm or library.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "5 | 4 1 3 2 5",
+          "expectedOutput": "1 2 3 4 5",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "SOR_002",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Coding",
+      "difficulty": "Easy",
+      "title": "Bubble Sort",
+      "description": "Sort an array using bubble sort.",
+      "inputFormat": "Input n and n integers. Output the sorted array.",
+      "sampleInput": "4 | 5 1 4 2",
+      "sampleOutput": "1 2 4 5",
+      "explanation": "Swap adjacent out-of-order elements.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 5 1 4 2",
+          "expectedOutput": "1 2 4 5",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "SOR_003",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Coding",
+      "difficulty": "Medium",
+      "title": "Merge Two Sorted Arrays",
+      "description": "Merge two sorted arrays into one sorted array.",
+      "inputFormat": "Input lengths and both arrays. Output the merged array.",
+      "sampleInput": "3 3 | 1 4 7 | 2 3 8",
+      "sampleOutput": "1 2 3 4 7 8",
+      "explanation": "Use two pointers.",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "3 3 | 1 4 7 | 2 3 8",
+          "expectedOutput": "1 2 3 4 7 8",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "SOR_004",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Coding",
+      "difficulty": "Hard",
+      "title": "Inversion Count",
+      "description": "Count pairs i and j where i is less than j and a[i] is greater than a[j].",
+      "inputFormat": "Input n and array. Output inversion count.",
+      "sampleInput": "4 | 8 4 2 1",
+      "sampleOutput": "6",
+      "explanation": "Use a modified merge sort for O(n log n).",
+      "constraints": [
+        "Use valid input within the stated problem requirements.",
+        "Handle boundary cases such as the smallest valid input."
+      ],
+      "testCases": [
+        {
+          "input": "4 | 8 4 2 1",
+          "expectedOutput": "6",
+          "isSample": true
+        }
+      ],
+      "solutionRequired": true
+    },
+    {
+      "questionId": "SOR_005",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "MCQ",
+      "difficulty": "Easy",
+      "title": "Bubble Sort",
+      "description": "What is the worst-case time complexity of bubble sort?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) O(n) | B) O(log n) | C) O(n^2) | D) O(n log n)",
+      "sampleOutput": "C",
+      "explanation": "Nested passes compare adjacent elements.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "SOR_006",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "MCQ",
+      "difficulty": "Medium",
+      "title": "Merge Sort Stability",
+      "description": "Which statement about standard merge sort is correct?",
+      "inputFormat": "Choose the correct option.",
+      "sampleInput": "A) It is stable when ties are merged consistently | B) It is always O(n^2) | C) It requires sorted input | D) It uses no extra space in the usual array implementation",
+      "sampleOutput": "A",
+      "explanation": "A stable merge preserves the relative order of equal elements.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "SOR_007",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Theory and Interview",
+      "difficulty": "Easy",
+      "title": "Stable Sorting",
+      "description": "What does stability mean in a sorting algorithm?",
+      "inputFormat": "Explain with a small example.",
+      "sampleInput": "Two records have the same key.",
+      "sampleOutput": "Their original relative order is preserved.",
+      "explanation": "Distinguish stability from in-place sorting.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "SOR_008",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Theory and Interview",
+      "difficulty": "Medium",
+      "title": "Quick Sort vs Merge Sort",
+      "description": "Compare quick sort and merge sort.",
+      "inputFormat": "Discuss average time, worst-case time, and extra space.",
+      "sampleInput": "Consider array-based implementations.",
+      "sampleOutput": "Quick sort average O(n log n), worst O(n^2); merge sort O(n log n), usually O(n) extra array space.",
+      "explanation": "Mention pivot choice and merging.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "SOR_009",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Output Based",
+      "difficulty": "Easy",
+      "title": "Sorted Result",
+      "description": "What is printed after sorting this Python list?",
+      "inputFormat": "Output the result.",
+      "sampleInput": "a = [3, 1, 2]; a.sort(); print(a)",
+      "sampleOutput": "[1, 2, 3]",
+      "explanation": "The sort method changes the list in place.",
+      "solutionRequired": false
+    },
+    {
+      "questionId": "SOR_010",
+      "topicId": "DSA_SORTING",
+      "topicSlug": "sorting",
+      "topicName": "Sorting",
+      "type": "Output Based",
+      "difficulty": "Medium",
+      "title": "Selection Sort Pass",
+      "description": "What is the array after the first pass of selection sort?",
+      "inputFormat": "Output the array after selecting the minimum element.",
+      "sampleInput": "[5, 3, 4, 1]",
+      "sampleOutput": "[1, 3, 4, 5]",
+      "explanation": "The smallest remaining element is swapped into the first position.",
+      "solutionRequired": false
+    }
+  ]
+}

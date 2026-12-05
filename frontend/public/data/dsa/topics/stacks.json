@@ -1,0 +1,112 @@
+{
+  "topicId": "DSA_STACKS",
+  "courseId": "DSA",
+  "topicName": "Stacks",
+  "topicSlug": "stacks",
+  "sequence": 6,
+  "description": "Last-in-first-out structures and their applications in parsing and problem solving.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "STACKS_01",
+      "title": "Stack Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "LIFO principle",
+        "Top element",
+        "Push",
+        "Pop",
+        "Peek"
+      ],
+      "learningObjectives": [
+        "Explain stack behavior",
+        "Perform basic operations",
+        "Identify stack use cases"
+      ]
+    },
+    {
+      "subtopicId": "STACKS_02",
+      "title": "Stack Implementations",
+      "sequence": 2,
+      "concepts": [
+        "Array implementation",
+        "Linked-list implementation",
+        "Overflow and underflow"
+      ],
+      "learningObjectives": [
+        "Implement a stack using an array",
+        "Implement a stack using nodes",
+        "Handle boundary conditions"
+      ]
+    },
+    {
+      "subtopicId": "STACKS_03",
+      "title": "Expression Processing",
+      "sequence": 3,
+      "concepts": [
+        "Infix expressions",
+        "Postfix expressions",
+        "Prefix expressions"
+      ],
+      "learningObjectives": [
+        "Understand expression notation",
+        "Convert infix to postfix",
+        "Evaluate postfix expressions"
+      ]
+    },
+    {
+      "subtopicId": "STACKS_04",
+      "title": "Parentheses and Parsing",
+      "sequence": 4,
+      "concepts": [
+        "Balanced brackets",
+        "Nested expressions",
+        "Delimiter matching"
+      ],
+      "learningObjectives": [
+        "Validate bracket sequences",
+        "Use a stack for nested structures",
+        "Explain parsing logic"
+      ]
+    },
+    {
+      "subtopicId": "STACKS_05",
+      "title": "Monotonic Stacks",
+      "sequence": 5,
+      "concepts": [
+        "Next greater element",
+        "Next smaller element",
+        "Maintaining stack order"
+      ],
+      "learningObjectives": [
+        "Build monotonic stacks",
+        "Solve next-greater problems",
+        "Analyze linear-time stack solutions"
+      ]
+    },
+    {
+      "subtopicId": "STACKS_06",
+      "title": "Stack Applications",
+      "sequence": 6,
+      "concepts": [
+        "Min stack",
+        "Histogram area",
+        "Undo operations"
+      ],
+      "learningObjectives": [
+        "Design specialized stacks",
+        "Solve histogram problems",
+        "Recognize stack-based applications"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

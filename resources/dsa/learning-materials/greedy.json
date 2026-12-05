@@ -1,0 +1,250 @@
+{
+  "topicId": "DSA_GREEDY",
+  "topicSlug": "greedy",
+  "topicName": "Greedy Algorithms",
+  "lessons": [
+    {
+      "lessonId": "GREEDY_001",
+      "title": "Greedy Algorithm Fundamentals",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "A greedy algorithm builds a solution step by step by choosing the option that looks best at the current step. It does not usually reconsider earlier choices. Greedy methods work correctly only when the problem has suitable properties, such as the greedy-choice property and optimal substructure.",
+      "keyPoints": [
+        "A greedy choice is made at each step.",
+        "A locally optimal choice may or may not give a global optimum.",
+        "Greedy algorithms are often simple and efficient.",
+        "Correctness must be justified for each problem.",
+        "Common examples include activity selection and minimum spanning trees."
+      ],
+      "pseudocode": "Start with an empty solution.\nWhile the solution is incomplete:\nChoose the best available valid option.\nAdd it to the solution.\nUpdate the remaining choices.",
+      "example": "For coin denominations [10, 5, 1], making 18 using the largest available denomination gives 10 + 5 + 1 + 1 + 1. This example works for these denominations, but greedy coin selection does not work for every coin system.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "public class Main {\n    static int greedyCoins(int[] coins, int amount) {\n        int count = 0;\n\n        for (int coin : coins) {\n            count += amount / coin;\n            amount %= coin;\n        }\n\n        return amount == 0 ? count : -1;\n    }\n\n    public static void main(String[] args) {\n        int[] coins = {10, 5, 1};\n        System.out.println(greedyCoins(coins, 18));\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def greedy_coins(coins, amount):\n    count = 0\n\n    for coin in coins:\n        count += amount // coin\n        amount %= coin\n\n    return count if amount == 0 else -1\n\n\nprint(greedy_coins([10, 5, 1], 18))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nint greedyCoins(int coins[], int n, int amount) {\n    int count = 0;\n\n    for (int i = 0; i < n; i++) {\n        count += amount / coins[i];\n        amount %= coins[i];\n    }\n\n    return amount == 0 ? count : -1;\n}\n\nint main(void) {\n    int coins[] = {10, 5, 1};\n    printf(\"%d\\n\", greedyCoins(coins, 3, 18));\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n) for n coin denominations in this example.",
+        "space": "O(1) auxiliary space."
+      },
+      "commonMistakes": [
+        "Assuming every greedy choice leads to an optimal answer.",
+        "Ignoring the problem's constraints.",
+        "Using greedy coin selection for arbitrary denominations without proof.",
+        "Forgetting to check whether the amount can be formed."
+      ]
+    },
+    {
+      "lessonId": "GREEDY_002",
+      "title": "Activity Selection Problem",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "The activity selection problem asks us to choose the maximum number of non-overlapping activities. Each activity has a start and finish time. A standard greedy strategy sorts activities by finish time and repeatedly selects the next compatible activity.",
+      "keyPoints": [
+        "Sort activities by increasing finish time.",
+        "Select the activity that finishes earliest.",
+        "Select the next activity whose start time is at least the last selected finish time.",
+        "The standard algorithm takes O(n log n) including sorting.",
+        "The greedy strategy is optimal for this problem."
+      ],
+      "pseudocode": "Sort activities by finish time.\nSelect the first activity.\nSet its finish time as the current finish.\nFor each remaining activity:\nIf its start time is at least the current finish:\nSelect it and update the current finish.",
+      "example": "Activities (1,2), (3,4), (0,6), (5,7), and (8,9) can be represented by start and finish times. Selecting by earliest finish gives (1,2), (3,4), (5,7), (8,9).",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static int selectActivities(int[] start, int[] finish) {\n        int n = start.length;\n        Integer[] order = new Integer[n];\n\n        for (int i = 0; i < n; i++)\n            order[i] = i;\n\n        Arrays.sort(order,\n            Comparator.comparingInt(i -> finish[i]));\n\n        int count = 0;\n        int lastFinish = Integer.MIN_VALUE;\n\n        for (int i : order) {\n            if (start[i] >= lastFinish) {\n                count++;\n                lastFinish = finish[i];\n            }\n        }\n\n        return count;\n    }\n\n    public static void main(String[] args) {\n        int[] start = {1, 3, 0, 5, 8};\n        int[] finish = {2, 4, 6, 7, 9};\n\n        System.out.println(selectActivities(start, finish));\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def select_activities(start, finish):\n    activities = sorted(\n        zip(finish, start),\n        key=lambda activity: activity[0]\n    )\n\n    count = 0\n    last_finish = float(\"-inf\")\n\n    for end, begin in activities:\n        if begin >= last_finish:\n            count += 1\n            last_finish = end\n\n    return count\n\n\nstart = [1, 3, 0, 5, 8]\nfinish = [2, 4, 6, 7, 9]\nprint(select_activities(start, finish))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n    int start;\n    int finish;\n} Activity;\n\nint compare(const void *a, const void *b) {\n    const Activity *x = a;\n    const Activity *y = b;\n    return (x->finish > y->finish) -\n           (x->finish < y->finish);\n}\n\nint selectActivities(Activity activities[], int n) {\n    qsort(activities, n, sizeof(Activity), compare);\n\n    int count = 0;\n    int lastFinish = -1;\n\n    for (int i = 0; i < n; i++) {\n        if (activities[i].start >= lastFinish) {\n            count++;\n            lastFinish = activities[i].finish;\n        }\n    }\n\n    return count;\n}\n\nint main(void) {\n    Activity activities[] = {\n        {1, 2}, {3, 4}, {0, 6}, {5, 7}, {8, 9}\n    };\n\n    printf(\"%d\\n\", selectActivities(activities, 5));\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n log n) including sorting; O(n) for selection after sorting.",
+        "space": "O(n) for storing the sorted activity order; O(1) selection state."
+      },
+      "commonMistakes": [
+        "Sorting by start time instead of finish time.",
+        "Selecting overlapping activities.",
+        "Using greater than instead of greater than or equal when touching intervals are allowed.",
+        "Assuming input is already sorted."
+      ]
+    },
+    {
+      "lessonId": "GREEDY_003",
+      "title": "Fractional Knapsack Problem",
+      "sequence": 3,
+      "difficulty": "Medium",
+      "explanation": "In the fractional knapsack problem, items have weights and values. We can take fractions of items. The greedy strategy sorts items by value-to-weight ratio in descending order and takes as much as possible from the highest-ratio items first.",
+      "keyPoints": [
+        "Fractions of items are allowed.",
+        "Calculate value divided by weight for every item.",
+        "Choose items in decreasing ratio order.",
+        "Take a full item if it fits; otherwise take a fraction.",
+        "This greedy strategy is optimal for fractional knapsack.",
+        "It is not generally optimal for 0/1 knapsack."
+      ],
+      "pseudocode": "Calculate value / weight for every item.\nSort items by decreasing ratio.\nFor each item:\nIf it fits, take the full item.\nOtherwise, take the fraction that fits and stop.",
+      "example": "For weights [10, 20, 30], values [60, 100, 120], and capacity 50, the maximum value is 240 by taking the first two items and two-thirds of the third.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static double fractionalKnapsack(\n        int[] weight, int[] value, int capacity) {\n\n        int n = weight.length;\n        Integer[] order = new Integer[n];\n\n        for (int i = 0; i < n; i++)\n            order[i] = i;\n\n        Arrays.sort(order, (a, b) ->\n            Double.compare(\n                (double) value[b] / weight[b],\n                (double) value[a] / weight[a]\n            )\n        );\n\n        double total = 0;\n\n        for (int i : order) {\n            if (capacity == 0)\n                break;\n\n            int taken = Math.min(capacity, weight[i]);\n            total += taken * ((double) value[i] / weight[i]);\n            capacity -= taken;\n        }\n\n        return total;\n    }\n\n    public static void main(String[] args) {\n        int[] weight = {10, 20, 30};\n        int[] value = {60, 100, 120};\n\n        System.out.println(\n            fractionalKnapsack(weight, value, 50)\n        );\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def fractional_knapsack(weights, values, capacity):\n    items = sorted(\n        zip(weights, values),\n        key=lambda item: item[1] / item[0],\n        reverse=True\n    )\n\n    total = 0.0\n\n    for weight, value in items:\n        if capacity == 0:\n            break\n\n        taken = min(capacity, weight)\n        total += taken * (value / weight)\n        capacity -= taken\n\n    return total\n\n\nweights = [10, 20, 30]\nvalues = [60, 100, 120]\nprint(fractional_knapsack(weights, values, 50))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n    int weight;\n    int value;\n    double ratio;\n} Item;\n\nint compare(const void *a, const void *b) {\n    double x = ((const Item *)a)->ratio;\n    double y = ((const Item *)b)->ratio;\n\n    if (x < y) return 1;\n    if (x > y) return -1;\n    return 0;\n}\n\ndouble fractionalKnapsack(Item items[], int n, int capacity) {\n    for (int i = 0; i < n; i++)\n        items[i].ratio =\n            (double) items[i].value / items[i].weight;\n\n    qsort(items, n, sizeof(Item), compare);\n\n    double total = 0;\n\n    for (int i = 0; i < n && capacity > 0; i++) {\n        int taken = items[i].weight < capacity\n                    ? items[i].weight : capacity;\n\n        total += taken * items[i].ratio;\n        capacity -= taken;\n    }\n\n    return total;\n}\n\nint main(void) {\n    Item items[] = {{10, 60, 0}, {20, 100, 0}, {30, 120, 0}};\n\n    printf(\"%.2f\\n\", fractionalKnapsack(items, 3, 50));\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n log n) for sorting items.",
+        "space": "O(n) for storing sorted items; O(1) additional selection state."
+      },
+      "commonMistakes": [
+        "Sorting by weight instead of value-to-weight ratio.",
+        "Using integer division for the ratio.",
+        "Applying this greedy solution to 0/1 knapsack.",
+        "Dividing by zero if an item has zero weight."
+      ]
+    },
+    {
+      "lessonId": "GREEDY_004",
+      "title": "Minimum Number of Platforms",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "The minimum platforms problem asks for the minimum number of train platforms needed so that no train waits. A common greedy solution sorts arrival and departure times separately and uses two pointers to track overlapping trains.",
+      "keyPoints": [
+        "Sort arrival times and departure times separately.",
+        "An arrival needs a platform.",
+        "A departure frees a platform.",
+        "If arrival is earlier than or equal to the next departure, a new platform is needed.",
+        "Otherwise, a platform is freed.",
+        "The maximum number of simultaneous trains is the answer."
+      ],
+      "pseudocode": "Sort arrival and departure arrays.\nInitialize platform count and maximum count to zero.\nUse pointers for next arrival and departure.\nIf the next arrival occurs before or at the next departure:\nIncrease platform count and move arrival pointer.\nOtherwise decrease platform count and move departure pointer.\nTrack the maximum platform count.",
+      "example": "Arrivals [900, 940, 950, 1100] and departures [910, 1200, 1120, 1130] require 3 platforms at peak.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static int minimumPlatforms(int[] arrival, int[] departure) {\n        Arrays.sort(arrival);\n        Arrays.sort(departure);\n\n        int i = 0, j = 0;\n        int platforms = 0, answer = 0;\n        int n = arrival.length;\n\n        while (i < n && j < n) {\n            if (arrival[i] <= departure[j]) {\n                platforms++;\n                answer = Math.max(answer, platforms);\n                i++;\n            } else {\n                platforms--;\n                j++;\n            }\n        }\n\n        return answer;\n    }\n\n    public static void main(String[] args) {\n        int[] arrival = {900, 940, 950, 1100};\n        int[] departure = {910, 1200, 1120, 1130};\n\n        System.out.println(\n            minimumPlatforms(arrival, departure)\n        );\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def minimum_platforms(arrival, departure):\n    arrival.sort()\n    departure.sort()\n\n    i = j = 0\n    platforms = answer = 0\n    n = len(arrival)\n\n    while i < n and j < n:\n        if arrival[i] <= departure[j]:\n            platforms += 1\n            answer = max(answer, platforms)\n            i += 1\n        else:\n            platforms -= 1\n            j += 1\n\n    return answer\n\n\narrival = [900, 940, 950, 1100]\ndeparture = [910, 1200, 1120, 1130]\nprint(minimum_platforms(arrival, departure))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint compare(const void *a, const void *b) {\n    int x = *(const int *)a;\n    int y = *(const int *)b;\n    return (x > y) - (x < y);\n}\n\nint minimumPlatforms(int arrival[], int departure[], int n) {\n    qsort(arrival, n, sizeof(int), compare);\n    qsort(departure, n, sizeof(int), compare);\n\n    int i = 0, j = 0;\n    int platforms = 0, answer = 0;\n\n    while (i < n && j < n) {\n        if (arrival[i] <= departure[j]) {\n            platforms++;\n            if (platforms > answer)\n                answer = platforms;\n            i++;\n        } else {\n            platforms--;\n            j++;\n        }\n    }\n\n    return answer;\n}\n\nint main(void) {\n    int arrival[] = {900, 940, 950, 1100};\n    int departure[] = {910, 1200, 1120, 1130};\n\n    printf(\"%d\\n\", minimumPlatforms(arrival, departure, 4));\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n log n) for sorting; O(n) for the two-pointer scan.",
+        "space": "O(1) auxiliary space for the scan, excluding sorting implementation details."
+      },
+      "commonMistakes": [
+        "Not sorting both arrays.",
+        "Decreasing platform count for an arrival.",
+        "Ignoring the tie rule when arrival and departure times are equal.",
+        "Assuming the input arrays are already sorted."
+      ]
+    },
+    {
+      "lessonId": "GREEDY_005",
+      "title": "Job Sequencing with Deadlines",
+      "sequence": 5,
+      "difficulty": "Hard",
+      "explanation": "In job sequencing, each job has a deadline and a profit. Each job takes one unit of time. The goal is to maximize total profit by scheduling jobs before their deadlines. A common greedy strategy sorts jobs by descending profit and places each job in the latest available slot before its deadline.",
+      "keyPoints": [
+        "Every job takes one time unit in the standard version.",
+        "Each job has a deadline and a profit.",
+        "Sort jobs by decreasing profit.",
+        "Place each job in the latest free slot not exceeding its deadline.",
+        "The goal is to maximize total profit."
+      ],
+      "pseudocode": "Sort jobs by decreasing profit.\nFind the maximum deadline.\nCreate empty time slots.\nFor each job in sorted order:\nSearch backward from its deadline.\nIf a free slot exists, schedule the job and add its profit.",
+      "example": "Jobs A(deadline 2, profit 100), B(1, 19), C(2, 27), and D(1, 25). Scheduling A in slot 2 and C in slot 1 gives profit 127.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static class Job {\n        int deadline, profit;\n\n        Job(int deadline, int profit) {\n            this.deadline = deadline;\n            this.profit = profit;\n        }\n    }\n\n    static int maxProfit(Job[] jobs) {\n        Arrays.sort(jobs,\n            (a, b) -> Integer.compare(b.profit, a.profit));\n\n        int maxDeadline = 0;\n        for (Job job : jobs)\n            maxDeadline = Math.max(maxDeadline, job.deadline);\n\n        int[] slots = new int[maxDeadline + 1];\n        Arrays.fill(slots, -1);\n\n        int total = 0;\n\n        for (Job job : jobs) {\n            for (int slot = Math.min(job.deadline, maxDeadline);\n                 slot >= 1; slot--) {\n                if (slots[slot] == -1) {\n                    slots[slot] = 1;\n                    total += job.profit;\n                    break;\n                }\n            }\n        }\n\n        return total;\n    }\n\n    public static void main(String[] args) {\n        Job[] jobs = {\n            new Job(2, 100),\n            new Job(1, 19),\n            new Job(2, 27),\n            new Job(1, 25)\n        };\n\n        System.out.println(maxProfit(jobs));\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def job_sequencing(jobs):\n    jobs = sorted(jobs, key=lambda job: job[1], reverse=True)\n\n    max_deadline = max((deadline for deadline, _ in jobs), default=0)\n    slots = [False] * (max_deadline + 1)\n    total_profit = 0\n\n    for deadline, profit in jobs:\n        for slot in range(min(deadline, max_deadline), 0, -1):\n            if not slots[slot]:\n                slots[slot] = True\n                total_profit += profit\n                break\n\n    return total_profit\n\n\njobs = [(2, 100), (1, 19), (2, 27), (1, 25)]\nprint(job_sequencing(jobs))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n    int deadline;\n    int profit;\n} Job;\n\nint compare(const void *a, const void *b) {\n    const Job *x = a;\n    const Job *y = b;\n    return (y->profit > x->profit) -\n           (y->profit < x->profit);\n}\n\nint jobSequencing(Job jobs[], int n) {\n    qsort(jobs, n, sizeof(Job), compare);\n\n    int maxDeadline = 0;\n    for (int i = 0; i < n; i++) {\n        if (jobs[i].deadline > maxDeadline)\n            maxDeadline = jobs[i].deadline;\n    }\n\n    int *slots = calloc(maxDeadline + 1, sizeof(int));\n    if (slots == NULL)\n        return -1;\n\n    int total = 0;\n\n    for (int i = 0; i < n; i++) {\n        int limit = jobs[i].deadline < maxDeadline\n                    ? jobs[i].deadline : maxDeadline;\n\n        for (int slot = limit; slot >= 1; slot--) {\n            if (!slots[slot]) {\n                slots[slot] = 1;\n                total += jobs[i].profit;\n                break;\n            }\n        }\n    }\n\n    free(slots);\n    return total;\n}\n\nint main(void) {\n    Job jobs[] = {\n        {2, 100}, {1, 19}, {2, 27}, {1, 25}\n    };\n\n    printf(\"%d\\n\", jobSequencing(jobs, 4));\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(n log n + nD), where D is the maximum deadline.",
+        "space": "O(D) for the time-slot array."
+      },
+      "commonMistakes": [
+        "Sorting jobs by deadline instead of profit.",
+        "Scheduling a job in the earliest available slot instead of the latest.",
+        "Forgetting that each job takes one time unit in this version.",
+        "Allocating an unnecessarily large slot array for huge deadlines."
+      ]
+    },
+    {
+      "lessonId": "GREEDY_006",
+      "title": "Minimum Spanning Tree: Kruskal's Algorithm",
+      "sequence": 6,
+      "difficulty": "Hard",
+      "explanation": "A spanning tree connects all vertices of a connected, undirected graph without cycles. A minimum spanning tree (MST) has the minimum possible total edge weight. Kruskal's algorithm sorts edges by weight and adds an edge only when it connects two different components. Disjoint Set Union (DSU) helps detect cycles.",
+      "keyPoints": [
+        "An MST contains V - 1 edges for a connected graph.",
+        "Kruskal sorts edges by increasing weight.",
+        "Use DSU to determine whether two vertices are already connected.",
+        "Add an edge only if it joins different components.",
+        "The algorithm takes O(E log E) time.",
+        "For a disconnected graph, the result is a minimum spanning forest."
+      ],
+      "pseudocode": "Sort all edges by increasing weight.\nInitialize each vertex as its own DSU component.\nFor each edge (u, v, weight):\nIf find(u) differs from find(v):\nAdd the edge to the MST.\nUnion the two components.\nStop after V - 1 edges have been selected.",
+      "example": "For edges (0,1,10), (0,2,6), (0,3,5), (1,3,15), and (2,3,4), Kruskal selects weights 4, 5, and 10, giving MST total weight 19.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static class Edge {\n        int u, v, weight;\n\n        Edge(int u, int v, int weight) {\n            this.u = u;\n            this.v = v;\n            this.weight = weight;\n        }\n    }\n\n    static class DSU {\n        int[] parent, rank;\n\n        DSU(int n) {\n            parent = new int[n];\n            rank = new int[n];\n            for (int i = 0; i < n; i++)\n                parent[i] = i;\n        }\n\n        int find(int x) {\n            if (parent[x] != x)\n                parent[x] = find(parent[x]);\n            return parent[x];\n        }\n\n        boolean union(int a, int b) {\n            a = find(a);\n            b = find(b);\n\n            if (a == b) return false;\n\n            if (rank[a] < rank[b]) {\n                int temp = a;\n                a = b;\n                b = temp;\n            }\n\n            parent[b] = a;\n            if (rank[a] == rank[b])\n                rank[a]++;\n\n            return true;\n        }\n    }\n\n    public static void main(String[] args) {\n        int n = 4;\n        Edge[] edges = {\n            new Edge(0, 1, 10),\n            new Edge(0, 2, 6),\n            new Edge(0, 3, 5),\n            new Edge(1, 3, 15),\n            new Edge(2, 3, 4)\n        };\n\n        Arrays.sort(edges,\n            Comparator.comparingInt(e -> e.weight));\n\n        DSU dsu = new DSU(n);\n        int total = 0, selected = 0;\n\n        for (Edge e : edges) {\n            if (dsu.union(e.u, e.v)) {\n                total += e.weight;\n                selected++;\n            }\n        }\n\n        if (selected != n - 1)\n            System.out.println(\"No spanning tree\");\n        else\n            System.out.println(total);\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def kruskal(n, edges):\n    parent = list(range(n))\n    rank = [0] * n\n\n    def find(x):\n        if parent[x] != x:\n            parent[x] = find(parent[x])\n        return parent[x]\n\n    def union(a, b):\n        a = find(a)\n        b = find(b)\n\n        if a == b:\n            return False\n\n        if rank[a] < rank[b]:\n            a, b = b, a\n\n        parent[b] = a\n\n        if rank[a] == rank[b]:\n            rank[a] += 1\n\n        return True\n\n    total = 0\n    selected = 0\n\n    for weight, u, v in sorted(edges):\n        if union(u, v):\n            total += weight\n            selected += 1\n\n    return total if selected == n - 1 else None\n\n\nedges = [\n    (10, 0, 1),\n    (6, 0, 2),\n    (5, 0, 3),\n    (15, 1, 3),\n    (4, 2, 3)\n]\n\nprint(kruskal(4, edges))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct {\n    int u, v, weight;\n} Edge;\n\nint parent[100];\nint rankValue[100];\n\nint compare(const void *a, const void *b) {\n    const Edge *x = a;\n    const Edge *y = b;\n    return (x->weight > y->weight) -\n           (x->weight < y->weight);\n}\n\nint find(int x) {\n    if (parent[x] != x)\n        parent[x] = find(parent[x]);\n    return parent[x];\n}\n\nint unite(int a, int b) {\n    a = find(a);\n    b = find(b);\n\n    if (a == b)\n        return 0;\n\n    if (rankValue[a] < rankValue[b]) {\n        int temp = a;\n        a = b;\n        b = temp;\n    }\n\n    parent[b] = a;\n\n    if (rankValue[a] == rankValue[b])\n        rankValue[a]++;\n\n    return 1;\n}\n\nint main(void) {\n    int n = 4;\n    Edge edges[] = {\n        {0, 1, 10}, {0, 2, 6}, {0, 3, 5},\n        {1, 3, 15}, {2, 3, 4}\n    };\n    int m = sizeof(edges) / sizeof(edges[0]);\n\n    for (int i = 0; i < n; i++) {\n        parent[i] = i;\n        rankValue[i] = 0;\n    }\n\n    qsort(edges, m, sizeof(Edge), compare);\n\n    int total = 0, selected = 0;\n\n    for (int i = 0; i < m; i++) {\n        if (unite(edges[i].u, edges[i].v)) {\n            total += edges[i].weight;\n            selected++;\n        }\n    }\n\n    if (selected != n - 1)\n        printf(\"No spanning tree\\n\");\n    else\n        printf(\"%d\\n\", total);\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(E log E) for sorting edges, plus near-constant amortized DSU operations.",
+        "space": "O(V) for DSU arrays, excluding edge storage."
+      },
+      "commonMistakes": [
+        "Adding an edge that creates a cycle.",
+        "Sorting edges in descending order.",
+        "Forgetting path compression or union by rank.",
+        "Assuming a disconnected graph has a spanning tree."
+      ]
+    }
+  ]
+}

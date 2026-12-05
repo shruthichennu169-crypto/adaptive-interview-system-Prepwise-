@@ -1,0 +1,115 @@
+{
+  "topicId": "DSA_TREES",
+  "courseId": "DSA",
+  "topicName": "Trees",
+  "topicSlug": "trees",
+  "sequence": 10,
+  "description": "Tree terminology, binary trees, traversals and common structural algorithms.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "TREES_01",
+      "title": "Tree Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Root",
+        "Parent",
+        "Child",
+        "Leaf",
+        "Height",
+        "Depth"
+      ],
+      "learningObjectives": [
+        "Explain tree terminology",
+        "Identify nodes and edges",
+        "Calculate height and depth"
+      ]
+    },
+    {
+      "subtopicId": "TREES_02",
+      "title": "Binary Tree Representation",
+      "sequence": 2,
+      "concepts": [
+        "Node structure",
+        "Array representation",
+        "Pointer representation"
+      ],
+      "learningObjectives": [
+        "Represent binary trees",
+        "Build binary tree nodes",
+        "Compare representations"
+      ]
+    },
+    {
+      "subtopicId": "TREES_03",
+      "title": "Tree Traversals",
+      "sequence": 3,
+      "concepts": [
+        "Preorder",
+        "Inorder",
+        "Postorder",
+        "Level order"
+      ],
+      "learningObjectives": [
+        "Perform depth-first traversals",
+        "Perform breadth-first traversal",
+        "Determine traversal output"
+      ]
+    },
+    {
+      "subtopicId": "TREES_04",
+      "title": "Binary Tree Properties",
+      "sequence": 4,
+      "concepts": [
+        "Height",
+        "Size",
+        "Leaf count",
+        "Balanced tree"
+      ],
+      "learningObjectives": [
+        "Calculate tree properties",
+        "Check structural conditions",
+        "Analyze recursive solutions"
+      ]
+    },
+    {
+      "subtopicId": "TREES_05",
+      "title": "Tree Construction",
+      "sequence": 5,
+      "concepts": [
+        "Build from traversals",
+        "Recursive construction",
+        "Subtree boundaries"
+      ],
+      "learningObjectives": [
+        "Reconstruct trees from traversal data",
+        "Identify subtree ranges",
+        "Trace construction"
+      ]
+    },
+    {
+      "subtopicId": "TREES_06",
+      "title": "Advanced Tree Problems",
+      "sequence": 6,
+      "concepts": [
+        "Diameter",
+        "Lowest common ancestor",
+        "Path sums"
+      ],
+      "learningObjectives": [
+        "Compute tree diameter",
+        "Find common ancestors",
+        "Solve root-to-leaf path problems"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}

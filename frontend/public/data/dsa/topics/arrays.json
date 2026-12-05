@@ -1,0 +1,175 @@
+{
+    "topicId": "DSA_ARRAYS",
+    "courseId": "DSA",
+    "topicName": "Arrays",
+    "description": "Learn array fundamentals, operations and common problem-solving techniques.",
+    "sequence": 1,
+    "difficultyLevels": [
+        "Easy",
+        "Medium",
+        "Hard"
+    ],
+    "subtopics": [{
+            "subtopicId": "ARRAYS_01",
+            "name": "Array Fundamentals",
+            "sequence": 1,
+            "concepts": [
+                "Introduction to arrays",
+                "Declaration and initialization",
+                "Indexing and traversal",
+                "Array memory representation"
+            ],
+            "learningObjectives": [
+                "Understand what an array is.",
+                "Declare and initialize arrays in Java, Python and C.",
+                "Access and traverse array elements.",
+                "Understand array indexing and memory representation."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_02",
+            "name": "Array Operations",
+            "sequence": 2,
+            "concepts": [
+                "Insertion",
+                "Deletion",
+                "Updating elements",
+                "Searching elements"
+            ],
+            "learningObjectives": [
+                "Perform basic array operations.",
+                "Insert and delete elements at different positions.",
+                "Update and search for array elements.",
+                "Analyze the time complexity of array operations."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_03",
+            "name": "Two Pointer Technique",
+            "sequence": 3,
+            "concepts": [
+                "Left and right pointers",
+                "Reversing arrays",
+                "Pair sum",
+                "Removing duplicates"
+            ],
+            "learningObjectives": [
+                "Understand the two-pointer approach.",
+                "Solve pair-related array problems.",
+                "Reverse arrays efficiently.",
+                "Apply two pointers to sorted arrays."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_04",
+            "name": "Sliding Window",
+            "sequence": 4,
+            "concepts": [
+                "Fixed-size sliding window",
+                "Variable-size sliding window",
+                "Maximum sum subarray",
+                "Window expansion and shrinking"
+            ],
+            "learningObjectives": [
+                "Understand the sliding-window technique.",
+                "Solve fixed-size window problems.",
+                "Solve variable-size window problems.",
+                "Optimize nested-loop solutions."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_05",
+            "name": "Prefix Sums",
+            "sequence": 5,
+            "concepts": [
+                "Prefix sum construction",
+                "Range sum queries",
+                "Cumulative sums",
+                "Difference arrays"
+            ],
+            "learningObjectives": [
+                "Construct prefix sum arrays.",
+                "Calculate range sums efficiently.",
+                "Apply cumulative sum techniques.",
+                "Understand basic difference arrays."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_06",
+            "name": "Array Rotation",
+            "sequence": 6,
+            "concepts": [
+                "Left rotation",
+                "Right rotation",
+                "Reversal algorithm",
+                "Rotation by K positions"
+            ],
+            "learningObjectives": [
+                "Rotate arrays in both directions.",
+                "Implement rotation by K positions.",
+                "Use the reversal algorithm.",
+                "Handle rotations greater than array length."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_07",
+            "name": "Subarrays",
+            "sequence": 7,
+            "concepts": [
+                "Subarray generation",
+                "Maximum subarray sum",
+                "Kadane's algorithm",
+                "Subarray sum problems"
+            ],
+            "learningObjectives": [
+                "Differentiate between subarrays and subsequences.",
+                "Generate subarrays.",
+                "Apply Kadane's algorithm.",
+                "Solve common subarray sum problems."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_08",
+            "name": "Multidimensional Arrays",
+            "sequence": 8,
+            "concepts": [
+                "Two-dimensional arrays",
+                "Matrix traversal",
+                "Matrix transpose",
+                "Row and column operations",
+                "Spiral traversal"
+            ],
+            "learningObjectives": [
+                "Create and access 2D arrays.",
+                "Traverse matrices row-wise and column-wise.",
+                "Perform matrix transpose.",
+                "Solve basic matrix traversal problems."
+            ]
+        },
+        {
+            "subtopicId": "ARRAYS_09",
+            "name": "Frequency Counting",
+            "sequence": 9,
+            "concepts": [
+                "Element frequency",
+                "Duplicate detection",
+                "Unique elements",
+                "Frequency arrays"
+            ],
+            "learningObjectives": [
+                "Count occurrences of array elements.",
+                "Identify duplicates and unique elements.",
+                "Use frequency arrays where appropriate.",
+                "Solve frequency-based array problems."
+            ]
+        }
+    ],
+    "completionCriteria": [
+        "Understand array fundamentals and operations.",
+        "Solve basic and intermediate array problems.",
+        "Apply two pointers and sliding window techniques.",
+        "Analyze time and space complexity.",
+        "Implement array solutions in Java, Python and C."
+    ],
+    "isActive": true
+}

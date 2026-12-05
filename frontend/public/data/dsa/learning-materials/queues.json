@@ -1,0 +1,190 @@
+{
+  "topicId": "DSA_QUEUES",
+  "topicSlug": "queues",
+  "topicName": "Queues",
+  "lessons": [
+    {
+      "lessonId": "QUEUE_01",
+      "title": "Queue Fundamentals",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "A queue is a linear data structure that follows FIFO (First In, First Out). The first element inserted is the first element removed. Insertion is called enqueue and deletion is called dequeue.",
+      "keyPoints": [
+        "Queue follows FIFO order.",
+        "Enqueue inserts an element at the rear.",
+        "Dequeue removes an element from the front.",
+        "Front identifies the first element.",
+        "Rear identifies the last element.",
+        "Underflow occurs when removing from an empty queue."
+      ],
+      "pseudocode": "Create an empty queue.\nFor enqueue, insert an element at the rear.\nFor dequeue, remove the front element if the queue is not empty.\nFor peek, return the front element without removing it.",
+      "example": "Enqueue 10, 20, 30.\nFront: 10\nRear: 30\nDequeue removes 10.\nNew front: 20",
+      "implementations": {
+        "Java": "import java.util.LinkedList;\nimport java.util.Queue;\n\nclass QueueDemo {\n    public static void main(String[] args) {\n        Queue<Integer> queue = new LinkedList<>();\n\n        queue.offer(10);\n        queue.offer(20);\n        queue.offer(30);\n\n        System.out.println(queue.peek());\n        System.out.println(queue.poll());\n        System.out.println(queue.peek());\n    }\n}",
+        "Python": "from collections import deque\n\nqueue = deque()\n\nqueue.append(10)\nqueue.append(20)\nqueue.append(30)\n\nprint(queue[0])\nprint(queue.popleft())\nprint(queue[0])",
+        "C": "#include <stdio.h>\n\n#define MAX 100\n\nint queue[MAX];\nint front = 0;\nint rear = -1;\n\nvoid enqueue(int value) {\n    if (rear == MAX - 1) {\n        printf(\"Queue Overflow\\n\");\n        return;\n    }\n    queue[++rear] = value;\n}\n\nint dequeue(void) {\n    if (front > rear) {\n        printf(\"Queue Underflow\\n\");\n        return -1;\n    }\n    return queue[front++];\n}\n\nint peek(void) {\n    if (front > rear) return -1;\n    return queue[front];\n}"
+      },
+      "complexity": {
+        "time": "Enqueue and dequeue: O(1) for a suitable queue implementation",
+        "space": "O(n) for storing n elements"
+      },
+      "commonMistakes": [
+        "Confusing FIFO with LIFO.",
+        "Removing an element from the rear instead of the front.",
+        "Dequeue from an empty queue."
+      ]
+    },
+    {
+      "lessonId": "QUEUE_02",
+      "title": "Queue Implementation Using Arrays",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "An array can implement a simple queue using front and rear indices. Enqueue inserts at the rear and dequeue removes from the front. A simple linear array queue does not reuse the freed positions at the beginning.",
+      "keyPoints": [
+        "Initialize front to 0 and rear to -1.",
+        "Enqueue increments rear before storing.",
+        "Dequeue reads the front element and increments front.",
+        "Check whether the queue is empty before dequeue.",
+        "A linear array queue can waste space after repeated dequeues."
+      ],
+      "pseudocode": "Initialize front = 0 and rear = -1.\nEnqueue: if rear is at capacity - 1, report overflow; otherwise increment rear and insert.\nDequeue: if front > rear, report underflow; otherwise return queue[front] and increment front.",
+      "example": "Capacity = 5\nEnqueue 10, 20, 30.\nDequeue returns 10.\nRemaining elements: 20, 30.",
+      "implementations": {
+        "Java": "class ArrayQueue {\n    private int[] queue;\n    private int front = 0;\n    private int rear = -1;\n\n    ArrayQueue(int capacity) {\n        queue = new int[capacity];\n    }\n\n    void enqueue(int value) {\n        if (rear == queue.length - 1) {\n            throw new IllegalStateException(\"Queue full\");\n        }\n        queue[++rear] = value;\n    }\n\n    int dequeue() {\n        if (front > rear) {\n            throw new IllegalStateException(\"Queue empty\");\n        }\n        return queue[front++];\n    }\n\n    int peek() {\n        if (front > rear) {\n            throw new IllegalStateException(\"Queue empty\");\n        }\n        return queue[front];\n    }\n}",
+        "Python": "class ArrayQueue:\n    def __init__(self, capacity):\n        self.queue = [0] * capacity\n        self.front = 0\n        self.rear = -1\n\n    def enqueue(self, value):\n        if self.rear == len(self.queue) - 1:\n            raise OverflowError(\"Queue full\")\n        self.rear += 1\n        self.queue[self.rear] = value\n\n    def dequeue(self):\n        if self.front > self.rear:\n            raise IndexError(\"Queue empty\")\n        value = self.queue[self.front]\n        self.front += 1\n        return value\n\n    def peek(self):\n        if self.front > self.rear:\n            raise IndexError(\"Queue empty\")\n        return self.queue[self.front]",
+        "C": "#include <stdio.h>\n\n#define MAX 100\n\ntypedef struct {\n    int items[MAX];\n    int front;\n    int rear;\n} Queue;\n\nvoid initialize(Queue* q) {\n    q->front = 0;\n    q->rear = -1;\n}\n\nint enqueue(Queue* q, int value) {\n    if (q->rear == MAX - 1) return 0;\n    q->items[++q->rear] = value;\n    return 1;\n}\n\nint dequeue(Queue* q, int* result) {\n    if (q->front > q->rear) return 0;\n    *result = q->items[q->front++];\n    return 1;\n}\n\nint peek(Queue* q, int* result) {\n    if (q->front > q->rear) return 0;\n    *result = q->items[q->front];\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "Enqueue and dequeue: O(1); unused array positions are not reused",
+        "space": "O(n) for an array of capacity n"
+      },
+      "commonMistakes": [
+        "Forgetting to initialize front and rear.",
+        "Checking only rear when testing whether the queue is empty.",
+        "Assuming a linear array queue automatically reuses removed positions."
+      ]
+    },
+    {
+      "lessonId": "QUEUE_03",
+      "title": "Circular Queue",
+      "sequence": 3,
+      "difficulty": "Medium",
+      "explanation": "A circular queue connects the last array position back to the first. It reuses empty positions created by dequeue operations. Modulo arithmetic is used to move indices around the array.",
+      "keyPoints": [
+        "The next index is calculated using (index + 1) % capacity.",
+        "The queue is empty when size is zero.",
+        "The queue is full when size equals capacity.",
+        "Enqueue updates rear circularly.",
+        "Dequeue updates front circularly."
+      ],
+      "pseudocode": "Initialize front = 0, rear = -1, size = 0.\nEnqueue: if size == capacity, report full; otherwise update rear circularly, insert and increment size.\nDequeue: if size == 0, report empty; otherwise read front, update front circularly and decrement size.",
+      "example": "Capacity = 3\nEnqueue 10, 20, 30.\nDequeue 10.\nEnqueue 40 at the reused position.\nQueue order: 20, 30, 40.",
+      "implementations": {
+        "Java": "class CircularQueue {\n    private int[] data;\n    private int front = 0;\n    private int rear = -1;\n    private int size = 0;\n\n    CircularQueue(int capacity) {\n        data = new int[capacity];\n    }\n\n    void enqueue(int value) {\n        if (size == data.length) {\n            throw new IllegalStateException(\"Queue full\");\n        }\n\n        rear = (rear + 1) % data.length;\n        data[rear] = value;\n        size++;\n    }\n\n    int dequeue() {\n        if (size == 0) {\n            throw new IllegalStateException(\"Queue empty\");\n        }\n\n        int value = data[front];\n        front = (front + 1) % data.length;\n        size--;\n        return value;\n    }\n\n    int peek() {\n        if (size == 0) {\n            throw new IllegalStateException(\"Queue empty\");\n        }\n        return data[front];\n    }\n}",
+        "Python": "class CircularQueue:\n    def __init__(self, capacity):\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        self.data = [0] * capacity\n        self.front = 0\n        self.rear = -1\n        self.size = 0\n\n    def enqueue(self, value):\n        if self.size == len(self.data):\n            raise OverflowError(\"Queue full\")\n\n        self.rear = (self.rear + 1) % len(self.data)\n        self.data[self.rear] = value\n        self.size += 1\n\n    def dequeue(self):\n        if self.size == 0:\n            raise IndexError(\"Queue empty\")\n\n        value = self.data[self.front]\n        self.front = (self.front + 1) % len(self.data)\n        self.size -= 1\n        return value\n\n    def peek(self):\n        if self.size == 0:\n            raise IndexError(\"Queue empty\")\n        return self.data[self.front]",
+        "C": "#include <stdio.h>\n\n#define MAX 100\n\ntypedef struct {\n    int items[MAX];\n    int front;\n    int rear;\n    int size;\n} CircularQueue;\n\nvoid initialize(CircularQueue* q) {\n    q->front = 0;\n    q->rear = -1;\n    q->size = 0;\n}\n\nint enqueue(CircularQueue* q, int value) {\n    if (q->size == MAX) return 0;\n\n    q->rear = (q->rear + 1) % MAX;\n    q->items[q->rear] = value;\n    q->size++;\n    return 1;\n}\n\nint dequeue(CircularQueue* q, int* result) {\n    if (q->size == 0) return 0;\n\n    *result = q->items[q->front];\n    q->front = (q->front + 1) % MAX;\n    q->size--;\n    return 1;\n}\n\nint peek(CircularQueue* q, int* result) {\n    if (q->size == 0) return 0;\n    *result = q->items[q->front];\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "Enqueue and dequeue: O(1)",
+        "space": "O(n) for capacity n"
+      },
+      "commonMistakes": [
+        "Forgetting modulo when updating an index.",
+        "Using front == rear alone to distinguish full and empty without a suitable design.",
+        "Not updating size after enqueue or dequeue.",
+        "Using a zero-capacity queue."
+      ]
+    },
+    {
+      "lessonId": "QUEUE_04",
+      "title": "Queue Implementation Using Linked Lists",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "A linked-list queue uses nodes and two pointers: front and rear. New nodes are inserted at the rear and removed from the front. Both operations take constant time.",
+      "keyPoints": [
+        "Front points to the first node.",
+        "Rear points to the last node.",
+        "Enqueue inserts after rear.",
+        "Dequeue removes front.",
+        "When the last node is removed, both pointers become null."
+      ],
+      "pseudocode": "Enqueue: create a node.\nIf rear is null, set front and rear to the new node.\nOtherwise connect rear.next to the new node and update rear.\nDequeue: if front is null, report empty.\nSave front.data and move front to front.next.\nIf front becomes null, set rear to null.",
+      "example": "Enqueue 10, 20, 30.\nFront -> 10 -> 20 -> 30 <- Rear\nDequeue removes 10.",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedQueue {\n    Node front;\n    Node rear;\n\n    void enqueue(int value) {\n        Node node = new Node(value);\n\n        if (rear == null) {\n            front = rear = node;\n            return;\n        }\n\n        rear.next = node;\n        rear = node;\n    }\n\n    int dequeue() {\n        if (front == null) {\n            throw new IllegalStateException(\"Queue empty\");\n        }\n\n        int value = front.data;\n        front = front.next;\n\n        if (front == null) {\n            rear = null;\n        }\n\n        return value;\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedQueue:\n    def __init__(self):\n        self.front = None\n        self.rear = None\n\n    def enqueue(self, value):\n        node = Node(value)\n\n        if self.rear is None:\n            self.front = self.rear = node\n            return\n\n        self.rear.next = node\n        self.rear = node\n\n    def dequeue(self):\n        if self.front is None:\n            raise IndexError(\"Queue empty\")\n\n        value = self.front.data\n        self.front = self.front.next\n\n        if self.front is None:\n            self.rear = None\n\n        return value",
+        "C": "#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\ntypedef struct {\n    struct Node* front;\n    struct Node* rear;\n} Queue;\n\nvoid initialize(Queue* q) {\n    q->front = NULL;\n    q->rear = NULL;\n}\n\nint enqueue(Queue* q, int value) {\n    struct Node* node = malloc(sizeof(struct Node));\n    if (node == NULL) return 0;\n\n    node->data = value;\n    node->next = NULL;\n\n    if (q->rear == NULL) {\n        q->front = q->rear = node;\n        return 1;\n    }\n\n    q->rear->next = node;\n    q->rear = node;\n    return 1;\n}\n\nint dequeue(Queue* q, int* result) {\n    if (q->front == NULL) return 0;\n\n    struct Node* temp = q->front;\n    *result = temp->data;\n    q->front = temp->next;\n\n    if (q->front == NULL) {\n        q->rear = NULL;\n    }\n\n    free(temp);\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "Enqueue and dequeue: O(1)",
+        "space": "O(n) for n nodes"
+      },
+      "commonMistakes": [
+        "Not updating rear when the last node is removed.",
+        "Inserting at the front instead of the rear.",
+        "Forgetting to free the removed node in C."
+      ]
+    },
+    {
+      "lessonId": "QUEUE_05",
+      "title": "Deque (Double-Ended Queue)",
+      "sequence": 5,
+      "difficulty": "Medium",
+      "explanation": "A deque is a double-ended queue that supports insertion and deletion at both the front and rear. It can be used to implement both stack-like and queue-like behavior.",
+      "keyPoints": [
+        "Insert at front and rear.",
+        "Delete from front and rear.",
+        "A deque supports more operations than a basic queue.",
+        "A circular array or doubly linked list can implement a deque.",
+        "In Java, ArrayDeque provides efficient deque operations."
+      ],
+      "pseudocode": "Create an empty deque.\nInsertFront adds an element at the front.\nInsertRear adds an element at the rear.\nDeleteFront removes the front element.\nDeleteRear removes the rear element.",
+      "example": "InsertRear 10.\nInsertRear 20.\nInsertFront 5.\nDeque: 5, 10, 20.\nDeleteRear removes 20.",
+      "implementations": {
+        "Java": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\nclass DequeDemo {\n    public static void main(String[] args) {\n        Deque<Integer> deque = new ArrayDeque<>();\n\n        deque.addFirst(5);\n        deque.addLast(10);\n        deque.addLast(20);\n\n        System.out.println(deque.peekFirst());\n        System.out.println(deque.peekLast());\n\n        deque.removeFirst();\n        deque.removeLast();\n    }\n}",
+        "Python": "from collections import deque\n\ndq = deque()\n\ndq.appendleft(5)\ndq.append(10)\ndq.append(20)\n\nprint(dq[0])\nprint(dq[-1])\n\ndq.popleft()\ndq.pop()",
+        "C": "#include <stdio.h>\n\n#define MAX 100\n\ntypedef struct {\n    int data[MAX];\n    int front;\n    int rear;\n    int size;\n} Deque;\n\nvoid initialize(Deque* d) {\n    d->front = 0;\n    d->rear = -1;\n    d->size = 0;\n}\n\nint insertFront(Deque* d, int value) {\n    if (d->size == MAX) return 0;\n\n    d->front = (d->front - 1 + MAX) % MAX;\n    d->data[d->front] = value;\n\n    if (d->size == 0) d->rear = d->front;\n\n    d->size++;\n    return 1;\n}\n\nint insertRear(Deque* d, int value) {\n    if (d->size == MAX) return 0;\n\n    d->rear = (d->rear + 1) % MAX;\n    d->data[d->rear] = value;\n\n    if (d->size == 0) d->front = d->rear;\n\n    d->size++;\n    return 1;\n}\n\nint deleteFront(Deque* d, int* result) {\n    if (d->size == 0) return 0;\n\n    *result = d->data[d->front];\n    d->front = (d->front + 1) % MAX;\n    d->size--;\n\n    if (d->size == 0) {\n        d->front = 0;\n        d->rear = -1;\n    }\n\n    return 1;\n}\n\nint deleteRear(Deque* d, int* result) {\n    if (d->size == 0) return 0;\n\n    *result = d->data[d->rear];\n    d->rear = (d->rear - 1 + MAX) % MAX;\n    d->size--;\n\n    if (d->size == 0) {\n        d->front = 0;\n        d->rear = -1;\n    }\n\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "Insertion and deletion at either end: O(1)",
+        "space": "O(n) for capacity n"
+      },
+      "commonMistakes": [
+        "Confusing front and rear operations.",
+        "Forgetting circular index updates.",
+        "Not handling the transition between empty and non-empty states."
+      ]
+    },
+    {
+      "lessonId": "QUEUE_06",
+      "title": "Priority Queue",
+      "sequence": 6,
+      "difficulty": "Medium",
+      "explanation": "A priority queue removes elements according to priority rather than insertion order. A heap is commonly used to implement it efficiently.",
+      "keyPoints": [
+        "Each element has an associated priority or ordering value.",
+        "The highest-priority element is removed first.",
+        "A min-heap removes the smallest value first.",
+        "A max-heap removes the largest value first.",
+        "Heap insertion and removal take O(log n)."
+      ],
+      "pseudocode": "Create a priority queue.\nInsert elements with their priorities.\nRemove the element at the highest priority.\nRepeat until the queue is empty.",
+      "example": "Min-priority queue:\nInsert 30, 10, 20.\nRemoval order: 10, 20, 30.",
+      "implementations": {
+        "Java": "import java.util.PriorityQueue;\n\nclass PriorityQueueDemo {\n    public static void main(String[] args) {\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n\n        pq.offer(30);\n        pq.offer(10);\n        pq.offer(20);\n\n        while (!pq.isEmpty()) {\n            System.out.println(pq.poll());\n        }\n    }\n}",
+        "Python": "import heapq\n\npq = []\n\nheapq.heappush(pq, 30)\nheapq.heappush(pq, 10)\nheapq.heappush(pq, 20)\n\nwhile pq:\n    print(heapq.heappop(pq))",
+        "C": "#include <stdio.h>\n\n#define MAX 100\n\ntypedef struct {\n    int data[MAX];\n    int size;\n} MinPriorityQueue;\n\nvoid initialize(MinPriorityQueue* pq) {\n    pq->size = 0;\n}\n\nint insert(MinPriorityQueue* pq, int value) {\n    if (pq->size == MAX) return 0;\n\n    int i = pq->size++;\n\n    while (i > 0) {\n        int parent = (i - 1) / 2;\n\n        if (pq->data[parent] <= value) break;\n\n        pq->data[i] = pq->data[parent];\n        i = parent;\n    }\n\n    pq->data[i] = value;\n    return 1;\n}\n\nint removeMin(MinPriorityQueue* pq, int* result) {\n    if (pq->size == 0) return 0;\n\n    *result = pq->data[0];\n    int last = pq->data[--pq->size];\n\n    if (pq->size == 0) return 1;\n\n    int i = 0;\n\n    while (2 * i + 1 < pq->size) {\n        int child = 2 * i + 1;\n\n        if (child + 1 < pq->size &&\n            pq->data[child + 1] < pq->data[child]) {\n            child++;\n        }\n\n        if (last <= pq->data[child]) break;\n\n        pq->data[i] = pq->data[child];\n        i = child;\n    }\n\n    pq->data[i] = last;\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "Insert and remove: O(log n); peek: O(1)",
+        "space": "O(n) for storing n elements"
+      },
+      "commonMistakes": [
+        "Assuming a priority queue always follows FIFO.",
+        "Confusing min-heap and max-heap ordering.",
+        "Assuming all priority queue implementations use the same ordering.",
+        "Not handling an empty priority queue."
+      ]
+    }
+  ]
+}

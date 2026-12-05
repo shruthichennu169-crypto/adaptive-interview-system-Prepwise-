@@ -1,0 +1,174 @@
+{
+  "topicId": "bst",
+  "topicName": "Binary Search Trees",
+  "lessons": [
+    {
+      "id": "BST_01",
+      "title": "BST Properties and Fundamentals",
+      "explanation": "A Binary Search Tree is a binary tree where values smaller than a node go to its left subtree and larger values go to its right subtree. Inorder traversal produces sorted values.",
+      "keyPoints": [
+        "Each node has at most two children.",
+        "Left subtree values are smaller than the node.",
+        "Right subtree values are larger than the node.",
+        "Inorder traversal produces sorted order.",
+        "A BST can become skewed."
+      ],
+      "pseudocode": "Create nodes and place smaller values on the left and larger values on the right.",
+      "example": "For 8, 3, 10: 8 is the root, 3 is its left child and 10 is its right child.",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node left, right;\n    Node(int data) { this.data = data; }\n}\nstatic void inorder(Node root) {\n    if (root == null) return;\n    inorder(root.left);\n    System.out.print(root.data + \" \");\n    inorder(root.right);\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\ndef inorder(root):\n    if root is None:\n        return\n    inorder(root.left)\n    print(root.data, end=\" \")\n    inorder(root.right)",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\nstruct Node* createNode(int data) {\n    struct Node* node = malloc(sizeof(struct Node));\n    if (node == NULL) return NULL;\n    node->data = data;\n    node->left = node->right = NULL;\n    return node;\n}\nvoid inorder(struct Node* root) {\n    if (root == NULL) return;\n    inorder(root->left);\n    printf(\"%d \", root->data);\n    inorder(root->right);\n}"
+      },
+      "complexity": {
+        "time": "O(n) for a full traversal",
+        "space": "O(h) recursive stack"
+      },
+      "commonMistakes": [
+        "Assuming every binary tree is a BST.",
+        "Checking only direct children instead of entire subtrees.",
+        "Assuming every BST is balanced."
+      ]
+    },
+    {
+      "id": "BST_02",
+      "title": "Searching in a BST",
+      "explanation": "Compare the target with the current node. Move left if the target is smaller and right if it is larger. Stop when the target is found or the current node is null.",
+      "keyPoints": [
+        "Compare target and current value.",
+        "Move left for smaller targets.",
+        "Move right for larger targets.",
+        "Stop at a match or null.",
+        "Search takes O(h) time."
+      ],
+      "pseudocode": "If null, return false. If equal, return true. Otherwise search the appropriate subtree.",
+      "example": "In a tree with root 8 and right child 10, searching for 10 checks 8 and then 10.",
+      "implementations": {
+        "Java": "static boolean search(Node root, int target) {\n    if (root == null) return false;\n    if (root.data == target) return true;\n    if (target < root.data)\n        return search(root.left, target);\n    return search(root.right, target);\n}",
+        "Python": "def search(root, target):\n    if root is None:\n        return False\n    if root.data == target:\n        return True\n    if target < root.data:\n        return search(root.left, target)\n    return search(root.right, target)",
+        "C": "int search(struct Node* root, int target) {\n    if (root == NULL) return 0;\n    if (root->data == target) return 1;\n    if (target < root->data)\n        return search(root->left, target);\n    return search(root->right, target);\n}"
+      },
+      "complexity": {
+        "time": "O(h); O(log n) balanced, O(n) skewed",
+        "space": "O(h) recursive stack"
+      },
+      "commonMistakes": [
+        "Searching both subtrees unnecessarily.",
+        "Forgetting the null base case.",
+        "Assuming search is always O(log n)."
+      ]
+    },
+    {
+      "id": "BST_03",
+      "title": "Inserting a Node into a BST",
+      "explanation": "Insertion follows BST comparisons. Create a new node when the correct empty position is reached. This implementation ignores duplicate values.",
+      "keyPoints": [
+        "Start at the root.",
+        "Move left for smaller values.",
+        "Move right for larger values.",
+        "Insert at a null position.",
+        "Return the updated subtree root."
+      ],
+      "pseudocode": "If root is null, create a node. Otherwise recursively insert left or right and return root.",
+      "example": "Insert 6 into a tree with root 8 and left child 3. It becomes the right child of 3.",
+      "implementations": {
+        "Java": "static Node insert(Node root, int value) {\n    if (root == null) return new Node(value);\n    if (value < root.data)\n        root.left = insert(root.left, value);\n    else if (value > root.data)\n        root.right = insert(root.right, value);\n    return root;\n}",
+        "Python": "def insert(root, value):\n    if root is None:\n        return Node(value)\n    if value < root.data:\n        root.left = insert(root.left, value)\n    elif value > root.data:\n        root.right = insert(root.right, value)\n    return root",
+        "C": "struct Node* insert(struct Node* root, int value) {\n    if (root == NULL) return createNode(value);\n    if (value < root->data)\n        root->left = insert(root->left, value);\n    else if (value > root->data)\n        root->right = insert(root->right, value);\n    return root;\n}"
+      },
+      "complexity": {
+        "time": "O(h); O(log n) balanced, O(n) skewed",
+        "space": "O(h) recursive stack"
+      },
+      "commonMistakes": [
+        "Not reconnecting the returned subtree.",
+        "Forgetting to return the root.",
+        "Handling duplicates inconsistently."
+      ]
+    },
+    {
+      "id": "BST_04",
+      "title": "Deleting a Node from a BST",
+      "explanation": "Deletion has three cases: a leaf is removed, a node with one child is replaced by that child, and a node with two children is replaced by its inorder successor.",
+      "keyPoints": [
+        "Find the node to delete.",
+        "Leaf node: return null.",
+        "One child: return that child.",
+        "Two children: copy the smallest value in the right subtree.",
+        "Delete the successor after copying it."
+      ],
+      "pseudocode": "Search for the key. Apply the matching case. For two children, find the minimum of the right subtree and delete that successor.",
+      "example": "When deleting 8, if the smallest value in its right subtree is 9, replace 8 with 9.",
+      "implementations": {
+        "Java": "static Node minNode(Node node) {\n    while (node.left != null) node = node.left;\n    return node;\n}\nstatic Node delete(Node root, int key) {\n    if (root == null) return null;\n    if (key < root.data)\n        root.left = delete(root.left, key);\n    else if (key > root.data)\n        root.right = delete(root.right, key);\n    else {\n        if (root.left == null) return root.right;\n        if (root.right == null) return root.left;\n        Node successor = minNode(root.right);\n        root.data = successor.data;\n        root.right = delete(root.right, successor.data);\n    }\n    return root;\n}",
+        "Python": "def min_node(node):\n    while node.left is not None:\n        node = node.left\n    return node\n\ndef delete(root, key):\n    if root is None:\n        return None\n    if key < root.data:\n        root.left = delete(root.left, key)\n    elif key > root.data:\n        root.right = delete(root.right, key)\n    else:\n        if root.left is None:\n            return root.right\n        if root.right is None:\n            return root.left\n        successor = min_node(root.right)\n        root.data = successor.data\n        root.right = delete(root.right, successor.data)\n    return root",
+        "C": "struct Node* minNode(struct Node* node) {\n    while (node->left != NULL) node = node->left;\n    return node;\n}\nstruct Node* deleteNode(struct Node* root, int key) {\n    if (root == NULL) return NULL;\n    if (key < root->data)\n        root->left = deleteNode(root->left, key);\n    else if (key > root->data)\n        root->right = deleteNode(root->right, key);\n    else {\n        if (root->left == NULL) return root->right;\n        if (root->right == NULL) return root->left;\n        struct Node* successor = minNode(root->right);\n        root->data = successor->data;\n        root->right = deleteNode(root->right, successor->data);\n    }\n    return root;\n}"
+      },
+      "complexity": {
+        "time": "O(h); O(log n) balanced, O(n) skewed",
+        "space": "O(h) recursive stack"
+      },
+      "commonMistakes": [
+        "Handling only leaf deletion.",
+        "Not deleting the successor after copying it.",
+        "Not reconnecting the updated subtree."
+      ]
+    },
+    {
+      "id": "BST_05",
+      "title": "Finding Minimum and Maximum in a BST",
+      "explanation": "The minimum value is stored in the leftmost node. The maximum value is stored in the rightmost node.",
+      "keyPoints": [
+        "Minimum: keep moving left.",
+        "Maximum: keep moving right.",
+        "An empty tree has no minimum or maximum.",
+        "Both operations take O(h) time.",
+        "Iterative traversal uses O(1) auxiliary space."
+      ],
+      "pseudocode": "For minimum, follow left pointers until null. For maximum, follow right pointers until null.",
+      "example": "For values 8, 3, 10, 1, minimum is 1 and maximum is 10.",
+      "implementations": {
+        "Java": "static Node findMin(Node root) {\n    if (root == null) return null;\n    while (root.left != null) root = root.left;\n    return root;\n}\nstatic Node findMax(Node root) {\n    if (root == null) return null;\n    while (root.right != null) root = root.right;\n    return root;\n}",
+        "Python": "def find_min(root):\n    if root is None:\n        return None\n    while root.left is not None:\n        root = root.left\n    return root\n\ndef find_max(root):\n    if root is None:\n        return None\n    while root.right is not None:\n        root = root.right\n    return root",
+        "C": "struct Node* findMin(struct Node* root) {\n    if (root == NULL) return NULL;\n    while (root->left != NULL) root = root->left;\n    return root;\n}\nstruct Node* findMax(struct Node* root) {\n    if (root == NULL) return NULL;\n    while (root->right != NULL) root = root->right;\n    return root;\n}"
+      },
+      "complexity": {
+        "time": "O(h); O(log n) balanced, O(n) skewed",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Returning the root instead of the leftmost node.",
+        "Not checking for an empty tree.",
+        "Confusing the maximum node with the deepest node."
+      ]
+    },
+    {
+      "id": "BST_06",
+      "title": "Validating a Binary Search Tree",
+      "explanation": "A valid BST must obey its ordering rule throughout every subtree. Passing lower and upper bounds to each recursive call checks the entire tree.",
+      "keyPoints": [
+        "Each node must be greater than its lower bound.",
+        "Each node must be smaller than its upper bound.",
+        "The left subtree receives the node value as upper bound.",
+        "The right subtree receives the node value as lower bound.",
+        "This implementation does not allow duplicates."
+      ],
+      "pseudocode": "An empty tree is valid. Reject values outside the allowed range. Recursively validate left and right subtrees with updated bounds.",
+      "example": "A root 8 with left child 3 and right child 10 is valid. A value 9 in the left subtree of 8 makes it invalid.",
+      "implementations": {
+        "Java": "static boolean isValid(Node node, long low, long high) {\n    if (node == null) return true;\n    if (node.data <= low || node.data >= high) return false;\n    return isValid(node.left, low, node.data)\n        && isValid(node.right, node.data, high);\n}\nstatic boolean isBST(Node root) {\n    return isValid(root, Long.MIN_VALUE, Long.MAX_VALUE);\n}",
+        "Python": "def is_valid(node, low=float(\"-inf\"), high=float(\"inf\")):\n    if node is None:\n        return True\n    if not (low < node.data < high):\n        return False\n    return (is_valid(node.left, low, node.data)\n            and is_valid(node.right, node.data, high))\n\ndef is_bst(root):\n    return is_valid(root)",
+        "C": "#include <limits.h>\nint isValid(struct Node* node, long long low, long long high) {\n    if (node == NULL) return 1;\n    if (node->data <= low || node->data >= high) return 0;\n    return isValid(node->left, low, node->data) &&\n           isValid(node->right, node->data, high);\n}\nint isBST(struct Node* root) {\n    return isValid(root, LLONG_MIN, LLONG_MAX);\n}"
+      },
+      "complexity": {
+        "time": "O(n), every node is visited once",
+        "space": "O(h) recursive stack"
+      },
+      "commonMistakes": [
+        "Checking only immediate children.",
+        "Using incorrect bounds in recursive calls.",
+        "Not deciding how duplicates should be handled."
+      ]
+    }
+  ]
+}

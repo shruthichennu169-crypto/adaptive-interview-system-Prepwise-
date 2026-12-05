@@ -1,0 +1,208 @@
+{
+  "topicId": "trees",
+  "topicName": "Trees",
+  "lessons": [
+    {
+      "lessonId": "TREES_01",
+      "title": "Tree Fundamentals and Terminology",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "A tree is a non-linear hierarchical data structure made of nodes connected by edges. The topmost node is called the root. Nodes without children are leaves. A binary tree is a tree in which each node has at most two children.",
+      "keyPoints": [
+        "Root is the first node of a tree.",
+        "A parent has one or more child nodes.",
+        "A leaf node has no children.",
+        "The height of a node is the longest path from that node to a leaf, measured in edges.",
+        "A binary tree allows at most two children per node."
+      ],
+      "pseudocode": "CREATE a Node\n    STORE data\n    STORE left child\n    STORE right child\n\nCREATE root node\nCONNECT child nodes",
+      "example": {
+        "input": "Root = 1, left child = 2, right child = 3",
+        "output": "1 is the root; 2 and 3 are leaf nodes",
+        "explanation": "The tree contains one root and two children."
+      },
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node left, right;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Node root = new Node(1);\n        root.left = new Node(2);\n        root.right = new Node(3);\n\n        System.out.println(root.data);\n        System.out.println(root.left.data);\n        System.out.println(root.right.data);\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\nroot = Node(1)\nroot.left = Node(2)\nroot.right = Node(3)\n\nprint(root.data)\nprint(root.left.data)\nprint(root.right.data)",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *left;\n    struct Node *right;\n};\n\nstruct Node *createNode(int data) {\n    struct Node *node = malloc(sizeof(struct Node));\n    if (node == NULL) return NULL;\n\n    node->data = data;\n    node->left = NULL;\n    node->right = NULL;\n    return node;\n}\n\nint main(void) {\n    struct Node *root = createNode(1);\n    if (root == NULL) return 1;\n\n    root->left = createNode(2);\n    root->right = createNode(3);\n\n    printf(\"%d %d %d\\n\",\n           root->data, root->left->data, root->right->data);\n\n    free(root->left);\n    free(root->right);\n    free(root);\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(1) to create one node",
+        "space": "O(n) for n nodes"
+      },
+      "commonMistakes": [
+        "Confusing a tree with a linear data structure.",
+        "Assuming every tree node must have two children.",
+        "Confusing the depth of a node with the height of a node."
+      ]
+    },
+    {
+      "lessonId": "TREES_02",
+      "title": "Binary Tree Traversals: Inorder, Preorder and Postorder",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "Tree traversal means visiting every node in a particular order. Inorder visits left, root, right. Preorder visits root, left, right. Postorder visits left, right, root.",
+      "keyPoints": [
+        "Inorder: Left, Root, Right.",
+        "Preorder: Root, Left, Right.",
+        "Postorder: Left, Right, Root.",
+        "Each traversal visits every node once.",
+        "Recursive traversal uses the call stack."
+      ],
+      "pseudocode": "INORDER(node)\n    IF node is NULL RETURN\n    INORDER(node.left)\n    VISIT node\n    INORDER(node.right)\n\nPREORDER(node)\n    IF node is NULL RETURN\n    VISIT node\n    PREORDER(node.left)\n    PREORDER(node.right)\n\nPOSTORDER(node)\n    IF node is NULL RETURN\n    POSTORDER(node.left)\n    POSTORDER(node.right)\n    VISIT node",
+      "example": {
+        "input": "Tree: root 1; left child 2; right child 3",
+        "output": "Inorder: 2 1 3; Preorder: 1 2 3; Postorder: 2 3 1",
+        "explanation": "The same tree produces different sequences depending on the traversal order."
+      },
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node left, right;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\npublic class Main {\n    static void inorder(Node node) {\n        if (node == null) return;\n        inorder(node.left);\n        System.out.print(node.data + \" \");\n        inorder(node.right);\n    }\n\n    static void preorder(Node node) {\n        if (node == null) return;\n        System.out.print(node.data + \" \");\n        preorder(node.left);\n        preorder(node.right);\n    }\n\n    static void postorder(Node node) {\n        if (node == null) return;\n        postorder(node.left);\n        postorder(node.right);\n        System.out.print(node.data + \" \");\n    }\n\n    public static void main(String[] args) {\n        Node root = new Node(1);\n        root.left = new Node(2);\n        root.right = new Node(3);\n\n        inorder(root);\n        System.out.println();\n        preorder(root);\n        System.out.println();\n        postorder(root);\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\ndef inorder(node):\n    if node is None:\n        return\n    inorder(node.left)\n    print(node.data, end=\" \")\n    inorder(node.right)\n\ndef preorder(node):\n    if node is None:\n        return\n    print(node.data, end=\" \")\n    preorder(node.left)\n    preorder(node.right)\n\ndef postorder(node):\n    if node is None:\n        return\n    postorder(node.left)\n    postorder(node.right)\n    print(node.data, end=\" \")\n\nroot = Node(1)\nroot.left = Node(2)\nroot.right = Node(3)\n\ninorder(root)\nprint()\npreorder(root)\nprint()\npostorder(root)",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\n\nstruct Node *createNode(int data) {\n    struct Node *node = malloc(sizeof(struct Node));\n    if (!node) return NULL;\n    node->data = data;\n    node->left = node->right = NULL;\n    return node;\n}\n\nvoid inorder(struct Node *node) {\n    if (!node) return;\n    inorder(node->left);\n    printf(\"%d \", node->data);\n    inorder(node->right);\n}\n\nvoid preorder(struct Node *node) {\n    if (!node) return;\n    printf(\"%d \", node->data);\n    preorder(node->left);\n    preorder(node->right);\n}\n\nvoid postorder(struct Node *node) {\n    if (!node) return;\n    postorder(node->left);\n    postorder(node->right);\n    printf(\"%d \", node->data);\n}\n\nvoid freeTree(struct Node *node) {\n    if (!node) return;\n    freeTree(node->left);\n    freeTree(node->right);\n    free(node);\n}\n\nint main(void) {\n    struct Node *root = createNode(1);\n    if (!root) return 1;\n    root->left = createNode(2);\n    root->right = createNode(3);\n\n    inorder(root);\n    printf(\"\\n\");\n    preorder(root);\n    printf(\"\\n\");\n    postorder(root);\n    printf(\"\\n\");\n\n    freeTree(root);\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(n) for each traversal",
+        "space": "O(h) recursive call stack, where h is tree height"
+      },
+      "commonMistakes": [
+        "Mixing up the order of visiting the root.",
+        "Forgetting the null-node base case.",
+        "Assuming recursive traversal always uses O(log n) stack space."
+      ]
+    },
+    {
+      "lessonId": "TREES_03",
+      "title": "Level Order Traversal",
+      "sequence": 3,
+      "difficulty": "Medium",
+      "explanation": "Level order traversal visits nodes level by level, from left to right. It uses a queue: process the front node, then add its existing children to the queue.",
+      "keyPoints": [
+        "Level order traversal is also called breadth-first traversal.",
+        "A queue follows First In, First Out.",
+        "Visit each node before adding its children.",
+        "The traversal takes O(n) time."
+      ],
+      "pseudocode": "IF root is NULL RETURN\n\nCREATE empty queue\nADD root TO queue\n\nWHILE queue is not empty\n    node = REMOVE front of queue\n    VISIT node\n\n    IF node.left exists\n        ADD node.left TO queue\n\n    IF node.right exists\n        ADD node.right TO queue",
+      "example": {
+        "input": "Tree: root 1; children 2 and 3; node 2 has children 4 and 5",
+        "output": "1 2 3 4 5",
+        "explanation": "Nodes are visited one level at a time, from left to right."
+      },
+      "implementations": {
+        "Java": "import java.util.*;\n\nclass Node {\n    int data;\n    Node left, right;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\npublic class Main {\n    static void levelOrder(Node root) {\n        if (root == null) return;\n\n        Queue<Node> queue = new LinkedList<>();\n        queue.add(root);\n\n        while (!queue.isEmpty()) {\n            Node current = queue.remove();\n            System.out.print(current.data + \" \");\n\n            if (current.left != null) queue.add(current.left);\n            if (current.right != null) queue.add(current.right);\n        }\n    }\n\n    public static void main(String[] args) {\n        Node root = new Node(1);\n        root.left = new Node(2);\n        root.right = new Node(3);\n        root.left.left = new Node(4);\n        root.left.right = new Node(5);\n\n        levelOrder(root);\n    }\n}",
+        "Python": "from collections import deque\n\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\ndef level_order(root):\n    if root is None:\n        return\n\n    queue = deque([root])\n\n    while queue:\n        current = queue.popleft()\n        print(current.data, end=\" \")\n\n        if current.left:\n            queue.append(current.left)\n        if current.right:\n            queue.append(current.right)\n\nroot = Node(1)\nroot.left = Node(2)\nroot.right = Node(3)\nroot.left.left = Node(4)\nroot.left.right = Node(5)\n\nlevel_order(root)",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\n\nstruct Node *createNode(int data) {\n    struct Node *node = malloc(sizeof(struct Node));\n    if (!node) return NULL;\n    node->data = data;\n    node->left = node->right = NULL;\n    return node;\n}\n\nvoid levelOrder(struct Node *root) {\n    if (!root) return;\n\n    struct Node *queue[100];\n    int front = 0, rear = 0;\n    queue[rear++] = root;\n\n    while (front < rear) {\n        struct Node *current = queue[front++];\n        printf(\"%d \", current->data);\n\n        if (current->left && rear < 100)\n            queue[rear++] = current->left;\n\n        if (current->right && rear < 100)\n            queue[rear++] = current->right;\n    }\n}\n\nvoid freeTree(struct Node *node) {\n    if (!node) return;\n    freeTree(node->left);\n    freeTree(node->right);\n    free(node);\n}\n\nint main(void) {\n    struct Node *root = createNode(1);\n    if (!root) return 1;\n    root->left = createNode(2);\n    root->right = createNode(3);\n    root->left->left = createNode(4);\n    root->left->right = createNode(5);\n\n    levelOrder(root);\n    printf(\"\\n\");\n\n    freeTree(root);\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(w), where w is the maximum width of the tree"
+      },
+      "commonMistakes": [
+        "Using a stack instead of a queue.",
+        "Adding null children to the queue.",
+        "Forgetting to process both left and right children.",
+        "Ignoring queue capacity in a fixed-size C implementation."
+      ]
+    },
+    {
+      "lessonId": "TREES_04",
+      "title": "Height and Maximum Depth of a Binary Tree",
+      "sequence": 4,
+      "difficulty": "Easy",
+      "explanation": "The maximum depth of a binary tree is the number of nodes on the longest path from the root to a leaf. This lesson uses node-counting height, so an empty tree has height 0 and a leaf has height 1.",
+      "keyPoints": [
+        "An empty tree has height 0 using the node-counting convention.",
+        "A leaf node has height 1.",
+        "Calculate the height of the left and right subtrees.",
+        "Height is 1 plus the larger subtree height."
+      ],
+      "pseudocode": "FUNCTION height(node)\n    IF node is NULL\n        RETURN 0\n\n    leftHeight = height(node.left)\n    rightHeight = height(node.right)\n\n    RETURN 1 + MAX(leftHeight, rightHeight)",
+      "example": {
+        "input": "Tree: 1 has children 2 and 3; node 2 has child 4",
+        "output": "3",
+        "explanation": "The longest root-to-leaf path contains three nodes: 1, 2, and 4."
+      },
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node left, right;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\npublic class Main {\n    static int height(Node node) {\n        if (node == null) return 0;\n\n        int leftHeight = height(node.left);\n        int rightHeight = height(node.right);\n\n        return 1 + Math.max(leftHeight, rightHeight);\n    }\n\n    public static void main(String[] args) {\n        Node root = new Node(1);\n        root.left = new Node(2);\n        root.right = new Node(3);\n        root.left.left = new Node(4);\n\n        System.out.println(height(root));\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\ndef height(node):\n    if node is None:\n        return 0\n\n    left_height = height(node.left)\n    right_height = height(node.right)\n\n    return 1 + max(left_height, right_height)\n\nroot = Node(1)\nroot.left = Node(2)\nroot.right = Node(3)\nroot.left.left = Node(4)\n\nprint(height(root))",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\n\nstruct Node *createNode(int data) {\n    struct Node *node = malloc(sizeof(struct Node));\n    if (!node) return NULL;\n    node->data = data;\n    node->left = node->right = NULL;\n    return node;\n}\n\nint max(int a, int b) {\n    return a > b ? a : b;\n}\n\nint height(struct Node *node) {\n    if (!node) return 0;\n\n    int leftHeight = height(node->left);\n    int rightHeight = height(node->right);\n\n    return 1 + max(leftHeight, rightHeight);\n}\n\nvoid freeTree(struct Node *node) {\n    if (!node) return;\n    freeTree(node->left);\n    freeTree(node->right);\n    free(node);\n}\n\nint main(void) {\n    struct Node *root = createNode(1);\n    if (!root) return 1;\n    root->left = createNode(2);\n    root->right = createNode(3);\n    root->left->left = createNode(4);\n\n    printf(\"%d\\n\", height(root));\n\n    freeTree(root);\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) recursive call stack"
+      },
+      "commonMistakes": [
+        "Mixing node-counting height with edge-counting height.",
+        "Returning 1 for an empty tree when using node-counting height.",
+        "Calculating only the left subtree height."
+      ]
+    },
+    {
+      "lessonId": "TREES_05",
+      "title": "Count Nodes and Leaf Nodes",
+      "sequence": 5,
+      "difficulty": "Easy",
+      "explanation": "A binary tree can be analyzed by counting all its nodes or only its leaf nodes. A leaf is a node whose left and right children are both absent.",
+      "keyPoints": [
+        "An empty tree contains zero nodes.",
+        "Total nodes = 1 + left subtree nodes + right subtree nodes.",
+        "A leaf has no left or right child.",
+        "Count leaves by checking both children."
+      ],
+      "pseudocode": "FUNCTION countNodes(node)\n    IF node is NULL RETURN 0\n    RETURN 1 + countNodes(node.left) + countNodes(node.right)\n\nFUNCTION countLeaves(node)\n    IF node is NULL RETURN 0\n    IF node.left is NULL AND node.right is NULL\n        RETURN 1\n    RETURN countLeaves(node.left) + countLeaves(node.right)",
+      "example": {
+        "input": "Tree: root 1; children 2 and 3; node 2 has child 4",
+        "output": "Total nodes: 4; Leaf nodes: 2",
+        "explanation": "The leaf nodes are 3 and 4."
+      },
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node left, right;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\npublic class Main {\n    static int countNodes(Node node) {\n        if (node == null) return 0;\n        return 1 + countNodes(node.left) + countNodes(node.right);\n    }\n\n    static int countLeaves(Node node) {\n        if (node == null) return 0;\n\n        if (node.left == null && node.right == null)\n            return 1;\n\n        return countLeaves(node.left) + countLeaves(node.right);\n    }\n\n    public static void main(String[] args) {\n        Node root = new Node(1);\n        root.left = new Node(2);\n        root.right = new Node(3);\n        root.left.left = new Node(4);\n\n        System.out.println(countNodes(root));\n        System.out.println(countLeaves(root));\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\ndef count_nodes(node):\n    if node is None:\n        return 0\n    return 1 + count_nodes(node.left) + count_nodes(node.right)\n\ndef count_leaves(node):\n    if node is None:\n        return 0\n\n    if node.left is None and node.right is None:\n        return 1\n\n    return count_leaves(node.left) + count_leaves(node.right)\n\nroot = Node(1)\nroot.left = Node(2)\nroot.right = Node(3)\nroot.left.left = Node(4)\n\nprint(count_nodes(root))\nprint(count_leaves(root))",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\n\nstruct Node *createNode(int data) {\n    struct Node *node = malloc(sizeof(struct Node));\n    if (!node) return NULL;\n    node->data = data;\n    node->left = node->right = NULL;\n    return node;\n}\n\nint countNodes(struct Node *node) {\n    if (!node) return 0;\n    return 1 + countNodes(node->left) + countNodes(node->right);\n}\n\nint countLeaves(struct Node *node) {\n    if (!node) return 0;\n\n    if (!node->left && !node->right)\n        return 1;\n\n    return countLeaves(node->left) + countLeaves(node->right);\n}\n\nvoid freeTree(struct Node *node) {\n    if (!node) return;\n    freeTree(node->left);\n    freeTree(node->right);\n    free(node);\n}\n\nint main(void) {\n    struct Node *root = createNode(1);\n    if (!root) return 1;\n    root->left = createNode(2);\n    root->right = createNode(3);\n    root->left->left = createNode(4);\n\n    printf(\"%d\\n\", countNodes(root));\n    printf(\"%d\\n\", countLeaves(root));\n\n    freeTree(root);\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(n) for each count",
+        "space": "O(h) recursive call stack"
+      },
+      "commonMistakes": [
+        "Counting nodes with one child as leaves.",
+        "Forgetting the null-node base case.",
+        "Counting the root separately and accidentally adding it twice."
+      ]
+    },
+    {
+      "lessonId": "TREES_06",
+      "title": "Search for a Value in a Binary Tree",
+      "sequence": 6,
+      "difficulty": "Easy",
+      "explanation": "A general binary tree does not guarantee that values are ordered. To find a value, recursively or iteratively search the current node and its subtrees. This simple recursive method checks the current node, then the left and right subtrees.",
+      "keyPoints": [
+        "A general binary tree has no automatic sorted order.",
+        "Check whether the current node contains the target.",
+        "Search the left and right subtrees.",
+        "Worst-case search time is O(n).",
+        "A Binary Search Tree has an ordering property and is covered separately."
+      ],
+      "pseudocode": "FUNCTION search(node, target)\n    IF node is NULL\n        RETURN false\n\n    IF node.data == target\n        RETURN true\n\n    IF search(node.left, target)\n        RETURN true\n\n    RETURN search(node.right, target)",
+      "example": {
+        "input": "Tree: root 1; children 2 and 3; search target 3",
+        "output": "Found",
+        "explanation": "The target value exists in the right subtree."
+      },
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node left, right;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\npublic class Main {\n    static boolean search(Node node, int target) {\n        if (node == null) return false;\n        if (node.data == target) return true;\n\n        return search(node.left, target) ||\n               search(node.right, target);\n    }\n\n    public static void main(String[] args) {\n        Node root = new Node(1);\n        root.left = new Node(2);\n        root.right = new Node(3);\n\n        System.out.println(search(root, 3) ? \"Found\" : \"Not Found\");\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.left = None\n        self.right = None\n\ndef search(node, target):\n    if node is None:\n        return False\n\n    if node.data == target:\n        return True\n\n    return search(node.left, target) or search(node.right, target)\n\nroot = Node(1)\nroot.left = Node(2)\nroot.right = Node(3)\n\nprint(\"Found\" if search(root, 3) else \"Not Found\")",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node *left, *right;\n};\n\nstruct Node *createNode(int data) {\n    struct Node *node = malloc(sizeof(struct Node));\n    if (!node) return NULL;\n    node->data = data;\n    node->left = node->right = NULL;\n    return node;\n}\n\nint search(struct Node *node, int target) {\n    if (!node) return 0;\n    if (node->data == target) return 1;\n\n    return search(node->left, target) ||\n           search(node->right, target);\n}\n\nvoid freeTree(struct Node *node) {\n    if (!node) return;\n    freeTree(node->left);\n    freeTree(node->right);\n    free(node);\n}\n\nint main(void) {\n    struct Node *root = createNode(1);\n    if (!root) return 1;\n    root->left = createNode(2);\n    root->right = createNode(3);\n\n    printf(\"%s\\n\", search(root, 3) ? \"Found\" : \"Not Found\");\n\n    freeTree(root);\n    return 0;\n}"
+      },
+      "complexity": {
+        "time": "O(n) worst case",
+        "space": "O(h) recursive call stack"
+      },
+      "commonMistakes": [
+        "Applying BST ordering rules to an ordinary binary tree.",
+        "Forgetting to search one of the subtrees.",
+        "Not handling an empty tree."
+      ]
+    }
+  ]
+}

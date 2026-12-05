@@ -1,0 +1,247 @@
+{
+  "topicId": "DSA_GRAPHS",
+  "topicSlug": "graphs",
+  "topicName": "Graphs",
+  "lessons": [
+    {
+      "lessonId": "GRAPHS_001",
+      "title": "Graph Fundamentals and Representations",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "A graph is a non-linear data structure made of vertices (nodes) and edges (connections). Graphs can be directed or undirected, weighted or unweighted. Common representations include adjacency matrices and adjacency lists.",
+      "keyPoints": [
+        "Vertices represent objects or nodes.",
+        "Edges represent connections between vertices.",
+        "An undirected edge works in both directions.",
+        "A directed edge has a specific direction.",
+        "An adjacency matrix uses O(V squared) space.",
+        "An adjacency list stores the neighbours of each vertex."
+      ],
+      "pseudocode": "Create one list for every vertex.\nFor each edge (u, v):\nAdd v to the adjacency list of u.\nIf the graph is undirected, also add u to the list of v.",
+      "example": "For an undirected graph with edges (0,1), (0,2), and (1,2), vertex 0 has neighbours 1 and 2.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int vertices = 3;\n        List<List<Integer>> graph = new ArrayList<>();\n\n        for (int i = 0; i < vertices; i++)\n            graph.add(new ArrayList<>());\n\n        int[][] edges = {{0, 1}, {0, 2}, {1, 2}};\n\n        for (int[] edge : edges) {\n            int u = edge[0], v = edge[1];\n            graph.get(u).add(v);\n            graph.get(v).add(u);\n        }\n\n        System.out.println(graph);\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "vertices = 3\ngraph = [[] for _ in range(vertices)]\n\nedges = [(0, 1), (0, 2), (1, 2)]\n\nfor u, v in edges:\n    graph[u].append(v)\n    graph[v].append(u)\n\nprint(graph)"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nint main(void) {\n    int graph[3][3] = {0};\n    int edges[][2] = {{0, 1}, {0, 2}, {1, 2}};\n    int edgeCount = 3;\n\n    for (int i = 0; i < edgeCount; i++) {\n        int u = edges[i][0];\n        int v = edges[i][1];\n        graph[u][v] = 1;\n        graph[v][u] = 1;\n    }\n\n    for (int i = 0; i < 3; i++) {\n        for (int j = 0; j < 3; j++)\n            printf(\"%d \", graph[i][j]);\n        printf(\"\\n\");\n    }\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(V + E) to build an adjacency list; O(V squared) for an adjacency matrix.",
+        "space": "Adjacency list: O(V + E). Adjacency matrix: O(V squared)."
+      },
+      "commonMistakes": [
+        "Adding an undirected edge in only one direction.",
+        "Confusing vertices with edges.",
+        "Using an adjacency matrix when a sparse graph would be better represented by a list."
+      ]
+    },
+    {
+      "lessonId": "GRAPHS_002",
+      "title": "Breadth First Search (BFS)",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "Breadth First Search visits graph vertices level by level. It uses a queue and a visited array or set to avoid visiting the same vertex repeatedly. BFS can find shortest paths in an unweighted graph.",
+      "keyPoints": [
+        "BFS uses a queue.",
+        "Mark a vertex visited when it is enqueued.",
+        "Visit all immediate neighbours before moving to the next level.",
+        "For an adjacency list, time complexity is O(V + E).",
+        "BFS finds shortest paths by number of edges in unweighted graphs."
+      ],
+      "pseudocode": "Mark the starting vertex visited.\nAdd it to the queue.\nWhile the queue is not empty:\nRemove the front vertex and process it.\nFor each unvisited neighbour:\nMark it visited and enqueue it.",
+      "example": "For edges (0,1), (0,2), (1,3), and (2,4), BFS starting at 0 can visit 0, 1, 2, 3, 4.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static void bfs(List<List<Integer>> graph, int start) {\n        boolean[] visited = new boolean[graph.size()];\n        Queue<Integer> queue = new LinkedList<>();\n\n        visited[start] = true;\n        queue.add(start);\n\n        while (!queue.isEmpty()) {\n            int u = queue.poll();\n            System.out.print(u + \" \");\n\n            for (int v : graph.get(u)) {\n                if (!visited[v]) {\n                    visited[v] = true;\n                    queue.add(v);\n                }\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int i = 0; i < 5; i++)\n            graph.add(new ArrayList<>());\n\n        int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {2, 4}};\n        for (int[] e : edges) {\n            graph.get(e[0]).add(e[1]);\n            graph.get(e[1]).add(e[0]);\n        }\n\n        bfs(graph, 0);\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "from collections import deque\n\ndef bfs(graph, start):\n    visited = {start}\n    queue = deque([start])\n\n    while queue:\n        u = queue.popleft()\n        print(u, end=\" \")\n\n        for v in graph[u]:\n            if v not in visited:\n                visited.add(v)\n                queue.append(v)\n\n\ngraph = [[1, 2], [0, 3], [0, 4], [1], [2]]\nbfs(graph, 0)"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nvoid bfs(int graph[5][5], int start) {\n    int visited[5] = {0};\n    int queue[5];\n    int front = 0, rear = 0;\n\n    visited[start] = 1;\n    queue[rear++] = start;\n\n    while (front < rear) {\n        int u = queue[front++];\n        printf(\"%d \", u);\n\n        for (int v = 0; v < 5; v++) {\n            if (graph[u][v] && !visited[v]) {\n                visited[v] = 1;\n                queue[rear++] = v;\n            }\n        }\n    }\n}\n\nint main(void) {\n    int graph[5][5] = {0};\n    int edges[][2] = {{0, 1}, {0, 2}, {1, 3}, {2, 4}};\n\n    for (int i = 0; i < 4; i++) {\n        int u = edges[i][0], v = edges[i][1];\n        graph[u][v] = 1;\n        graph[v][u] = 1;\n    }\n\n    bfs(graph, 0);\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(V + E) with an adjacency list; O(V squared) with an adjacency matrix.",
+        "space": "O(V) for the visited structure and queue."
+      },
+      "commonMistakes": [
+        "Forgetting to mark a vertex visited.",
+        "Marking vertices only after removing them from the queue, causing duplicates.",
+        "Using a stack instead of a queue for BFS.",
+        "Assuming BFS visits disconnected components automatically."
+      ]
+    },
+    {
+      "lessonId": "GRAPHS_003",
+      "title": "Depth First Search (DFS)",
+      "sequence": 3,
+      "difficulty": "Easy",
+      "explanation": "Depth First Search explores one path as deeply as possible before backtracking. It can be implemented recursively or with an explicit stack. A visited structure prevents repeated visits and infinite traversal through cycles.",
+      "keyPoints": [
+        "DFS explores deeply before backtracking.",
+        "DFS can use recursion or a stack.",
+        "Mark vertices visited before exploring their neighbours.",
+        "Time complexity is O(V + E) with an adjacency list.",
+        "DFS is useful for connected components and cycle-related problems."
+      ],
+      "pseudocode": "Mark the current vertex visited.\nProcess the current vertex.\nFor every unvisited neighbour:\nRecursively perform DFS on that neighbour.",
+      "example": "Starting DFS at vertex 0 in a graph with edges (0,1), (0,2), (1,3), and (2,4) may produce 0, 1, 3, 2, 4.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static void dfs(List<List<Integer>> graph,\n                    boolean[] visited, int u) {\n        visited[u] = true;\n        System.out.print(u + \" \");\n\n        for (int v : graph.get(u)) {\n            if (!visited[v])\n                dfs(graph, visited, v);\n        }\n    }\n\n    public static void main(String[] args) {\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int i = 0; i < 5; i++)\n            graph.add(new ArrayList<>());\n\n        int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {2, 4}};\n        for (int[] e : edges) {\n            graph.get(e[0]).add(e[1]);\n            graph.get(e[1]).add(e[0]);\n        }\n\n        dfs(graph, new boolean[5], 0);\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def dfs(graph, u, visited):\n    visited.add(u)\n    print(u, end=\" \")\n\n    for v in graph[u]:\n        if v not in visited:\n            dfs(graph, v, visited)\n\n\ngraph = [[1, 2], [0, 3], [0, 4], [1], [2]]\ndfs(graph, 0, set())"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nvoid dfs(int graph[5][5], int u, int visited[5]) {\n    visited[u] = 1;\n    printf(\"%d \", u);\n\n    for (int v = 0; v < 5; v++) {\n        if (graph[u][v] && !visited[v])\n            dfs(graph, v, visited);\n    }\n}\n\nint main(void) {\n    int graph[5][5] = {0};\n    int visited[5] = {0};\n    int edges[][2] = {{0, 1}, {0, 2}, {1, 3}, {2, 4}};\n\n    for (int i = 0; i < 4; i++) {\n        int u = edges[i][0], v = edges[i][1];\n        graph[u][v] = 1;\n        graph[v][u] = 1;\n    }\n\n    dfs(graph, 0, visited);\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(V + E) with an adjacency list; O(V squared) with an adjacency matrix.",
+        "space": "O(V) for visited data and recursion or stack space."
+      },
+      "commonMistakes": [
+        "Forgetting to track visited vertices.",
+        "Confusing DFS with BFS.",
+        "Assuming traversal order is identical for every adjacency ordering.",
+        "Ignoring recursion depth on very large graphs."
+      ]
+    },
+    {
+      "lessonId": "GRAPHS_004",
+      "title": "Cycle Detection in Graphs",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "A cycle is a path that starts and ends at the same vertex without repeating other vertices. In an undirected graph, DFS can detect a cycle by finding a visited neighbour that is not the current vertex's parent. In a directed graph, a recursion-stack or three-colour method is commonly used.",
+      "keyPoints": [
+        "A cycle returns to an already visited vertex.",
+        "For an undirected graph, ignore the parent edge.",
+        "A visited neighbour other than the parent indicates a cycle.",
+        "Directed graphs need a different cycle-detection rule.",
+        "DFS-based cycle detection takes O(V + E)."
+      ],
+      "pseudocode": "For an undirected graph:\nRun DFS from each unvisited vertex.\nPass the parent vertex to each recursive call.\nIf a visited neighbour is not the parent, report a cycle.",
+      "example": "Edges (0,1), (1,2), and (2,0) form a cycle. The edge from 2 back to 0 reaches a visited vertex that is not the parent of 2.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static boolean hasCycle(List<List<Integer>> graph,\n                            int u, int parent, boolean[] visited) {\n        visited[u] = true;\n\n        for (int v : graph.get(u)) {\n            if (!visited[v]) {\n                if (hasCycle(graph, v, u, visited))\n                    return true;\n            } else if (v != parent) {\n                return true;\n            }\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int i = 0; i < 3; i++)\n            graph.add(new ArrayList<>());\n\n        int[][] edges = {{0, 1}, {1, 2}, {2, 0}};\n        for (int[] e : edges) {\n            graph.get(e[0]).add(e[1]);\n            graph.get(e[1]).add(e[0]);\n        }\n\n        boolean[] visited = new boolean[3];\n        boolean cycle = false;\n\n        for (int i = 0; i < 3; i++) {\n            if (!visited[i] &&\n                hasCycle(graph, i, -1, visited)) {\n                cycle = true;\n                break;\n            }\n        }\n\n        System.out.println(cycle ? \"Cycle found\" : \"No cycle\");\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "def has_cycle(graph):\n    visited = set()\n\n    def dfs(u, parent):\n        visited.add(u)\n\n        for v in graph[u]:\n            if v not in visited:\n                if dfs(v, u):\n                    return True\n            elif v != parent:\n                return True\n\n        return False\n\n    for u in range(len(graph)):\n        if u not in visited and dfs(u, -1):\n            return True\n\n    return False\n\n\ngraph = [[1, 2], [0, 2], [1, 0]]\nprint(\"Cycle found\" if has_cycle(graph) else \"No cycle\")"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nint dfs(int graph[3][3], int u, int parent, int visited[3]) {\n    visited[u] = 1;\n\n    for (int v = 0; v < 3; v++) {\n        if (!graph[u][v])\n            continue;\n\n        if (!visited[v]) {\n            if (dfs(graph, v, u, visited))\n                return 1;\n        } else if (v != parent) {\n            return 1;\n        }\n    }\n\n    return 0;\n}\n\nint main(void) {\n    int graph[3][3] = {0};\n    int edges[][2] = {{0, 1}, {1, 2}, {2, 0}};\n    int visited[3] = {0};\n\n    for (int i = 0; i < 3; i++) {\n        int u = edges[i][0], v = edges[i][1];\n        graph[u][v] = 1;\n        graph[v][u] = 1;\n    }\n\n    int cycle = 0;\n    for (int i = 0; i < 3; i++) {\n        if (!visited[i] && dfs(graph, i, -1, visited)) {\n            cycle = 1;\n            break;\n        }\n    }\n\n    printf(\"%s\\n\", cycle ? \"Cycle found\" : \"No cycle\");\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(V + E) with an adjacency list.",
+        "space": "O(V) for visited data and recursion stack."
+      },
+      "commonMistakes": [
+        "Treating the parent edge as a cycle in an undirected graph.",
+        "Using the undirected parent rule for directed graphs.",
+        "Checking only the component containing vertex 0.",
+        "Forgetting disconnected components."
+      ]
+    },
+    {
+      "lessonId": "GRAPHS_005",
+      "title": "Topological Sorting",
+      "sequence": 5,
+      "difficulty": "Medium",
+      "explanation": "Topological sorting is a linear ordering of vertices in a directed acyclic graph (DAG), such that for every directed edge u to v, u appears before v. Kahn's algorithm uses indegrees and a queue.",
+      "keyPoints": [
+        "Topological sorting applies only to directed acyclic graphs.",
+        "Indegree is the number of incoming edges.",
+        "Start with all vertices having indegree zero.",
+        "Remove a vertex and reduce the indegree of its neighbours.",
+        "If fewer than V vertices are processed, the graph has a cycle."
+      ],
+      "pseudocode": "Calculate indegree for every vertex.\nEnqueue every vertex with indegree zero.\nWhile the queue is not empty:\nRemove a vertex and add it to the result.\nDecrease the indegree of each outgoing neighbour.\nEnqueue neighbours whose indegree becomes zero.",
+      "example": "For edges 5->2, 5->0, 4->0, 4->1, 2->3, and 3->1, a valid topological order is 4, 5, 2, 3, 1, 0.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static void topologicalSort(List<List<Integer>> graph) {\n        int n = graph.size();\n        int[] indegree = new int[n];\n\n        for (int u = 0; u < n; u++)\n            for (int v : graph.get(u))\n                indegree[v]++;\n\n        Queue<Integer> queue = new LinkedList<>();\n        for (int i = 0; i < n; i++)\n            if (indegree[i] == 0)\n                queue.add(i);\n\n        List<Integer> order = new ArrayList<>();\n\n        while (!queue.isEmpty()) {\n            int u = queue.poll();\n            order.add(u);\n\n            for (int v : graph.get(u)) {\n                indegree[v]--;\n                if (indegree[v] == 0)\n                    queue.add(v);\n            }\n        }\n\n        if (order.size() != n)\n            System.out.println(\"Graph contains a cycle\");\n        else\n            System.out.println(order);\n    }\n\n    public static void main(String[] args) {\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int i = 0; i < 6; i++)\n            graph.add(new ArrayList<>());\n\n        int[][] edges = {\n            {5, 2}, {5, 0}, {4, 0},\n            {4, 1}, {2, 3}, {3, 1}\n        };\n\n        for (int[] e : edges)\n            graph.get(e[0]).add(e[1]);\n\n        topologicalSort(graph);\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "from collections import deque\n\ndef topological_sort(graph):\n    n = len(graph)\n    indegree = [0] * n\n\n    for u in range(n):\n        for v in graph[u]:\n            indegree[v] += 1\n\n    queue = deque(\n        i for i in range(n) if indegree[i] == 0\n    )\n    order = []\n\n    while queue:\n        u = queue.popleft()\n        order.append(u)\n\n        for v in graph[u]:\n            indegree[v] -= 1\n            if indegree[v] == 0:\n                queue.append(v)\n\n    if len(order) != n:\n        return None\n    return order\n\n\ngraph = [\n    [], [], [3], [1], [0, 1], [2, 0]\n]\nprint(topological_sort(graph))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n\nint main(void) {\n    int graph[6][6] = {0};\n    int indegree[6] = {0};\n    int queue[6], front = 0, rear = 0;\n    int order[6], count = 0;\n\n    int edges[][2] = {\n        {5, 2}, {5, 0}, {4, 0},\n        {4, 1}, {2, 3}, {3, 1}\n    };\n\n    for (int i = 0; i < 6; i++) {\n        int u = edges[i][0], v = edges[i][1];\n        graph[u][v] = 1;\n        indegree[v]++;\n    }\n\n    for (int i = 0; i < 6; i++)\n        if (indegree[i] == 0)\n            queue[rear++] = i;\n\n    while (front < rear) {\n        int u = queue[front++];\n        order[count++] = u;\n\n        for (int v = 0; v < 6; v++) {\n            if (graph[u][v]) {\n                indegree[v]--;\n                if (indegree[v] == 0)\n                    queue[rear++] = v;\n            }\n        }\n    }\n\n    if (count != 6) {\n        printf(\"Graph contains a cycle\\n\");\n    } else {\n        for (int i = 0; i < count; i++)\n            printf(\"%d \", order[i]);\n    }\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O(V + E) with an adjacency list.",
+        "space": "O(V) for indegrees, queue, and result."
+      },
+      "commonMistakes": [
+        "Applying topological sorting to an undirected graph.",
+        "Forgetting to calculate indegrees.",
+        "Assuming a DAG has only one valid ordering.",
+        "Failing to detect a cycle when fewer than V vertices are processed."
+      ]
+    },
+    {
+      "lessonId": "GRAPHS_006",
+      "title": "Dijkstra's Shortest Path Algorithm",
+      "sequence": 6,
+      "difficulty": "Hard",
+      "explanation": "Dijkstra's algorithm finds shortest distances from a source vertex to all other vertices in a weighted graph with non-negative edge weights. It repeatedly selects the unprocessed vertex with the smallest known distance and relaxes its outgoing edges.",
+      "keyPoints": [
+        "Dijkstra requires non-negative edge weights.",
+        "Initialize source distance to zero and others to infinity.",
+        "Relax an edge when a shorter distance is found.",
+        "A priority queue improves efficiency.",
+        "With an adjacency list and binary heap, complexity is O((V + E) log V)."
+      ],
+      "pseudocode": "Set all distances to infinity.\nSet source distance to zero.\nAdd (0, source) to a min-priority queue.\nWhile the queue is not empty:\nRemove the pair with the smallest distance.\nFor each outgoing edge, calculate a new distance.\nIf it is smaller, update the distance and add the pair.",
+      "example": "For edges 0->1 with weight 4, 0->2 with weight 1, and 2->1 with weight 2, the shortest distance from 0 to 1 is 3 through vertex 2.",
+      "implementations": {
+        "Java": {
+          "explanation": "Java implementation",
+          "code": "import java.util.*;\n\npublic class Main {\n    static void dijkstra(List<List<int[]>> graph, int source) {\n        int n = graph.size();\n        int[] dist = new int[n];\n        Arrays.fill(dist, Integer.MAX_VALUE);\n        dist[source] = 0;\n\n        PriorityQueue<int[]> pq = new PriorityQueue<>(\n            Comparator.comparingInt(a -> a[0])\n        );\n        pq.add(new int[]{0, source});\n\n        while (!pq.isEmpty()) {\n            int[] current = pq.poll();\n            int d = current[0];\n            int u = current[1];\n\n            if (d != dist[u])\n                continue;\n\n            for (int[] edge : graph.get(u)) {\n                int v = edge[0];\n                int weight = edge[1];\n\n                if (d + weight < dist[v]) {\n                    dist[v] = d + weight;\n                    pq.add(new int[]{dist[v], v});\n                }\n            }\n        }\n\n        System.out.println(Arrays.toString(dist));\n    }\n\n    public static void main(String[] args) {\n        List<List<int[]>> graph = new ArrayList<>();\n        for (int i = 0; i < 3; i++)\n            graph.add(new ArrayList<>());\n\n        graph.get(0).add(new int[]{1, 4});\n        graph.get(0).add(new int[]{2, 1});\n        graph.get(2).add(new int[]{1, 2});\n\n        dijkstra(graph, 0);\n    }\n}"
+        },
+        "Python": {
+          "explanation": "Python implementation",
+          "code": "import heapq\n\ndef dijkstra(graph, source):\n    n = len(graph)\n    dist = [float(\"inf\")] * n\n    dist[source] = 0\n\n    pq = [(0, source)]\n\n    while pq:\n        d, u = heapq.heappop(pq)\n\n        if d != dist[u]:\n            continue\n\n        for v, weight in graph[u]:\n            new_dist = d + weight\n\n            if new_dist < dist[v]:\n                dist[v] = new_dist\n                heapq.heappush(pq, (new_dist, v))\n\n    return dist\n\n\ngraph = [\n    [(1, 4), (2, 1)],\n    [],\n    [(1, 2)]\n]\n\nprint(dijkstra(graph, 0))"
+        },
+        "C": {
+          "explanation": "C implementation",
+          "code": "#include <stdio.h>\n#include <limits.h>\n\n#define V 3\n\nint main(void) {\n    int graph[V][V] = {\n        {0, 4, 1},\n        {0, 0, 0},\n        {0, 2, 0}\n    };\n\n    int dist[V];\n    int visited[V] = {0};\n\n    for (int i = 0; i < V; i++)\n        dist[i] = INT_MAX;\n\n    dist[0] = 0;\n\n    for (int count = 0; count < V - 1; count++) {\n        int u = -1;\n\n        for (int i = 0; i < V; i++) {\n            if (!visited[i] &&\n                (u == -1 || dist[i] < dist[u]))\n                u = i;\n        }\n\n        if (u == -1 || dist[u] == INT_MAX)\n            break;\n\n        visited[u] = 1;\n\n        for (int v = 0; v < V; v++) {\n            if (!visited[v] && graph[u][v] > 0 &&\n                dist[u] <= INT_MAX - graph[u][v] &&\n                dist[u] + graph[u][v] < dist[v]) {\n                dist[v] = dist[u] + graph[u][v];\n            }\n        }\n    }\n\n    for (int i = 0; i < V; i++) {\n        if (dist[i] == INT_MAX)\n            printf(\"INF \");\n        else\n            printf(\"%d \", dist[i]);\n    }\n\n    return 0;\n}"
+        }
+      },
+      "complexity": {
+        "time": "O((V + E) log V) with an adjacency list and binary heap; O(V squared) in the simple adjacency-matrix implementation.",
+        "space": "O(V) for distances, visited data, and priority queue, excluding graph storage."
+      },
+      "commonMistakes": [
+        "Using Dijkstra with negative edge weights.",
+        "Forgetting to skip outdated priority queue entries.",
+        "Not initializing unreachable vertices to infinity.",
+        "Confusing edge weight with the number of edges."
+      ]
+    }
+  ]
+}

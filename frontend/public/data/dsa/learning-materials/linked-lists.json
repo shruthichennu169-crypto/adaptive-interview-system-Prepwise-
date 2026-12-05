@@ -1,0 +1,184 @@
+{
+  "topicId": "DSA_LINKED_LISTS",
+  "topicSlug": "linked-lists",
+  "topicName": "Linked Lists",
+  "lessons": [
+    {
+      "lessonId": "LL_01",
+      "title": "Linked List Fundamentals",
+      "sequence": 1,
+      "difficulty": "Easy",
+      "explanation": "A linked list is a linear data structure made of nodes. Each node stores data and a reference to the next node. Unlike arrays, linked-list elements are not stored in consecutive memory locations.",
+      "keyPoints": [
+        "A node contains data and a next reference.",
+        "The head points to the first node.",
+        "The last node points to null or NULL.",
+        "Accessing an element by position requires traversal.",
+        "Insertion and deletion can be efficient when the position is already known."
+      ],
+      "pseudocode": "Create a head node.\nCreate additional nodes.\nConnect each node to the next node.\nStart at head and visit nodes until null.",
+      "example": "For values 10, 20 and 30:\n10 -> 20 -> 30 -> NULL",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n\n    void display() {\n        Node current = head;\n        while (current != null) {\n            System.out.print(current.data + \" -> \");\n            current = current.next;\n        }\n        System.out.println(\"NULL\");\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def display(self):\n        current = self.head\n        while current:\n            print(current.data, end=\" -> \")\n            current = current.next\n        print(\"None\")",
+        "C": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\nvoid display(struct Node* head) {\n    struct Node* current = head;\n\n    while (current != NULL) {\n        printf(\"%d -> \", current->data);\n        current = current->next;\n    }\n\n    printf(\"NULL\\n\");\n}"
+      },
+      "complexity": {
+        "time": "O(n) to traverse all nodes",
+        "space": "O(1) auxiliary space for traversal"
+      },
+      "commonMistakes": [
+        "Forgetting to initialize the next pointer.",
+        "Trying to access a node after reaching NULL.",
+        "Assuming linked-list elements support direct indexing."
+      ]
+    },
+    {
+      "lessonId": "LL_02",
+      "title": "Insertion Operations",
+      "sequence": 2,
+      "difficulty": "Easy",
+      "explanation": "Insertion adds a new node to a linked list. A node can be inserted at the beginning, at the end, or after a particular node.",
+      "keyPoints": [
+        "Beginning insertion updates the head.",
+        "End insertion traverses to the last node.",
+        "Insertion after a known node changes two links.",
+        "Always connect the new node before losing the remaining list."
+      ],
+      "pseudocode": "For beginning insertion:\nCreate a new node.\nSet newNode.next = head.\nSet head = newNode.\n\nFor end insertion:\nTraverse to the last node.\nSet last.next = newNode.",
+      "example": "Original: 10 -> 20 -> NULL\nInsert 5 at beginning:\n5 -> 10 -> 20 -> NULL",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n\n    void insertBeginning(int value) {\n        Node newNode = new Node(value);\n        newNode.next = head;\n        head = newNode;\n    }\n\n    void insertEnd(int value) {\n        Node newNode = new Node(value);\n\n        if (head == null) {\n            head = newNode;\n            return;\n        }\n\n        Node current = head;\n        while (current.next != null) {\n            current = current.next;\n        }\n\n        current.next = newNode;\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def insert_beginning(self, value):\n        new_node = Node(value)\n        new_node.next = self.head\n        self.head = new_node\n\n    def insert_end(self, value):\n        new_node = Node(value)\n\n        if self.head is None:\n            self.head = new_node\n            return\n\n        current = self.head\n        while current.next:\n            current = current.next\n\n        current.next = new_node",
+        "C": "#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\nvoid insertBeginning(struct Node** head, int value) {\n    struct Node* newNode = malloc(sizeof(struct Node));\n    if (newNode == NULL) return;\n\n    newNode->data = value;\n    newNode->next = *head;\n    *head = newNode;\n}\n\nvoid insertEnd(struct Node** head, int value) {\n    struct Node* newNode = malloc(sizeof(struct Node));\n    if (newNode == NULL) return;\n\n    newNode->data = value;\n    newNode->next = NULL;\n\n    if (*head == NULL) {\n        *head = newNode;\n        return;\n    }\n\n    struct Node* current = *head;\n    while (current->next != NULL) {\n        current = current->next;\n    }\n\n    current->next = newNode;\n}"
+      },
+      "complexity": {
+        "time": "Beginning: O(1); End: O(n) without a tail pointer",
+        "space": "O(1) auxiliary space per insertion"
+      },
+      "commonMistakes": [
+        "Forgetting to update head during beginning insertion.",
+        "Overwriting the next pointer before connecting the new node.",
+        "Not handling an empty list."
+      ]
+    },
+    {
+      "lessonId": "LL_03",
+      "title": "Deletion Operations",
+      "sequence": 3,
+      "difficulty": "Easy",
+      "explanation": "Deletion removes a node from a linked list. The links must be updated so that the remaining nodes stay connected.",
+      "keyPoints": [
+        "Deleting the first node requires updating head.",
+        "Deleting a later node requires finding its previous node.",
+        "Always handle an empty list.",
+        "Check whether the target value exists before deleting."
+      ],
+      "pseudocode": "If the list is empty, stop.\nIf the head contains the target, move head to head.next.\nOtherwise find the previous node.\nConnect previous.next to the target node's next.",
+      "example": "Original: 10 -> 20 -> 30 -> NULL\nDelete 20:\n10 -> 30 -> NULL",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n\n    void deleteValue(int value) {\n        if (head == null) return;\n\n        if (head.data == value) {\n            head = head.next;\n            return;\n        }\n\n        Node current = head;\n\n        while (current.next != null &&\n               current.next.data != value) {\n            current = current.next;\n        }\n\n        if (current.next != null) {\n            current.next = current.next.next;\n        }\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    def delete_value(self, value):\n        if self.head is None:\n            return\n\n        if self.head.data == value:\n            self.head = self.head.next\n            return\n\n        current = self.head\n\n        while current.next and current.next.data != value:\n            current = current.next\n\n        if current.next:\n            current.next = current.next.next",
+        "C": "#include <stdlib.h>\n\nstruct Node {\n    int data;\n    struct Node* next;\n};\n\nvoid deleteValue(struct Node** head, int value) {\n    if (*head == NULL) return;\n\n    struct Node* current = *head;\n\n    if (current->data == value) {\n        *head = current->next;\n        free(current);\n        return;\n    }\n\n    while (current->next != NULL &&\n           current->next->data != value) {\n        current = current->next;\n    }\n\n    if (current->next != NULL) {\n        struct Node* temp = current->next;\n        current->next = temp->next;\n        free(temp);\n    }\n}"
+      },
+      "complexity": {
+        "time": "O(n) to find the node",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Not handling deletion of the head node.",
+        "Accessing current.next without checking for NULL.",
+        "Forgetting to free deleted memory in C."
+      ]
+    },
+    {
+      "lessonId": "LL_04",
+      "title": "Reversing a Linked List",
+      "sequence": 4,
+      "difficulty": "Medium",
+      "explanation": "Reversing a linked list changes the direction of all next pointers so that the last node becomes the new head.",
+      "keyPoints": [
+        "Use previous, current and next pointers.",
+        "Save the next node before changing a link.",
+        "Reverse one link at a time.",
+        "The final previous pointer becomes the new head."
+      ],
+      "pseudocode": "Set previous = null.\nSet current = head.\nWhile current is not null:\n    Save current.next in nextNode.\n    Set current.next = previous.\n    Move previous to current.\n    Move current to nextNode.\nSet head = previous.",
+      "example": "Original: 10 -> 20 -> 30 -> NULL\nReversed: 30 -> 20 -> 10 -> NULL",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n\n    void reverse() {\n        Node previous = null;\n        Node current = head;\n\n        while (current != null) {\n            Node nextNode = current.next;\n            current.next = previous;\n            previous = current;\n            current = nextNode;\n        }\n\n        head = previous;\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\ndef reverse(head):\n    previous = None\n    current = head\n\n    while current:\n        next_node = current.next\n        current.next = previous\n        previous = current\n        current = next_node\n\n    return previous",
+        "C": "struct Node {\n    int data;\n    struct Node* next;\n};\n\nstruct Node* reverse(struct Node* head) {\n    struct Node* previous = NULL;\n    struct Node* current = head;\n\n    while (current != NULL) {\n        struct Node* nextNode = current->next;\n        current->next = previous;\n        previous = current;\n        current = nextNode;\n    }\n\n    return previous;\n}"
+      },
+      "complexity": {
+        "time": "O(n) to visit every node",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Changing current.next before saving the original next node.",
+        "Forgetting to update the head.",
+        "Using an incorrect loop condition."
+      ]
+    },
+    {
+      "lessonId": "LL_05",
+      "title": "Finding the Middle Node",
+      "sequence": 5,
+      "difficulty": "Medium",
+      "explanation": "The slow and fast pointer technique finds the middle node efficiently. The slow pointer moves one step while the fast pointer moves two steps.",
+      "keyPoints": [
+        "Both pointers start at the head.",
+        "Slow moves one node at a time.",
+        "Fast moves two nodes at a time.",
+        "When fast reaches the end, slow is at the middle.",
+        "For an even number of nodes, this implementation returns the second middle."
+      ],
+      "pseudocode": "Set slow = head and fast = head.\nWhile fast is not null and fast.next is not null:\n    Move slow by one node.\n    Move fast by two nodes.\nReturn slow.",
+      "example": "List: 10 -> 20 -> 30 -> 40 -> 50\nMiddle node: 30",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n\n    Node findMiddle() {\n        Node slow = head;\n        Node fast = head;\n\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n\n        return slow;\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\ndef find_middle(head):\n    slow = head\n    fast = head\n\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n\n    return slow",
+        "C": "struct Node {\n    int data;\n    struct Node* next;\n};\n\nstruct Node* findMiddle(struct Node* head) {\n    struct Node* slow = head;\n    struct Node* fast = head;\n\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n    }\n\n    return slow;\n}"
+      },
+      "complexity": {
+        "time": "O(n) to find the middle",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Not checking fast.next before accessing fast.next.next.",
+        "Moving both pointers at the same speed.",
+        "Not deciding which middle to return for an even-length list."
+      ]
+    },
+    {
+      "lessonId": "LL_06",
+      "title": "Detecting and Removing a Loop",
+      "sequence": 6,
+      "difficulty": "Medium",
+      "explanation": "A loop exists when a node points back to an earlier node instead of ending with NULL. Floyd's cycle detection algorithm uses slow and fast pointers to detect a loop.",
+      "keyPoints": [
+        "Slow moves one step and fast moves two steps.",
+        "If they meet, a cycle exists.",
+        "If fast reaches NULL, no cycle exists.",
+        "To remove a cycle, find its starting node and set the previous node's next pointer to NULL."
+      ],
+      "pseudocode": "Set slow and fast to head.\nMove slow by one and fast by two while possible.\nIf they meet, a cycle exists.\nReset one pointer to head and move both one step at a time to find the cycle start.\nFind the node whose next points to the cycle start.\nSet that next pointer to null.",
+      "example": "For a list where 10 -> 20 -> 30 -> 40 and 40 points back to 20:\nA loop exists starting at node 20.\nAfter removal: 10 -> 20 -> 30 -> 40 -> NULL",
+      "implementations": {
+        "Java": "class Node {\n    int data;\n    Node next;\n\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n\n    boolean removeLoop() {\n        Node slow = head;\n        Node fast = head;\n\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n\n            if (slow == fast) {\n                break;\n            }\n        }\n\n        if (fast == null || fast.next == null) {\n            return false;\n        }\n\n        slow = head;\n\n        if (slow == fast) {\n            while (fast.next != slow) {\n                fast = fast.next;\n            }\n        } else {\n            while (slow != fast) {\n                slow = slow.next;\n                fast = fast.next;\n            }\n\n            while (fast.next != slow) {\n                fast = fast.next;\n            }\n        }\n\n        fast.next = null;\n        return true;\n    }\n}",
+        "Python": "class Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\ndef remove_loop(head):\n    slow = head\n    fast = head\n\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n\n        if slow is fast:\n            break\n    else:\n        return False\n\n    slow = head\n\n    if slow is fast:\n        while fast.next is not slow:\n            fast = fast.next\n    else:\n        while slow is not fast:\n            slow = slow.next\n            fast = fast.next\n\n        while fast.next is not slow:\n            fast = fast.next\n\n    fast.next = None\n    return True",
+        "C": "struct Node {\n    int data;\n    struct Node* next;\n};\n\nint removeLoop(struct Node* head) {\n    struct Node* slow = head;\n    struct Node* fast = head;\n\n    while (fast != NULL && fast->next != NULL) {\n        slow = slow->next;\n        fast = fast->next->next;\n\n        if (slow == fast) {\n            break;\n        }\n    }\n\n    if (fast == NULL || fast->next == NULL) {\n        return 0;\n    }\n\n    slow = head;\n\n    if (slow == fast) {\n        while (fast->next != slow) {\n            fast = fast->next;\n        }\n    } else {\n        while (slow != fast) {\n            slow = slow->next;\n            fast = fast->next;\n        }\n\n        while (fast->next != slow) {\n            fast = fast->next;\n        }\n    }\n\n    fast->next = NULL;\n    return 1;\n}"
+      },
+      "complexity": {
+        "time": "O(n) for cycle detection and removal",
+        "space": "O(1) auxiliary space"
+      },
+      "commonMistakes": [
+        "Using fast.next.next without checking fast.next.",
+        "Assuming every list contains a cycle.",
+        "Not handling a cycle that starts at the head.",
+        "Forgetting to break the link that creates the cycle."
+      ]
+    }
+  ]
+}

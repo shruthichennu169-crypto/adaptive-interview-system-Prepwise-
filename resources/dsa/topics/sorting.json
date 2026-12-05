@@ -1,0 +1,111 @@
+{
+  "topicId": "DSA_SORTING",
+  "courseId": "DSA",
+  "topicName": "Sorting",
+  "topicSlug": "sorting",
+  "sequence": 4,
+  "description": "Comparison and non-comparison sorting algorithms, their properties and applications.",
+  "difficultyLevels": [
+    "Easy",
+    "Medium",
+    "Hard"
+  ],
+  "subtopics": [
+    {
+      "subtopicId": "SORTING_01",
+      "title": "Sorting Fundamentals",
+      "sequence": 1,
+      "concepts": [
+        "Ordering",
+        "Stability",
+        "In-place sorting",
+        "Time complexity"
+      ],
+      "learningObjectives": [
+        "Explain sorting properties",
+        "Compare sorting algorithms",
+        "Choose a sorting method"
+      ]
+    },
+    {
+      "subtopicId": "SORTING_02",
+      "title": "Elementary Sorting",
+      "sequence": 2,
+      "concepts": [
+        "Bubble sort",
+        "Selection sort",
+        "Insertion sort"
+      ],
+      "learningObjectives": [
+        "Trace elementary sorts",
+        "Implement each algorithm",
+        "Compare best and worst cases"
+      ]
+    },
+    {
+      "subtopicId": "SORTING_03",
+      "title": "Merge Sort",
+      "sequence": 3,
+      "concepts": [
+        "Divide and conquer",
+        "Merging",
+        "Auxiliary arrays"
+      ],
+      "learningObjectives": [
+        "Explain recursive splitting",
+        "Merge sorted halves",
+        "Analyze O(N log N) time"
+      ]
+    },
+    {
+      "subtopicId": "SORTING_04",
+      "title": "Quick Sort",
+      "sequence": 4,
+      "concepts": [
+        "Pivot selection",
+        "Partitioning",
+        "Recursive ranges"
+      ],
+      "learningObjectives": [
+        "Partition arrays",
+        "Implement quick sort",
+        "Understand worst-case behavior"
+      ]
+    },
+    {
+      "subtopicId": "SORTING_05",
+      "title": "Non-Comparison Sorting",
+      "sequence": 5,
+      "concepts": [
+        "Counting sort",
+        "Radix sort",
+        "Bucket sort"
+      ],
+      "learningObjectives": [
+        "Identify suitable input constraints",
+        "Apply counting-based ordering",
+        "Compare non-comparison methods"
+      ]
+    },
+    {
+      "subtopicId": "SORTING_06",
+      "title": "Sorting Applications",
+      "sequence": 6,
+      "concepts": [
+        "Custom comparators",
+        "Interval sorting",
+        "Inversion counting"
+      ],
+      "learningObjectives": [
+        "Sort records by multiple keys",
+        "Solve interval problems",
+        "Use sorting to simplify problems"
+      ]
+    }
+  ],
+  "completionCriteria": [
+    "Complete the topic lessons.",
+    "Attempt questions across all difficulty levels.",
+    "Review coding solutions and analyze complexity."
+  ]
+}
