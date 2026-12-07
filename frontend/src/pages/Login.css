@@ -885,30 +885,36 @@ button, input {
 
 .auth-tabs {
   display: flex;
-  background: #f4f4f9;
-  border-radius: 10px;
-  padding: 4px;
-  margin-bottom: 28px;
-  gap: 4px;
+  background: #f0f1f7;
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 26px;
+  gap: 3px;
+  border: 1px solid #e2e4ee;
+  width: fit-content;
+  align-self: flex-start;
 }
 
 .auth-tab {
   flex: 1;
-  height: 38px;
-  border: none;
-  border-radius: 8px;
+  height: 32px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   background: transparent;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   color: #8790a6;
   cursor: pointer;
   transition: 0.2s ease;
+  letter-spacing: 0.3px;
 }
 
 .auth-tab.active {
-  background: white;
-  color: #7157e5;
-  box-shadow: 0 2px 8px #00000012;
+  background: #ffffff;
+  color: #4a3aaa;
+  border-color: #d4cef5;
+  box-shadow: 0 1px 4px #00000010;
 }
 
 .login-error {

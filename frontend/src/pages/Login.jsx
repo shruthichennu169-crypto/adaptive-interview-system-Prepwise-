@@ -189,6 +189,11 @@ export default function Login() {
               <h2>Prep<span>Wise</span></h2>
             </div>
 
+            <div className="auth-tabs">
+              <button className={`auth-tab${tab === "signin" ? " active" : ""}`} onClick={() => switchTab("signin")}>Sign In</button>
+              <button className={`auth-tab${tab === "signup" ? " active" : ""}`} onClick={() => switchTab("signup")}>Sign Up</button>
+            </div>
+
             {/* SIGN IN FORM */}
             {tab === "signin" && (
               <form onSubmit={handleSignIn}>

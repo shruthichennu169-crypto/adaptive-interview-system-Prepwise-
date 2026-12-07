@@ -5,6 +5,9 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./features/dashboard/Dashboard";
 
+import ResumeUpload from "./features/mock-interview/ResumeUpload";
+import AdaptivePractice from "./features/adaptive-practice/AdaptivePractice";
+
 import SubjectList from "./features/normal-practice/SubjectList";
 import TopicRoadmap from "./features/normal-practice/TopicRoadmap";
 import LearningPage from "./features/normal-practice/LearningPage";
@@ -19,6 +22,15 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/home" element={<Dashboard />} />
 
+          {/* Your interview and practice routes */}
+          <Route path="/interview" element={<ResumeUpload />} />
+          <Route
+  path="/practice/normal"
+  element={<Navigate to="/practice" replace />}
+/>
+          <Route path="/practice/adaptive" element={<AdaptivePractice />} />
+
+          {/* Collaborator's subject-based learning routes */}
           <Route path="/practice" element={<SubjectList />} />
           <Route path="/practice/:subjectId" element={<TopicRoadmap />} />
           <Route

@@ -28,3 +28,24 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+# ML service - local environment and large datasets
+ml-service/.venv/
+ml-service/data/
+
+# Trained model weights and checkpoints
+ml-service/models/skill_extraction/
+ml-service/models/skill_extraction_stage4/
+
+# Generated Python cache
+ml-service/**/__pycache__/
+ml-service/**/*.pyc
+
+# Generated ML evaluation reports and audit outputs
+ml-service/evaluation/**/*.json
+ml-service/evaluation/**/*.jsonl
+ml-service/evaluation/**/*.csv
+ml-service/evaluation/**/*.txt
+
+# Local ML inference backups
+ml-service/inference/*_backup.py
+ml-service/inference/*_working_backup.py

@@ -1,9 +1,10 @@
 import { useAuth } from "../../context/AuthContext";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Code2, Brain, MessageSquare, Users, Sparkles,
-  LogOut, Bell, ChevronRight, Search, TrendingUp, Star, Zap,
+  Bell, ChevronRight, Search, TrendingUp, Star, Zap,
+  User, FileText, BarChart2, LogOut, Menu, X,
 } from "lucide-react";
 import "./Dashboard.css";
 
@@ -15,7 +16,7 @@ const modules = [
     gradient: "linear-gradient(135deg, #7c3aed, #6366f1)",
     shadow: "rgba(124,58,237,0.28)",
     tag: "Popular", meta: "500+ Problems", tagColor: "#7c3aed",
-    route: "/practice",
+    route: "/practice/normal",
   },
   {
     title: "Adaptive Practice",
@@ -24,7 +25,7 @@ const modules = [
     gradient: "linear-gradient(135deg, #0ea5e9, #38bdf8)",
     shadow: "rgba(14,165,233,0.28)",
     tag: "Smart", meta: "Dynamic", tagColor: "#0ea5e9",
-    route: "/adaptive",
+    route: "/practice/adaptive",
   },
   {
     title: "AI Mock Interview",
@@ -61,6 +62,18 @@ export default function Dashboard() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [activeNav, setActiveNav] = useState("Dashboard");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    if (menuOpen) document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [menuOpen]);
 
   const handleLogout = () => { logout(); navigate("/login"); };
 
@@ -104,26 +117,55 @@ export default function Dashboard() {
               <Bell size={16} />
               <span className="dh-notif-dot" />
             </button>
-            <div className="dh-user-chip">
-              <div className="dh-avatar">{avatarLetter}</div>
-              <div className="dh-user-info">
-                <p className="dh-user-name">{user?.name || "Student"}</p>
-                <p className="dh-user-role">Student</p>
-              </div>
+            <div className="dh-menu-wrap" ref={menuRef}>
+              <button className="dh-menu-trigger" onClick={() => setMenuOpen(!menuOpen)}>
+                <div className="dh-avatar">{avatarLetter}</div>
+                <div className="dh-trigger-info">
+                  <span className="dh-trigger-name">{firstName}</span>
+                  <span className="dh-trigger-role">Student</span>
+                </div>
+                <div className="dh-trigger-chevron">{menuOpen ? <X size={14} /> : <Menu size={14} />}</div>
+              </button>
+
+              {menuOpen && (
+                <div className="dh-dropdown">
+                  <div className="dh-dropdown-header">
+                    <div className="dh-dropdown-avatar">{avatarLetter}</div>
+                    <div className="dh-dropdown-info">
+                      <p className="dh-dropdown-name">{user?.name || "Student"}</p>
+                      <p className="dh-dropdown-email">{user?.email || ""}</p>
+                      <span className="dh-dropdown-badge">Student</span>
+                    </div>
+                  </div>
+                  <div className="dh-dropdown-divider" />
+                  <button className="dh-dropdown-item" onClick={() => { setMenuOpen(false); navigate("/profile"); }}>
+                    <div className="dh-item-icon"><User size={14} /></div>
+                    <div className="dh-item-text"><span>Profile</span><small>View your account</small></div>
+                  </button>
+                  <button className="dh-dropdown-item" onClick={() => { setMenuOpen(false); navigate("/interview"); }}>
+                    <div className="dh-item-icon"><FileText size={14} /></div>
+                    <div className="dh-item-text"><span>Upload Resume</span><small>AI-powered analysis</small></div>
+                  </button>
+                  <button className="dh-dropdown-item" onClick={() => { setMenuOpen(false); navigate("/analytics"); }}>
+                    <div className="dh-item-icon"><BarChart2 size={14} /></div>
+                    <div className="dh-item-text"><span>Your Performance</span><small>Track your progress</small></div>
+                  </button>
+                  <div className="dh-dropdown-divider" />
+                  <button className="dh-dropdown-item signout" onClick={() => { setMenuOpen(false); handleLogout(); }}>
+                    <div className="dh-item-icon signout-icon"><LogOut size={14} /></div>
+                    <div className="dh-item-text"><span>Sign Out</span><small>See you next time</small></div>
+                  </button>
+                </div>
+              )}
             </div>
-            <button className="dh-logout-btn" onClick={handleLogout}>
-              <LogOut size={15} /> Logout
-            </button>
           </div>
 
         </div>
       </header>
-
-      {/* ── HERO ── */}
       <section className="dh-hero">
         <div className="dh-hero-panel">
           <div className="dh-hero-badge">
-            <Star size={12} fill="#7c3aed" color="#7c3aed" />
+            <Star size={12} fill="#fff" color="#fff" />
             Interview Preparation Platform
           </div>
           <h1 className="dh-hero-title">
